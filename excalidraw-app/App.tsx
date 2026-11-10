@@ -101,6 +101,7 @@ import Collab, {
 } from "./collab/Collab";
 import { AppFooter } from "./components/AppFooter";
 import { AppMainMenu } from "./components/AppMainMenu";
+import { BoardSwitcher } from "./components/BoardSwitcher";
 import { AppWelcomeScreen } from "./components/AppWelcomeScreen";
 import {
   ExportToExcalidrawPlus,
@@ -116,6 +117,7 @@ import {
 } from "./data";
 
 import { updateStaleImageStatuses } from "./data/FileManager";
+import { initializeBoardStorage } from "./data/boards";
 import { FileStatusStore } from "./data/fileStatusStore";
 import {
   importFromLocalStorage,
@@ -948,6 +950,16 @@ const ExcalidrawWrapper = () => {
 
   return (
     <div
+      ref={(node) => {
+        const ownerWindow = node?.ownerDocument.defaultView;
+        if (ownerWindow) {
+          try {
+            initializeBoardStorage(ownerWindow.localStorage);
+          } catch (error) {
+            console.error(error);
+          }
+        }
+      }}
       style={{ height: "100%" }}
       className={clsx("excalidraw-app", {
         "is-collaborating": isCollaborating,
@@ -1000,6 +1012,15 @@ const ExcalidrawWrapper = () => {
         autoFocus={true}
         theme={editorTheme}
         onThemeChange={setAppTheme}
+        renderTopLeftUI={(_isMobile, appState) =>
+          excalidrawAPI && (
+            <BoardSwitcher
+              excalidrawAPI={excalidrawAPI}
+              disabled={isCollaborating}
+              isLoading={appState.isLoading}
+            />
+          )
+        }
         renderTopRightUI={(isMobile) => {
           if (isMobile || !collabAPI || !isCollabAvailable) {
             return null;

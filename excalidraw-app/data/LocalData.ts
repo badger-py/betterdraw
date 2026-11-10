@@ -45,6 +45,7 @@ import { FileManager } from "./FileManager";
 import { FileStatusStore } from "./fileStatusStore";
 import { Locker } from "./Locker";
 import { updateBrowserStateVersion } from "./tabSync";
+import { getBoardStorage } from "./boards";
 
 const filesStore = createStore("files-db", "files-store");
 
@@ -52,6 +53,15 @@ export const localStorageQuotaExceededAtom = atom(false);
 
 class LocalFileManager extends FileManager {
   clearObsoleteFiles = async (opts: { currentFileIds: FileId[] }) => {
+    // Inactive boards still own their images. If any scene cannot be read,
+    // skip cleanup rather than risk deleting its files.
+    let referencedIds: Set<string>;
+    try {
+      referencedIds = getBoardStorage()?.getReferencedFileIds() ?? new Set();
+    } catch (error) {
+      console.error(error);
+      return;
+    }
     await entries(filesStore).then((entries) => {
       for (const [id, imageData] of entries as [FileId, BinaryFileData][]) {
         // if image is unused (not on canvas) & is older than 1 day, delete it
@@ -61,7 +71,8 @@ class LocalFileManager extends FileManager {
         if (
           (!imageData.lastRetrieved ||
             Date.now() - imageData.lastRetrieved > 24 * 3600 * 1000) &&
-          !opts.currentFileIds.includes(id as FileId)
+          !opts.currentFileIds.includes(id as FileId) &&
+          !referencedIds.has(id)
         ) {
           del(id, filesStore);
         }
@@ -73,11 +84,20 @@ class LocalFileManager extends FileManager {
 const saveDataStateToLocalStorage = (
   elements: readonly ExcalidrawElement[],
   appState: AppState,
+  boardId = getBoardStorage()?.activeId ?? "default",
 ) => {
   const localStorageQuotaExceeded = appJotaiStore.get(
     localStorageQuotaExceededAtom,
   );
   try {
+    const boards = getBoardStorage();
+    if (boards && !boards.list().some((board) => board.id === boardId)) {
+      return false;
+    }
+    const keys = boards?.sceneKeys(boardId) ?? {
+      elements: STORAGE_KEYS.LOCAL_STORAGE_ELEMENTS,
+      appState: STORAGE_KEYS.LOCAL_STORAGE_APP_STATE,
+    };
     const _appState = clearAppStateForLocalStorage(appState);
 
     if (
@@ -88,23 +108,22 @@ const saveDataStateToLocalStorage = (
     }
 
     localStorage.setItem(
-      STORAGE_KEYS.LOCAL_STORAGE_ELEMENTS,
+      keys.elements,
       JSON.stringify(getNonDeletedElements(elements)),
     );
-    localStorage.setItem(
-      STORAGE_KEYS.LOCAL_STORAGE_APP_STATE,
-      JSON.stringify(_appState),
-    );
+    localStorage.setItem(keys.appState, JSON.stringify(_appState));
     updateBrowserStateVersion(STORAGE_KEYS.VERSION_DATA_STATE);
     if (localStorageQuotaExceeded) {
       appJotaiStore.set(localStorageQuotaExceededAtom, false);
     }
+    return true;
   } catch (error: any) {
     // Unable to access window.localStorage
     console.error(error);
     if (isQuotaExceededError(error) && !localStorageQuotaExceeded) {
       appJotaiStore.set(localStorageQuotaExceededAtom, true);
     }
+    return false;
   }
 };
 
@@ -128,14 +147,17 @@ export class LocalData {
       appState: AppState,
       files: BinaryFiles,
       onFilesSaved: () => void,
+      boardId: string,
     ) => {
-      saveDataStateToLocalStorage(elements, appState);
+      saveDataStateToLocalStorage(elements, appState, boardId);
 
       await this.fileStorage.saveFiles({
         elements,
         files,
       });
-      onFilesSaved();
+      if ((getBoardStorage()?.activeId ?? "default") === boardId) {
+        onFilesSaved();
+      }
     },
     SAVE_TO_LOCAL_STORAGE_TIMEOUT,
   );
@@ -149,12 +171,33 @@ export class LocalData {
   ) => {
     // we need to make the `isSavePaused` check synchronously (undebounced)
     if (!this.isSavePaused()) {
-      this._save(elements, appState, files, onFilesSaved);
+      this._save(
+        elements,
+        appState,
+        files,
+        onFilesSaved,
+        getBoardStorage()?.activeId ?? "default",
+      );
     }
   };
 
   static flushSave = () => {
     this._save.flush();
+  };
+
+  /** Persist the outgoing scene before changing which board receives saves. */
+  static saveBeforeSwitch = (
+    elements: readonly ExcalidrawElement[],
+    appState: AppState,
+    files: BinaryFiles,
+  ) => {
+    this.flushSave();
+    if (!saveDataStateToLocalStorage(elements, appState)) {
+      throw new Error(
+        "Your board could not be saved. Free up browser storage and try again.",
+      );
+    }
+    void this.fileStorage.saveFiles({ elements, files });
   };
 
   private static locker = new Locker<SavingLockTypes>();

@@ -8,6 +8,8 @@ import type { AppState } from "@excalidraw/excalidraw/types";
 
 import { STORAGE_KEYS } from "../app_constants";
 
+import { getActiveSceneStorageKeys } from "./boards";
+
 export const saveUsernameToLocalStorage = (username: string) => {
   try {
     localStorage.setItem(
@@ -39,8 +41,9 @@ export const importFromLocalStorage = () => {
   let savedState = null;
 
   try {
-    savedElements = localStorage.getItem(STORAGE_KEYS.LOCAL_STORAGE_ELEMENTS);
-    savedState = localStorage.getItem(STORAGE_KEYS.LOCAL_STORAGE_APP_STATE);
+    const keys = getActiveSceneStorageKeys();
+    savedElements = localStorage.getItem(keys.elements);
+    savedState = localStorage.getItem(keys.appState);
   } catch (error: any) {
     // Unable to access localStorage
     console.error(error);
@@ -75,7 +78,7 @@ export const importFromLocalStorage = () => {
 
 export const getElementsStorageSize = () => {
   try {
-    const elements = localStorage.getItem(STORAGE_KEYS.LOCAL_STORAGE_ELEMENTS);
+    const elements = localStorage.getItem(getActiveSceneStorageKeys().elements);
     const elementsSize = elements?.length || 0;
     return elementsSize;
   } catch (error: any) {
@@ -86,7 +89,7 @@ export const getElementsStorageSize = () => {
 
 export const getTotalStorageSize = () => {
   try {
-    const appState = localStorage.getItem(STORAGE_KEYS.LOCAL_STORAGE_APP_STATE);
+    const appState = localStorage.getItem(getActiveSceneStorageKeys().appState);
     const collab = localStorage.getItem(STORAGE_KEYS.LOCAL_STORAGE_COLLAB);
 
     const appStateSize = appState?.length || 0;
