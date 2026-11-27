@@ -20,8 +20,6 @@
     "copyAsPng": "Copy to clipboard as PNG",
     "copyAsSvg": "Copy to clipboard as SVG",
     "copyText": "Copy to clipboard as text",
-    "copySource": "Copy source to clipboard",
-    "convertToCode": "Convert to code",
     "bringForward": "Bring forward",
     "sendToBack": "Send to back",
     "bringToFront": "Bring to front",
@@ -177,7 +175,6 @@
     "selectAllElementsInFrame": "Select all elements in frame",
     "removeAllElementsFromFrame": "Remove all elements from frame",
     "eyeDropper": "Pick color from canvas",
-    "textToDiagram": "Text to diagram",
     "prompt": "Prompt",
     "followUs": "Follow us",
     "discordChat": "Discord chat",
@@ -342,7 +339,6 @@
     "link": "Add / Update link for a selected shape",
     "eraser": "Eraser",
     "frame": "Frame tool",
-    "magicframe": "Wireframe to code",
     "stickynote": "Sticky note",
     "embeddable": "Web Embed",
     "laser": "Laser pointer",
@@ -368,7 +364,6 @@
     "image": "Image",
     "group": "Group",
     "frame": "Frame",
-    "magicframe": "Wireframe to code",
     "stickynote": "Sticky note",
     "embeddable": "Web Embed",
     "selection": "Selection",
@@ -675,6 +670,7 @@
     "replacedToast": "Content replaced. {{shortcut}} to undo"
   },
   "mermaid": {
+    "retry": "Retry",
     "title": "Mermaid to Excalidraw",
     "button": "Insert",
     "description": "<flowchartLink>Flowcharts</flowchartLink>, <sequenceLink>Sequence</sequenceLink>, <classLink>Class</classLink>, <stateLink>State</stateLink> and <erdLink>Entity Relationship</erdLink> diagrams, <ganttLink>Gantt charts</ganttLink>, <quadrantLink>Quadrant charts</quadrantLink> and <timelineLink>Timelines</timelineLink> are converted to Excalidraw elements. Other types are inserted as an image.",
@@ -686,52 +682,6 @@
     "loadError": "Couldn't load Mermaid. Check your internet connection and try again.",
     "loadErrorReload": "Couldn't load Mermaid. Reload the page to try again.",
     "reload": "Reload"
-  },
-  "ttd": {
-    "error": "Error!"
-  },
-  "chat": {
-    "inputPlaceholder": "Start typing your diagram idea here... ({{shortcut}} for new line)",
-    "inputPlaceholderWithMessages": "Continue refining your diagram...",
-    "generating": "Generating...",
-    "rateLimitRemaining": "{{count}} requests left today",
-    "role": {
-      "user": "You",
-      "assistant": "AI Assistant",
-      "system": "System"
-    },
-    "aiBeta": "AI Beta",
-    "label": "Chat",
-    "menu": "Menu",
-    "newChat": "New Chat",
-    "deleteChat": "Delete chat",
-    "deleteMessage": "Delete message",
-    "viewAsMermaid": "View as Mermaid",
-    "placeholder": {
-      "title": "Let's design your diagram",
-      "description": "Describe the diagram you want to create, and we'll generate it for you.",
-      "hint": "At the moment we know Flowchart, Sequence, Class, State, and Entity Relationship diagrams."
-    },
-    "preview": "Preview",
-    "insert": "Insert",
-    "retry": "Retry",
-    "errors": {
-      "promptTooShort": "Prompt is too short (min {{min}} characters)",
-      "promptTooLong": "Prompt is too long (max {{max}} characters)",
-      "generationFailed": "Generation failed",
-      "invalidDiagram": "Generated an invalid diagram :(. You may edit manually, retry with auto-fix, or try a different prompt.",
-      "fixInMermaid": "Edit Mermaid manually →",
-      "aiRepair": "Regenerate (auto-fix) →",
-      "requestAborted": "Request aborted",
-      "requestFailed": "Request failed",
-      "mermaidParseError": "Mermaid syntax error"
-    },
-    "rateLimit": {
-      "messageLimit": "You've hit your AI limit on the free plan. Try out Excalidraw+ for more or come back tomorrow.",
-      "generalRateLimit": "Hold your horses, you're too fast for us! Please wait a moment before trying again.",
-      "messageLimitInputPlaceholder": "You've reached your message limit"
-    },
-    "upsellBtnLabel": "Upgrade to Plus"
   },
   "quickSearch": {
     "placeholder": "Quick search"

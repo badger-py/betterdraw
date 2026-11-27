@@ -17,8 +17,6 @@
     "copyAsPng": "PNG olaraq panoya kopyala",
     "copyAsSvg": "SVG olaraq panoya kopyala",
     "copyText": "Mətn olaraq panoya kopyala",
-    "copySource": "Mənbəni kopyala",
-    "convertToCode": "Koda çevir",
     "bringForward": "Önə daşı",
     "sendToBack": "Geriyə göndərin",
     "bringToFront": "Önə gətirin",
@@ -173,7 +171,6 @@
     "selectAllElementsInFrame": "",
     "removeAllElementsFromFrame": "",
     "eyeDropper": "",
-    "textToDiagram": "",
     "prompt": "",
     "followUs": "",
     "discordChat": "",
@@ -331,7 +328,6 @@
     "link": "",
     "eraser": "",
     "frame": "",
-    "magicframe": "",
     "embeddable": "",
     "laser": "",
     "autoshape": "",
@@ -356,7 +352,6 @@
     "image": "",
     "group": "",
     "frame": "",
-    "magicframe": "",
     "embeddable": "",
     "selection": "",
     "iframe": ""
@@ -650,6 +645,7 @@
     }
   },
   "mermaid": {
+    "retry": "",
     "title": "",
     "button": "",
     "description": "",
@@ -658,52 +654,6 @@
     "label": "",
     "inputPlaceholder": "",
     "autoFixAvailable": ""
-  },
-  "ttd": {
-    "error": ""
-  },
-  "chat": {
-    "inputPlaceholder": "",
-    "inputPlaceholderWithMessages": "",
-    "generating": "",
-    "rateLimitRemaining": "",
-    "role": {
-      "user": "",
-      "assistant": "",
-      "system": ""
-    },
-    "aiBeta": "",
-    "label": "",
-    "menu": "",
-    "newChat": "",
-    "deleteChat": "",
-    "deleteMessage": "",
-    "viewAsMermaid": "",
-    "placeholder": {
-      "title": "",
-      "description": "",
-      "hint": ""
-    },
-    "preview": "",
-    "insert": "",
-    "retry": "",
-    "errors": {
-      "promptTooShort": "",
-      "promptTooLong": "",
-      "generationFailed": "",
-      "invalidDiagram": "",
-      "fixInMermaid": "",
-      "aiRepair": "",
-      "requestAborted": "",
-      "requestFailed": "",
-      "mermaidParseError": ""
-    },
-    "rateLimit": {
-      "messageLimit": "",
-      "generalRateLimit": "",
-      "messageLimitInputPlaceholder": ""
-    },
-    "upsellBtnLabel": ""
   },
   "quickSearch": {
     "placeholder": ""

@@ -17,8 +17,6 @@
     "copyAsPng": "Kopiuj do schowka jako plik PNG",
     "copyAsSvg": "Kopiuj do schowka jako plik SVG",
     "copyText": "Kopiuj do schowka jako tekst",
-    "copySource": "Kopiuj źródło do schowka",
-    "convertToCode": "Skonwertuj na kod",
     "bringForward": "Przesuń warstwę wyżej",
     "sendToBack": "Przenieś na spód",
     "bringToFront": "Przenieś na wierzch",
@@ -173,7 +171,6 @@
     "selectAllElementsInFrame": "Zaznacz wszystkie elementy w ramce",
     "removeAllElementsFromFrame": "Usuń wszystkie elementy z ramki",
     "eyeDropper": "Wybierz kolor z płótna",
-    "textToDiagram": "Generuj diagram z opisu",
     "prompt": "Opis",
     "followUs": "Obserwuj nas",
     "discordChat": "Czat Discorda",
@@ -331,7 +328,6 @@
     "link": "Dodaj/aktualizuj link dla wybranego kształtu",
     "eraser": "Gumka",
     "frame": "Ramka",
-    "magicframe": "Wireframe do kodu",
     "embeddable": "Osadzenie z internetu",
     "laser": "Wskaźnik laserowy",
     "autoshape": "",
@@ -356,7 +352,6 @@
     "image": "Obraz",
     "group": "Grupa",
     "frame": "Ramka",
-    "magicframe": "Kod ze szkicu",
     "embeddable": "Osadzenie",
     "selection": "Zaznaczenie",
     "iframe": "IFrame"
@@ -650,6 +645,7 @@
     }
   },
   "mermaid": {
+    "retry": "",
     "title": "Konwertuj diagram Mermaid do Excalidraw",
     "button": "Wstaw",
     "description": "",
@@ -658,52 +654,6 @@
     "label": "",
     "inputPlaceholder": "",
     "autoFixAvailable": ""
-  },
-  "ttd": {
-    "error": ""
-  },
-  "chat": {
-    "inputPlaceholder": "",
-    "inputPlaceholderWithMessages": "",
-    "generating": "",
-    "rateLimitRemaining": "",
-    "role": {
-      "user": "",
-      "assistant": "",
-      "system": ""
-    },
-    "aiBeta": "",
-    "label": "",
-    "menu": "",
-    "newChat": "",
-    "deleteChat": "",
-    "deleteMessage": "",
-    "viewAsMermaid": "",
-    "placeholder": {
-      "title": "",
-      "description": "",
-      "hint": ""
-    },
-    "preview": "",
-    "insert": "",
-    "retry": "",
-    "errors": {
-      "promptTooShort": "",
-      "promptTooLong": "",
-      "generationFailed": "",
-      "invalidDiagram": "",
-      "fixInMermaid": "",
-      "aiRepair": "",
-      "requestAborted": "",
-      "requestFailed": "",
-      "mermaidParseError": ""
-    },
-    "rateLimit": {
-      "messageLimit": "",
-      "generalRateLimit": "",
-      "messageLimitInputPlaceholder": ""
-    },
-    "upsellBtnLabel": ""
   },
   "quickSearch": {
     "placeholder": "Szybkie wyszukiwanie"

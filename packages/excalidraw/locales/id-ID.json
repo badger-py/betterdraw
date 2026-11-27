@@ -17,8 +17,6 @@
     "copyAsPng": "Salin ke papan klip sebagai PNG",
     "copyAsSvg": "Salin ke papan klip sebagai SVG",
     "copyText": "Salin ke papan klip sebagai teks",
-    "copySource": "Salin sumber ke papan klip",
-    "convertToCode": "Konversi ke kode",
     "bringForward": "Bawa maju",
     "sendToBack": "Kirim ke belakang",
     "bringToFront": "Bawa ke depan",
@@ -173,7 +171,6 @@
     "selectAllElementsInFrame": "Pilih semua unsur di bingkai",
     "removeAllElementsFromFrame": "Hapus semua unsur dari bingkai",
     "eyeDropper": "Ambil warna dari kanvas",
-    "textToDiagram": "Teks menjadi diagram",
     "prompt": "Prompt",
     "followUs": "Ikuti kami",
     "discordChat": "Obrolan Discord",
@@ -331,7 +328,6 @@
     "link": "Tambah/Perbarui tautan untuk bentuk yang dipilih",
     "eraser": "Penghapus",
     "frame": "Alat bingkai",
-    "magicframe": "Wireframe menjadi code",
     "embeddable": "Sematan Web",
     "laser": "Penunjuk laser",
     "autoshape": "Gambar ke bentuk",
@@ -356,7 +352,6 @@
     "image": "Gambar",
     "group": "Kelompok",
     "frame": "Bingkai",
-    "magicframe": "Wireframe-kan code",
     "embeddable": "Sematan Web",
     "selection": "Seleksi",
     "iframe": "IFrame"
@@ -650,6 +645,7 @@
     }
   },
   "mermaid": {
+    "retry": "Coba lagi",
     "title": "Mermaid menjadi Excalidraw",
     "button": "Sisipkan",
     "description": "Saat ini hanya Diagram  Diagram Alir  ,  Urutan  ,  Kelas  , dan  Hubungan Entitas  yang didukung. Jenis lainnya akan dirender sebagai gambar di Excalidraw .",
@@ -658,52 +654,6 @@
     "label": "Mermaid",
     "inputPlaceholder": "Tulis definisi diagram Mermaid di sini...",
     "autoFixAvailable": "Perbaikan otomatis tersedia"
-  },
-  "ttd": {
-    "error": "Terjadi kesalahan!"
-  },
-  "chat": {
-    "inputPlaceholder": "Mulai ketik ide diagram Anda di sini... ( {{shortcut}} untuk baris baru)",
-    "inputPlaceholderWithMessages": "Lanjutkan menyempurnakan diagram Anda...",
-    "generating": "Membuat...",
-    "rateLimitRemaining": "Sisa {{count}} permintaan hari ini",
-    "role": {
-      "user": "Kamu",
-      "assistant": "Asisten AI",
-      "system": "Sistem"
-    },
-    "aiBeta": "AI Beta",
-    "label": "Percakapan",
-    "menu": "Menu",
-    "newChat": "Percakapan baru",
-    "deleteChat": "Hapus percakapan",
-    "deleteMessage": "Hapus pesan",
-    "viewAsMermaid": "Tampilkan sebagai diagram Mermaid",
-    "placeholder": {
-      "title": "Mari rancang diagram anda",
-      "description": "Jelaskan diagram yang ingin dibuat, lalu kami akan membuatnya untuk Anda.",
-      "hint": "Saat ini kami mendukung diagram Diagram Alir, Urutan, Kelas, Keadaan, dan Hubungan Entitas."
-    },
-    "preview": "Pratinjau",
-    "insert": "Sisipkan",
-    "retry": "Coba lagi",
-    "errors": {
-      "promptTooShort": "Prompt terlalu pendek (min {{min}} karakter)",
-      "promptTooLong": "Prompt terlalu panjang (maks {{max}} karakter)",
-      "generationFailed": "Pembuatan gagal",
-      "invalidDiagram": "Diagram yang dihasilkan tidak valid :(. Anda dapat mengeditnya secara manual, mencoba lagi dengan perbaikan otomatis, atau menggunakan prompt yang berbeda.",
-      "fixInMermaid": "Edit diagram Mermaid secara manual →",
-      "aiRepair": "Buat ulang (perbaikan otomatis) →",
-      "requestAborted": "Permintaan dibatalkan",
-      "requestFailed": "Permintaan tidak berhasil",
-      "mermaidParseError": "Kesalahan sintaks Mermaid"
-    },
-    "rateLimit": {
-      "messageLimit": "Anda telah mencapai batas AI pada paket gratis. Coba Excalidraw + untuk akses lebih atau kembali lagi besok.",
-      "generalRateLimit": "Tunggu sebentar, Anda terlalu cepat! Harap tunggu sejenak sebelum mencoba lagi.",
-      "messageLimitInputPlaceholder": "Anda telah mencapai batas pesan anda"
-    },
-    "upsellBtnLabel": "Tingkatkan ke Plus"
   },
   "quickSearch": {
     "placeholder": "Pencarian Cepat"

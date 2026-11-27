@@ -17,8 +17,6 @@
     "copyAsPng": "Copiere în memoria temporară ca PNG",
     "copyAsSvg": "Copiere în memoria temporară ca SVG",
     "copyText": "Copiere în memoria temporară ca text",
-    "copySource": "Copiere sursă în memoria temporară",
-    "convertToCode": "Convertire în cod",
     "bringForward": "Aducere în plan apropiat",
     "sendToBack": "Trimitere în ultimul plan",
     "bringToFront": "Aducere în prim plan",
@@ -173,7 +171,6 @@
     "selectAllElementsInFrame": "Selectează toate elementele din cadru",
     "removeAllElementsFromFrame": "Elimină toate elementele din cadru",
     "eyeDropper": "Alegere culoare din pânză",
-    "textToDiagram": "Text la diagramă",
     "prompt": "Mesaj sistem",
     "followUs": "Urmărește-ne",
     "discordChat": "Conversații pe Discord",
@@ -331,7 +328,6 @@
     "link": "Adăugare/actualizare link pentru o formă selectată",
     "eraser": "Radieră",
     "frame": "Instrument cadru",
-    "magicframe": "Structură-de-fire la cod",
     "embeddable": "Încorporare web",
     "laser": "Indicator laser",
     "autoshape": "Desenează la formă",
@@ -356,7 +352,6 @@
     "image": "Imagine",
     "group": "Grup",
     "frame": "Cadru",
-    "magicframe": "Structură-de-fire la cod",
     "embeddable": "Încorporare web",
     "selection": "Selecție",
     "iframe": "iFrame"
@@ -650,6 +645,7 @@
     }
   },
   "mermaid": {
+    "retry": "Reîncercare",
     "title": "Mermaid la Excalidraw",
     "button": "Introducere",
     "description": "În prezent, numai <flowchartLink>schemele logice</flowchartLink>, <sequenceLink>diagramele de secvență</sequenceLink>, <classLink>diagramele de clasă</classLink> și <erdLink>diagramele entitate-asociere</erdLink> sunt acceptate. Celelalte tipuri vor fi redate ca imagine în Excalidraw.",
@@ -658,52 +654,6 @@
     "label": "Mermaid",
     "inputPlaceholder": "Scrie definiţia diagramei Mermaid aici...",
     "autoFixAvailable": "Este disponibilă funcția de fixare automată"
-  },
-  "ttd": {
-    "error": "Eroare!"
-  },
-  "chat": {
-    "inputPlaceholder": "Începe să îți introduci ideea de diagramă aici... ({{shortcut}} pentru linia nouă)",
-    "inputPlaceholderWithMessages": "Continuă rafinarea diagramei...",
-    "generating": "Se generează...",
-    "rateLimitRemaining": "Cereri rămase astăzi: {{count}}",
-    "role": {
-      "user": "Tu",
-      "assistant": "Asistent IA",
-      "system": "Sistem"
-    },
-    "aiBeta": "Beta IA",
-    "label": "Conversație",
-    "menu": "Meniu",
-    "newChat": "Conversație nouă",
-    "deleteChat": "Ștergere conversație",
-    "deleteMessage": "Ștergere mesaj",
-    "viewAsMermaid": "Vizualizare ca Mermaid",
-    "placeholder": {
-      "title": "Hai să-ți proiectăm diagrama",
-      "description": "Descrie diagrama pe care vrei să o creezi și o vom genera pentru tine.",
-      "hint": "În prezent, cunoaștem schemele logice și diagramele de secvență, stare, clasă și entitate-asociere."
-    },
-    "preview": "Previzualizare",
-    "insert": "Introducere",
-    "retry": "Reîncercare",
-    "errors": {
-      "promptTooShort": "Solicitarea este prea scurtă (min. {{min}} caractere)",
-      "promptTooLong": "Solicitarea este prea lungă (max. {{max}} caractere)",
-      "generationFailed": "Generare nereușită",
-      "invalidDiagram": "A generat o diagramă nevalidă :(. Poți edita manual, reîncerca cu funcția de fixare automată sau încerca o altă solicitare.",
-      "fixInMermaid": "Editare Mermaid manual →",
-      "aiRepair": "Regenerare (fixare automată) →",
-      "requestAborted": "Cerere anulată",
-      "requestFailed": "Cerere nereușită",
-      "mermaidParseError": "Eroare de sintaxă Mermaid"
-    },
-    "rateLimit": {
-      "messageLimit": "Ai atins limita IA la planul gratuit. Încearcă Excalidraw+ pentru mai multe sau revino mâine.",
-      "generalRateLimit": "Stai puțin, te grăbești! Așteaptă un moment înainte de a reîncerca.",
-      "messageLimitInputPlaceholder": "Ai atins limita de mesaje"
-    },
-    "upsellBtnLabel": "Actualizare la Plus"
   },
   "quickSearch": {
     "placeholder": "Căutare rapidă"

@@ -30,7 +30,6 @@ import type {
   Theme,
   StrokeRoundness,
   ExcalidrawEmbeddableElement,
-  ExcalidrawMagicFrameElement,
   ExcalidrawFrameLikeElement,
   ExcalidrawElementType,
   ExcalidrawIframeLikeElement,
@@ -163,7 +162,6 @@ export type ToolType =
   | "eraser"
   | "hand"
   | "frame"
-  | "magicframe"
   | "stickynote"
   | "embeddable"
   | "laser"
@@ -491,7 +489,7 @@ export interface AppState {
   openDialog:
     | null
     | { name: "imageExport" | "help" | "jsonExport" }
-    | { name: "ttd"; tab: "text-to-diagram" | "mermaid" }
+    | { name: "mermaid" }
     | { name: "commandPalette" }
     | { name: "settings" }
     | { name: "elementLinkSelector"; sourceElementId: ExcalidrawElement["id"] }
@@ -1069,7 +1067,6 @@ export interface ExcalidrawProps {
     element: NonDeleted<ExcalidrawEmbeddableElement>,
     appState: AppState,
   ) => JSX.Element | null;
-  aiEnabled?: boolean;
   showDeprecatedFonts?: boolean;
   renderScrollbars?: boolean;
   viewportStatusFrame?: ViewportStatusFrame | null;
@@ -1196,7 +1193,6 @@ export type AppProps = Merge<
     handleKeyboardGlobally: boolean;
     isCollaborating: boolean;
     children?: React.ReactNode;
-    aiEnabled: boolean;
   }
 >;
 
@@ -1239,7 +1235,6 @@ export type AppClassProperties = {
   setActiveTool: App["setActiveTool"];
   setOpenDialog: App["setOpenDialog"];
   insertEmbeddableElement: App["insertEmbeddableElement"];
-  onMagicframeToolSelect: App["onMagicframeToolSelect"];
   getName: App["getName"];
   dismissLinearEditor: App["dismissLinearEditor"];
   flowchart: App["flowchart"];
@@ -1256,8 +1251,6 @@ export type AppClassProperties = {
   modifiers: App["modifiers"];
   isToolLocked: App["isToolLocked"];
   getEffectiveGridSize: App["getEffectiveGridSize"];
-  setPlugins: App["setPlugins"];
-  plugins: App["plugins"];
   visibleElements: App["visibleElements"];
   excalidrawContainerValue: App["excalidrawContainerValue"];
 
@@ -1504,9 +1497,7 @@ export type FrameNameBounds = {
 };
 
 export type FrameNameBoundsCache = {
-  get: (
-    frameElement: ExcalidrawFrameLikeElement | ExcalidrawMagicFrameElement,
-  ) => FrameNameBounds | null;
+  get: (frameElement: ExcalidrawFrameLikeElement) => FrameNameBounds | null;
   _cache: Map<
     string,
     FrameNameBounds & {
@@ -1547,17 +1538,6 @@ export type PendingExcalidrawElements = NonDeletedExcalidrawElement[];
 export type NullableGridSize =
   | (AppState["gridSize"] & MakeBrand<"NullableGridSize">)
   | null;
-
-export type GenerateDiagramToCode = (props: {
-  frame: NonDeleted<ExcalidrawMagicFrameElement>;
-  children: readonly NonDeletedExcalidrawElement[];
-  /**
-   * Optional streaming hook. Call with the accumulated response text as it
-   * streams in so the editor can progressively render the partial HTML
-   * inside the generated frame.
-   */
-  onPartial?: (html: string) => void;
-}) => MaybePromise<{ html: string }>;
 
 export type Offsets = Partial<{
   top: number;

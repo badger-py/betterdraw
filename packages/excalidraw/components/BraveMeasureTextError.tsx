@@ -1,3 +1,5 @@
+import { t } from "../i18n";
+
 import Trans from "./Trans";
 
 const BraveMeasureTextError = () => {
@@ -26,15 +28,9 @@ const BraveMeasureTextError = () => {
         />
       </p>
       <p>
-        <Trans
-          i18nKey="errors.brave_measure_text_error.line4"
-          issueLink={(el) => (
-            <a href="https://github.com/excalidraw/excalidraw/issues/new">
-              {el}
-            </a>
-          )}
-          discordLink={(el) => <a href="https://discord.gg/UexuTaE">{el}.</a>}
-        />
+        <a href="https://github.com/excalidraw/excalidraw/issues/new">
+          {t("helpDialog.github")}
+        </a>
       </p>
     </div>
   );

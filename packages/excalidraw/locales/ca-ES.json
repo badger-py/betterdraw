@@ -17,8 +17,6 @@
     "copyAsPng": "Copia al porta-retalls com a PNG",
     "copyAsSvg": "Copia al porta-retalls com a SVG",
     "copyText": "Copia al porta-retalls com a text",
-    "copySource": "Copia al porta-retalls",
-    "convertToCode": "Converteix a codi",
     "bringForward": "Porta endavant",
     "sendToBack": "Envia enrere",
     "bringToFront": "Porta al davant",
@@ -173,7 +171,6 @@
     "selectAllElementsInFrame": "Selecciona tots els elements del marc",
     "removeAllElementsFromFrame": "Elimina tots els elements del marc",
     "eyeDropper": "Tria un color del llenç",
-    "textToDiagram": "Text a diagrama",
     "prompt": "Prompt",
     "followUs": "Seguiu-nos",
     "discordChat": "Xat de Discord",
@@ -331,7 +328,6 @@
     "link": "Afegeix/actualitza l'enllaç per a una forma seleccionada",
     "eraser": "Esborrador",
     "frame": "Eina de marc",
-    "magicframe": "De Wireframe a codi",
     "embeddable": "Incrustació Web",
     "laser": "Punter làser",
     "autoshape": "",
@@ -356,7 +352,6 @@
     "image": "Imatge",
     "group": "Grup",
     "frame": "Marc",
-    "magicframe": "De Wireframe a codi",
     "embeddable": "Incrustació Web",
     "selection": "Selecció",
     "iframe": "IFrame"
@@ -650,6 +645,7 @@
     }
   },
   "mermaid": {
+    "retry": "",
     "title": "Mermaid a Excalidraw",
     "button": "Inseriu",
     "description": "",
@@ -658,52 +654,6 @@
     "label": "",
     "inputPlaceholder": "",
     "autoFixAvailable": ""
-  },
-  "ttd": {
-    "error": ""
-  },
-  "chat": {
-    "inputPlaceholder": "",
-    "inputPlaceholderWithMessages": "",
-    "generating": "",
-    "rateLimitRemaining": "",
-    "role": {
-      "user": "",
-      "assistant": "",
-      "system": ""
-    },
-    "aiBeta": "",
-    "label": "",
-    "menu": "",
-    "newChat": "",
-    "deleteChat": "",
-    "deleteMessage": "",
-    "viewAsMermaid": "",
-    "placeholder": {
-      "title": "",
-      "description": "",
-      "hint": ""
-    },
-    "preview": "",
-    "insert": "",
-    "retry": "",
-    "errors": {
-      "promptTooShort": "",
-      "promptTooLong": "",
-      "generationFailed": "",
-      "invalidDiagram": "",
-      "fixInMermaid": "",
-      "aiRepair": "",
-      "requestAborted": "",
-      "requestFailed": "",
-      "mermaidParseError": ""
-    },
-    "rateLimit": {
-      "messageLimit": "",
-      "generalRateLimit": "",
-      "messageLimitInputPlaceholder": ""
-    },
-    "upsellBtnLabel": ""
   },
   "quickSearch": {
     "placeholder": "Cerca ràpida"

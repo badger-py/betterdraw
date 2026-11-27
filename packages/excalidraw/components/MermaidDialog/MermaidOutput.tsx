@@ -15,29 +15,27 @@ import {
 
 import type { MermaidToExcalidrawLibProps } from "./types";
 
-interface TTDDialogOutputProps {
+interface MermaidOutputProps {
   error: Error | null;
   canvasRef: React.RefObject<HTMLDivElement | null>;
   loadStatus: MermaidToExcalidrawLibProps["status"];
   loadErrorReloadRequired?: boolean;
   onRetryLoad?: () => void;
-  hideErrorDetails?: boolean;
   sourceText?: string;
   autoFixAvailable?: boolean;
   onApplyAutoFix?: () => void;
 }
 
-export const TTDDialogOutput = ({
+export const MermaidOutput = ({
   error,
   canvasRef,
   loadStatus,
   loadErrorReloadRequired,
   onRetryLoad,
-  hideErrorDetails,
   sourceText,
   autoFixAvailable,
   onApplyAutoFix,
-}: TTDDialogOutputProps) => {
+}: MermaidOutputProps) => {
   const app = useApp();
   const loadFailed = loadStatus === "error";
   // a chunk failing to load is shown as a load failure (see `loadStatus`),
@@ -45,57 +43,53 @@ export const TTDDialogOutput = ({
   const parseError = isModuleLoadError(error) ? null : error;
 
   const errorMessage = parseError
-    ? hideErrorDetails
-      ? t("chat.errors.mermaidParseError")
-      : formatMermaidParseErrorMessage(parseError.message)
+    ? formatMermaidParseErrorMessage(parseError.message)
     : null;
-  const syntaxGuidance =
-    parseError && !hideErrorDetails
-      ? getMermaidSyntaxErrorGuidance(parseError.message, sourceText)
-      : null;
-  const showAutoFixButton =
-    !!autoFixAvailable && !!onApplyAutoFix && !hideErrorDetails;
+  const syntaxGuidance = parseError
+    ? getMermaidSyntaxErrorGuidance(parseError.message, sourceText)
+    : null;
+  const showAutoFixButton = !!autoFixAvailable && !!onApplyAutoFix;
 
   const errorMessageLines = errorMessage?.split(/\r?\n/) ?? [];
 
   return (
     <div
-      className={`ttd-dialog-output-wrapper ${
-        parseError || loadFailed ? "ttd-dialog-output-wrapper--error" : ""
+      className={`mermaid-dialog-output-wrapper ${
+        parseError || loadFailed ? "mermaid-dialog-output-wrapper--error" : ""
       }`}
     >
       {parseError && !loadFailed && (
         <div
           key="error"
-          data-testid="ttd-dialog-output-error"
-          className="ttd-dialog-output-error"
+          data-testid="mermaid-dialog-output-error"
+          className="mermaid-dialog-output-error"
         >
-          <div className="ttd-dialog-output-error-content">
-            <div className="ttd-dialog-output-error-icon">
+          <div className="mermaid-dialog-output-error-content">
+            <div className="mermaid-dialog-output-error-icon">
               {alertTriangleIcon}
             </div>
             {syntaxGuidance && (
-              <div className="ttd-dialog-output-error-summary">
-                <div className="ttd-dialog-output-error-summary__headline">
+              <div className="mermaid-dialog-output-error-summary">
+                <div className="mermaid-dialog-output-error-summary__headline">
                   {syntaxGuidance.summary}
                 </div>
-                <div className="ttd-dialog-output-error-summary__label">
+                <div className="mermaid-dialog-output-error-summary__label">
                   Likely causes:
                 </div>
-                <ul className="ttd-dialog-output-error-summary__causes">
+                <ul className="mermaid-dialog-output-error-summary__causes">
                   {syntaxGuidance.likelyCauses.map((cause) => (
                     <li key={cause}>{cause}</li>
                   ))}
                 </ul>
               </div>
             )}
-            <div className="ttd-dialog-output-error-message">
+            <div className="mermaid-dialog-output-error-message">
               {errorMessageLines.map((line, index) => (
                 <span
                   key={`error-line-${index}`}
                   className={
                     isMermaidCaretLine(line)
-                      ? "ttd-dialog-output-error-message__caret"
+                      ? "mermaid-dialog-output-error-message__caret"
                       : undefined
                   }
                 >
@@ -104,39 +98,37 @@ export const TTDDialogOutput = ({
                 </span>
               ))}
             </div>
-            {!hideErrorDetails && (
-              <div className="ttd-dialog-output-error-autofix-slot">
-                {showAutoFixButton ? (
-                  <Button
-                    className="ttd-dialog-panel-button ttd-dialog-output-error-autofix"
-                    onSelect={onApplyAutoFix}
-                  >
-                    {t("mermaid.autoFixAvailable")}
-                  </Button>
-                ) : null}
-              </div>
-            )}
+            <div className="mermaid-dialog-output-error-autofix-slot">
+              {showAutoFixButton && (
+                <Button
+                  className="mermaid-dialog-panel-button mermaid-dialog-output-error-autofix"
+                  onSelect={onApplyAutoFix}
+                >
+                  {t("mermaid.autoFixAvailable")}
+                </Button>
+              )}
+            </div>
           </div>
         </div>
       )}
       {loadFailed ? (
         <div
           key="load-error"
-          data-testid="ttd-dialog-output-load-error"
-          className="ttd-dialog-output-error"
+          data-testid="mermaid-dialog-output-load-error"
+          className="mermaid-dialog-output-error"
         >
-          <div className="ttd-dialog-output-error-content">
-            <div className="ttd-dialog-output-error-icon">
+          <div className="mermaid-dialog-output-error-content">
+            <div className="mermaid-dialog-output-error-icon">
               {alertTriangleIcon}
             </div>
-            <div className="ttd-dialog-output-error-title">
+            <div className="mermaid-dialog-output-error-title">
               {loadErrorReloadRequired
                 ? t("mermaid.loadErrorReload")
                 : t("mermaid.loadError")}
             </div>
             {loadErrorReloadRequired ? (
               <Button
-                className="ttd-dialog-panel-button"
+                className="mermaid-dialog-panel-button"
                 onSelect={() => app.ownerWindow.location.reload()}
               >
                 {t("mermaid.reload")}
@@ -144,10 +136,10 @@ export const TTDDialogOutput = ({
             ) : (
               onRetryLoad && (
                 <Button
-                  className="ttd-dialog-panel-button"
+                  className="mermaid-dialog-panel-button"
                   onSelect={onRetryLoad}
                 >
-                  {t("chat.retry")}
+                  {t("mermaid.retry")}
                 </Button>
               )
             )}
@@ -156,11 +148,14 @@ export const TTDDialogOutput = ({
       ) : loadStatus === "loaded" ? (
         <div
           key="canvas"
-          className={clsx("ttd-dialog-output-canvas-container", {
+          className={clsx("mermaid-dialog-output-canvas-container", {
             invisible: !!parseError,
           })}
         >
-          <div ref={canvasRef} className="ttd-dialog-output-canvas-content" />
+          <div
+            ref={canvasRef}
+            className="mermaid-dialog-output-canvas-content"
+          />
         </div>
       ) : (
         <Spinner size="2rem" />

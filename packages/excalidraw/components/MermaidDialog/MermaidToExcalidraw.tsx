@@ -18,11 +18,13 @@ import Trans from "../Trans";
 
 import { useUIAppState } from "../../context/ui-appState";
 
-import { TTDDialogInput } from "./TTDDialogInput";
-import { TTDDialogOutput } from "./TTDDialogOutput";
-import { TTDDialogPanel } from "./TTDDialogPanel";
-import { TTDDialogPanels } from "./TTDDialogPanels";
-import { TTDDialogSubmitShortcut } from "./TTDDialogSubmitShortcut";
+import { Button } from "../Button";
+
+import { MermaidInput } from "./MermaidInput";
+import { MermaidOutput } from "./MermaidOutput";
+import { MermaidPanel } from "./MermaidPanel";
+import { MermaidPanels } from "./MermaidPanels";
+import { MermaidSubmitShortcut } from "./MermaidSubmitShortcut";
 import {
   getMermaidErrorLineNumber,
   isMermaidAutoFixableError,
@@ -81,11 +83,9 @@ const mermaidSyntaxLink = (page: string) => (el: React.ReactNode) =>
 const MermaidToExcalidraw = ({
   mermaidToExcalidrawLib,
   onRetryLoad,
-  isActive,
 }: {
   mermaidToExcalidrawLib: MermaidToExcalidrawLibProps;
   onRetryLoad?: () => void;
-  isActive?: boolean;
 }) => {
   const [text, setText] = useState(
     () =>
@@ -143,11 +143,9 @@ const MermaidToExcalidraw = ({
       }
     };
 
-    if (isActive) {
-      doRender();
-      debouncedSaveMermaidDefinition(deferredText);
-    }
-  }, [deferredText, mermaidToExcalidrawLib, isActive, theme, app]);
+    doRender();
+    debouncedSaveMermaidDefinition(deferredText);
+  }, [deferredText, mermaidToExcalidrawLib, theme, app]);
 
   useEffect(() => {
     const flush = () => debouncedSaveMermaidDefinition.flush();
@@ -166,7 +164,6 @@ const MermaidToExcalidraw = ({
     const errorMessage = error?.message ?? "";
     const sourceText = deferredText;
     const shouldTryAutoFix =
-      isActive &&
       isMermaidAutoFixableError(errorMessage) &&
       !!sourceText.trim() &&
       mermaidToExcalidrawLib.status === "loaded";
@@ -242,14 +239,13 @@ const MermaidToExcalidraw = ({
       cancelled = true;
       clearTimeout(timer);
     };
-  }, [deferredText, error?.message, isActive, mermaidToExcalidrawLib]);
+  }, [deferredText, error?.message, mermaidToExcalidrawLib]);
 
   const onInsertToEditor = () => {
     insertToEditor({
       app,
       data,
       text,
-      shouldSaveMermaidDataToStorage: true,
     });
   };
 
@@ -262,7 +258,7 @@ const MermaidToExcalidraw = ({
 
   return (
     <>
-      <div className="ttd-dialog-desc">
+      <div className="mermaid-dialog-desc">
         <Trans
           i18nKey="mermaid.description"
           flowchartLink={mermaidSyntaxLink("flowchart")}
@@ -275,9 +271,9 @@ const MermaidToExcalidraw = ({
           timelineLink={mermaidSyntaxLink("timeline")}
         />
       </div>
-      <TTDDialogPanels>
-        <TTDDialogPanel>
-          <TTDDialogInput
+      <MermaidPanels>
+        <MermaidPanel>
+          <MermaidInput
             input={text}
             placeholder={t("mermaid.inputPlaceholder")}
             onChange={(value) => setText(value)}
@@ -286,21 +282,22 @@ const MermaidToExcalidraw = ({
               onInsertToEditor();
             }}
           />
-        </TTDDialogPanel>
-        <TTDDialogPanel
-          panelActions={[
-            {
-              action: () => {
-                onInsertToEditor();
-              },
-              label: t("mermaid.button"),
-              icon: ArrowRightIcon,
-              variant: "button",
-            },
-          ]}
-          renderSubmitShortcut={() => <TTDDialogSubmitShortcut />}
+        </MermaidPanel>
+        <MermaidPanel
+          footer={
+            <>
+              <Button
+                className="mermaid-dialog-panel-button"
+                onSelect={onInsertToEditor}
+              >
+                {t("mermaid.button")}
+                <span>{ArrowRightIcon}</span>
+              </Button>
+              <MermaidSubmitShortcut />
+            </>
+          }
         >
-          <TTDDialogOutput
+          <MermaidOutput
             canvasRef={canvasRef}
             loadStatus={mermaidToExcalidrawLib.status}
             loadErrorReloadRequired={mermaidToExcalidrawLib.reloadRequired}
@@ -310,8 +307,8 @@ const MermaidToExcalidraw = ({
             autoFixAvailable={!!autoFixCandidate}
             onApplyAutoFix={onApplyAutoFix}
           />
-        </TTDDialogPanel>
-      </TTDDialogPanels>
+        </MermaidPanel>
+      </MermaidPanels>
     </>
   );
 };

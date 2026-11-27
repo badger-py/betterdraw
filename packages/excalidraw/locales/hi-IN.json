@@ -17,8 +17,6 @@
     "copyAsPng": "क्लिपबोर्ड पर पीएनजी के रूप में प्रतिलिपि बनायें",
     "copyAsSvg": "क्लिपबोर्ड पर एसवीजी के रूप में प्रतिलिपि बनायें",
     "copyText": "पाठ के रूप में क्लिपबोर्ड पर प्रतिलिपि बनायें",
-    "copySource": "स्त्रोत रूप में क्लिपबोर्ड पर प्रतिलिपि बनाएँ",
-    "convertToCode": "सांकेतिक लिपि में परिवर्तित करे",
     "bringForward": "सबसे सामने लाएं",
     "sendToBack": "पीछे भेजें",
     "bringToFront": "सामने लायें",
@@ -173,7 +171,6 @@
     "selectAllElementsInFrame": "चौखट के सर्व अवयव चुने",
     "removeAllElementsFromFrame": "चौखट से सर्व अवयव हटायें",
     "eyeDropper": "चित्रफलक से रंग चुने",
-    "textToDiagram": "पाठ से रेखाचित्र",
     "prompt": "प्रश्न",
     "followUs": "हमारा अनुकरण करें",
     "discordChat": "डिस्कॉर्ड संवाद",
@@ -331,7 +328,6 @@
     "link": "चयनित आकृति की कड़ी जोड़े/अद्यतन करें",
     "eraser": "रबड़",
     "frame": "चौखट उपकरण",
-    "magicframe": "तारिक ढाँचें को सांकेतिक लिपि में",
     "embeddable": "वेब जड़ायें",
     "laser": "लेसर टॉर्च",
     "autoshape": "",
@@ -356,7 +352,6 @@
     "image": "छवि",
     "group": "समूह",
     "frame": "ढांचा",
-    "magicframe": "तारिक ढाँचें को सांकेतिक लिपि में",
     "embeddable": "वेब जडें",
     "selection": "चयन",
     "iframe": "आईफ्रेम"
@@ -650,6 +645,7 @@
     }
   },
   "mermaid": {
+    "retry": "",
     "title": "मर्मेड से एक्सकाली में",
     "button": "सन्निवेश करे",
     "description": "",
@@ -658,52 +654,6 @@
     "label": "",
     "inputPlaceholder": "",
     "autoFixAvailable": ""
-  },
-  "ttd": {
-    "error": ""
-  },
-  "chat": {
-    "inputPlaceholder": "",
-    "inputPlaceholderWithMessages": "",
-    "generating": "",
-    "rateLimitRemaining": "",
-    "role": {
-      "user": "",
-      "assistant": "",
-      "system": ""
-    },
-    "aiBeta": "",
-    "label": "",
-    "menu": "",
-    "newChat": "",
-    "deleteChat": "",
-    "deleteMessage": "",
-    "viewAsMermaid": "",
-    "placeholder": {
-      "title": "",
-      "description": "",
-      "hint": ""
-    },
-    "preview": "",
-    "insert": "",
-    "retry": "",
-    "errors": {
-      "promptTooShort": "",
-      "promptTooLong": "",
-      "generationFailed": "",
-      "invalidDiagram": "",
-      "fixInMermaid": "",
-      "aiRepair": "",
-      "requestAborted": "",
-      "requestFailed": "",
-      "mermaidParseError": ""
-    },
-    "rateLimit": {
-      "messageLimit": "",
-      "generalRateLimit": "",
-      "messageLimitInputPlaceholder": ""
-    },
-    "upsellBtnLabel": ""
   },
   "quickSearch": {
     "placeholder": "त्वरित खोज"

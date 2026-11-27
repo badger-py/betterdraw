@@ -12,7 +12,7 @@ import { getTextEditor, updateTextEditor } from "./queries/dom";
 import { render, waitFor } from "./test-utils";
 
 // Mock CodeMirror deps so the dynamic import of CodeMirrorEditor fails,
-// causing TTDDialogInput to fall back to <textarea> in tests.
+// causing MermaidInput to fall back to <textarea> in tests.
 vi.mock("@codemirror/view", () => ({}));
 vi.mock("@codemirror/state", () => ({}));
 vi.mock("@codemirror/language", () => ({}));
@@ -94,33 +94,13 @@ mockMermaidToExcalidraw({
   },
 });
 
-const normalizeDialogSnapshot = (dialog: Element) => {
-  const dialogClone = dialog.cloneNode(true) as HTMLElement;
-
-  dialogClone
-    .querySelectorAll<HTMLElement>(".ttd-dialog-content")
-    .forEach((element) => {
-      // Radix Tabs injects this during initial mount animation prevention.
-      // Its presence depends on render timing and is unrelated to this test.
-      if (element.style.animationDuration === "0s") {
-        element.style.removeProperty("animation-duration");
-      }
-
-      if (!element.getAttribute("style")) {
-        element.removeAttribute("style");
-      }
-    });
-
-  return dialogClone.outerHTML;
-};
-
 describe("Test <MermaidToExcalidraw/>", () => {
   beforeEach(async () => {
     await render(
       <Excalidraw
         initialData={{
           appState: {
-            openDialog: { name: "ttd", tab: "mermaid" },
+            openDialog: { name: "mermaid" },
           },
         }}
       />,
@@ -128,9 +108,9 @@ describe("Test <MermaidToExcalidraw/>", () => {
   });
 
   it("should open mermaid popup when active tool is mermaid", async () => {
-    const dialog = document.querySelector(".ttd-dialog")!;
+    const dialog = document.querySelector(".mermaid-dialog")!;
     await waitFor(() => expect(dialog.querySelector("canvas")).not.toBeNull());
-    expect(normalizeDialogSnapshot(dialog)).toMatchSnapshot();
+    expect(dialog.outerHTML).toMatchSnapshot();
     // flowchart edges as elbow arrows
     expect(
       MermaidToExcalidrawLib.parseMermaidToExcalidraw,
@@ -140,11 +120,11 @@ describe("Test <MermaidToExcalidraw/>", () => {
   });
 
   it("should show error in preview when mermaid library throws error", async () => {
-    const dialog = document.querySelector(".ttd-dialog")!;
+    const dialog = document.querySelector(".mermaid-dialog")!;
 
     expect(dialog).not.toBeNull();
 
-    const selector = ".ttd-dialog-input";
+    const selector = ".mermaid-dialog-input";
     let editor = await getTextEditor({ selector, waitForEditor: true });
 
     expect(dialog.querySelector('[data-testid="mermaid-error"]')).toBeNull();
@@ -161,19 +141,21 @@ describe("Test <MermaidToExcalidraw/>", () => {
   });
 
   it("should show a load error when a diagram chunk fails to load", async () => {
-    const dialog = document.querySelector(".ttd-dialog")!;
-    const selector = ".ttd-dialog-input";
+    const dialog = document.querySelector(".mermaid-dialog")!;
+    const selector = ".mermaid-dialog-input";
     const editor = await getTextEditor({ selector, waitForEditor: true });
 
     updateTextEditor(editor, "sequenceDiagram");
 
     await waitFor(() =>
       expect(
-        dialog.querySelector('[data-testid="ttd-dialog-output-load-error"]'),
+        dialog.querySelector(
+          '[data-testid="mermaid-dialog-output-load-error"]',
+        ),
       ).not.toBeNull(),
     );
     expect(
-      dialog.querySelector('[data-testid="ttd-dialog-output-error"]'),
+      dialog.querySelector('[data-testid="mermaid-dialog-output-error"]'),
     ).toBeNull();
   });
 });

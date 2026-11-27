@@ -744,8 +744,7 @@ const renderElementToSvg = (
       break;
     }
     // frames are not rendered and only acts as a container
-    case "frame":
-    case "magicframe": {
+    case "frame": {
       if (
         renderConfig.frameRendering.enabled &&
         renderConfig.frameRendering.outline

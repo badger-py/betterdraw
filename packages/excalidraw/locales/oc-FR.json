@@ -17,8 +17,6 @@
     "copyAsPng": "Copiar al quichapapièrs coma PNG",
     "copyAsSvg": "Copiar al quichapapièrs coma SVG",
     "copyText": "Copiar al quichapapièrs coma tèxt",
-    "copySource": "Copiar la font al quichapapièrs",
-    "convertToCode": "Convertir lo còdi",
     "bringForward": "En avant",
     "sendToBack": "En arrièr",
     "bringToFront": "A l’endavant",
@@ -173,7 +171,6 @@
     "selectAllElementsInFrame": "Seleccionar totes los elements del quadre",
     "removeAllElementsFromFrame": "Tirar totes los elements d’al quadre",
     "eyeDropper": "Prendre la color a partir d’un canabàs",
-    "textToDiagram": "Tèxte pel diagram",
     "prompt": "Fenèstra de dialòg",
     "followUs": "Seguissètz-nos",
     "discordChat": "Chat Discord",
@@ -331,7 +328,6 @@
     "link": "",
     "eraser": "Goma",
     "frame": "Esplech quadre",
-    "magicframe": "",
     "embeddable": "Integracion Web",
     "laser": "Puntador laser",
     "autoshape": "",
@@ -356,7 +352,6 @@
     "image": "Imatge",
     "group": "Grop",
     "frame": "Quadre",
-    "magicframe": "",
     "embeddable": "",
     "selection": "Seleccion",
     "iframe": ""
@@ -650,6 +645,7 @@
     }
   },
   "mermaid": {
+    "retry": "",
     "title": "De Mermaid cap a Excalidraw",
     "button": "Inserir",
     "description": "",
@@ -658,52 +654,6 @@
     "label": "",
     "inputPlaceholder": "",
     "autoFixAvailable": ""
-  },
-  "ttd": {
-    "error": ""
-  },
-  "chat": {
-    "inputPlaceholder": "",
-    "inputPlaceholderWithMessages": "",
-    "generating": "",
-    "rateLimitRemaining": "",
-    "role": {
-      "user": "",
-      "assistant": "",
-      "system": ""
-    },
-    "aiBeta": "",
-    "label": "",
-    "menu": "",
-    "newChat": "",
-    "deleteChat": "",
-    "deleteMessage": "",
-    "viewAsMermaid": "",
-    "placeholder": {
-      "title": "",
-      "description": "",
-      "hint": ""
-    },
-    "preview": "",
-    "insert": "",
-    "retry": "",
-    "errors": {
-      "promptTooShort": "",
-      "promptTooLong": "",
-      "generationFailed": "",
-      "invalidDiagram": "",
-      "fixInMermaid": "",
-      "aiRepair": "",
-      "requestAborted": "",
-      "requestFailed": "",
-      "mermaidParseError": ""
-    },
-    "rateLimit": {
-      "messageLimit": "",
-      "generalRateLimit": "",
-      "messageLimitInputPlaceholder": ""
-    },
-    "upsellBtnLabel": ""
   },
   "quickSearch": {
     "placeholder": "Recèrca rapida"

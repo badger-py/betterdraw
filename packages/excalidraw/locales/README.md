@@ -1,12 +1,16 @@
-## How to contribute
+## Supported languages
 
-Please do not contribute changes directly to these files, as we manage them with Crowdin. Instead:
+This fork currently supports English only. Other translation files are kept as resources for future use, but are not loaded or bundled into the app.
 
-- to request a new translation, [open an issue](https://github.com/excalidraw/excalidraw/issues/new/choose).
-- to update existing translations, [edit them on Crowdin](https://crowdin.com/translate/excalidraw/10) and we should have them included in the app soon!
+To enable another language, add an entry to `supportedLanguages` in [../i18n.ts](../i18n.ts) with its metadata and an explicit translation loader:
 
-## Completion of translation
+```ts
+{
+  language: { code: "fr-FR", label: "Français" },
+  load: () => import("./locales/fr-FR.json").then((module) => module.default),
+}
+```
 
-[percentages.json](./percentages.json) holds a percentage of completion for each language. We generate these automatically [on build time](./../../.github/workflows/locales-coverage.yml) when a new translation PR appears.
+Use `rtl: true` in the language metadata for right-to-left languages. The language picker automatically appears when more than one language is registered. Browser language detection and saved preferences only select registered languages; unsupported languages fall back to English.
 
-We only make a language available on the app if it exceeds a certain threshold of completion.
+English strings, translation keys, interpolation, and fallback handling remain in place. Update `en.json` when adding or changing UI text. Review a translation for completeness before enabling it; `percentages.json` and the locale coverage scripts remain available for that purpose.

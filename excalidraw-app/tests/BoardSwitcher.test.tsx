@@ -11,7 +11,10 @@ import {
 import type { ExcalidrawImperativeAPI } from "@excalidraw/excalidraw/types";
 
 import { BoardSwitcher } from "../components/BoardSwitcher";
-import { initializeBoardStorage } from "../data/boards";
+import {
+  getActiveSceneStorageKeys,
+  initializeBoardStorage,
+} from "../data/boards";
 import { LocalData } from "../data/LocalData";
 
 const TestApp = () => {
@@ -35,6 +38,31 @@ describe("board switcher", () => {
     localStorage.clear();
     initializeBoardStorage(localStorage);
   });
+
+  it.each(["comments", "presentation"])(
+    "closes a saved %s sidebar when switching to an older board",
+    async (tab) => {
+      const { container } = await render(<TestApp />);
+      const storage = container.ownerDocument.defaultView!.localStorage;
+      const { appState } = getActiveSceneStorageKeys();
+      fireEvent.click(screen.getByRole("button", { name: "Boards" }));
+      fireEvent.click(screen.getByRole("button", { name: "New board" }));
+      fireEvent.change(
+        screen.getByRole("textbox", { name: "New board name" }),
+        {
+          target: { value: "Ideas" },
+        },
+      );
+      fireEvent.click(screen.getByRole("button", { name: "Create" }));
+      storage.setItem(
+        appState,
+        JSON.stringify({ openSidebar: { name: "default", tab } }),
+      );
+      fireEvent.click(screen.getByRole("button", { name: "Boards" }));
+      fireEvent.click(screen.getByRole("button", { name: "My board" }));
+      expect(window.h.state.openSidebar).toBeNull();
+    },
+  );
 
   it("creates and switches boards without losing drawings or sharing undo history", async () => {
     await render(<TestApp />);

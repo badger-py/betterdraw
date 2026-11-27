@@ -17,8 +17,6 @@
     "copyAsPng": "Копіювати як PNG",
     "copyAsSvg": "Копіювати як SVG",
     "copyText": "Копіювати як текст",
-    "copySource": "Скопіювати джерело в буфер обміну",
-    "convertToCode": "Перетворити у код",
     "bringForward": "Перемістити вперед",
     "sendToBack": "На задній план",
     "bringToFront": "На передній план",
@@ -173,7 +171,6 @@
     "selectAllElementsInFrame": "Обрати всі елементи у фреймі",
     "removeAllElementsFromFrame": "Видалити всі елементи з фрейму",
     "eyeDropper": "Вибрати колір з полотна",
-    "textToDiagram": "Діаграма з тексту",
     "prompt": "Запит",
     "followUs": "Підписатися",
     "discordChat": "Чат в Discord",
@@ -331,7 +328,6 @@
     "link": "Додати/оновити посилання для вибраної форми",
     "eraser": "Гумка",
     "frame": "Інструмент фрейму",
-    "magicframe": "Перетворити у код",
     "embeddable": "Веб вкладення",
     "laser": "Лазерний вказівник",
     "autoshape": "",
@@ -356,7 +352,6 @@
     "image": "Зображення",
     "group": "Група",
     "frame": "Рамка",
-    "magicframe": "Перетворити у код",
     "embeddable": "Веб вкладення",
     "selection": "Виділення",
     "iframe": "IFrame"
@@ -650,6 +645,7 @@
     }
   },
   "mermaid": {
+    "retry": "Спробувати знову",
     "title": "Mermaid у Excalidraw",
     "button": "Вставити",
     "description": "Наразі підтримуються лише діаграми типів <flowchartLink>Flowchart</flowchartLink>, <sequenceLink>Sequence</sequenceLink>, <classLink>Class</classLink> та <erdLink>Entity Relationship</erdLink>. Інші типи будуть показані в Excalidraw як зображення.",
@@ -658,52 +654,6 @@
     "label": "Mermaid",
     "inputPlaceholder": "Напишіть визначення діаграми Mermaid тут...",
     "autoFixAvailable": "Доступне автовиправлення"
-  },
-  "ttd": {
-    "error": "Помилка!"
-  },
-  "chat": {
-    "inputPlaceholder": "Почніть описувати ідею діаграми... ({{shortcut}} для нового рядка)",
-    "inputPlaceholderWithMessages": "Продовжити редагувати діаграму...",
-    "generating": "Генерація...",
-    "rateLimitRemaining": "Сьогодні залишилося {{count}} запитів",
-    "role": {
-      "user": "Ви",
-      "assistant": "ШІ-асистент",
-      "system": "Система"
-    },
-    "aiBeta": "AI бета-версія",
-    "label": "Чат",
-    "menu": "Меню",
-    "newChat": "Новий чат",
-    "deleteChat": "Видалити чат",
-    "deleteMessage": "Видалити повідомлення",
-    "viewAsMermaid": "Переглянути як Mermaid",
-    "placeholder": {
-      "title": "Створімо вашу діаграму",
-      "description": "Опишіть діаграму, яку хочете створити, — ми згенеруємо її для вас.",
-      "hint": "Наразі можна створювати блок-схеми, діаграми послідовностей, класів, станів і зв'язків між сутностями."
-    },
-    "preview": "Попередній перегляд",
-    "insert": "Вставити",
-    "retry": "Спробувати знову",
-    "errors": {
-      "promptTooShort": "Запит надто короткий (мін. {{min}} символів)",
-      "promptTooLong": "Запит задовгий (максимум {{max}} символів)",
-      "generationFailed": "Не вдалося згенерувати",
-      "invalidDiagram": "Не вдалося створити коректну діаграму :(. Ви можете відредагувати її вручну, повторити спробу з автовиправленням або спробувати інший запит.",
-      "fixInMermaid": "Редагувати Mermaid вручну",
-      "aiRepair": "Згенерувати знову (автовиправлення)",
-      "requestAborted": "Запит перервано",
-      "requestFailed": "Не вдалося виконати запит",
-      "mermaidParseError": "Помилка синтаксису Mermaid"
-    },
-    "rateLimit": {
-      "messageLimit": "Ви вичерпали ліміт AI на безплатному плані. Спробуйте Excalidraw+ або поверніться завтра.",
-      "generalRateLimit": "Притримайте коней, ви надто поспішаєте! Зачекайте трохи, перш ніж спробувати ще раз.",
-      "messageLimitInputPlaceholder": "Ви досягли вашого ліміту повідомлень"
-    },
-    "upsellBtnLabel": "Перейти на Plus"
   },
   "quickSearch": {
     "placeholder": "Швидкий пошук"

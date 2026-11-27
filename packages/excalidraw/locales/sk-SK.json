@@ -17,8 +17,6 @@
     "copyAsPng": "Kopírovať do schránky ako PNG",
     "copyAsSvg": "Kopírovať do schránky ako SVG",
     "copyText": "Kopírovať do schránky ako text",
-    "copySource": "Kopírovať kód do schránky",
-    "convertToCode": "Konvertovať na kód",
     "bringForward": "Presunúť o úroveň dopredu",
     "sendToBack": "Presunúť dozadu",
     "bringToFront": "Presunúť dopredu",
@@ -173,7 +171,6 @@
     "selectAllElementsInFrame": "Vybrať všetky prvky v ráme",
     "removeAllElementsFromFrame": "Odstrániť všetky prvky z rámu",
     "eyeDropper": "Vybrať farbu z plátna",
-    "textToDiagram": "Text na diagram",
     "prompt": "Inštrukcia",
     "followUs": "Sledujte nás",
     "discordChat": "Discord chat",
@@ -331,7 +328,6 @@
     "link": "Pridať / Upraviť odkaz pre vybraný tvar",
     "eraser": "Guma",
     "frame": "Nástroj rám",
-    "magicframe": "Drôtený model na kód",
     "embeddable": "Web Embed",
     "laser": "Laserový ukazovateľ",
     "autoshape": "",
@@ -356,7 +352,6 @@
     "image": "Obrázok",
     "group": "Skupina",
     "frame": "Rám",
-    "magicframe": "Drôtený model na kód",
     "embeddable": "Web Embed",
     "selection": "Výber",
     "iframe": "IFrame"
@@ -650,6 +645,7 @@
     }
   },
   "mermaid": {
+    "retry": "Skúsiť znova",
     "title": "Mermaid do Excalidraw",
     "button": "Vložiť",
     "description": "Aktuálne sú podporované iba <flowchartLink>vývojové diagramy</flowchartLink>, <sequenceLink>sekvenčné diagramy</sequenceLink>, <classLink>diagramy tried</classLink> a <erdLink>vzťahové diagramy</erdLink>. Ostatné typy budú v Excalidraw vykreslené ako obrázky.",
@@ -658,52 +654,6 @@
     "label": "Mermaid",
     "inputPlaceholder": "Sem napíšte definíciu Mermaid diagramu...",
     "autoFixAvailable": "Automatická oprava je dostupná"
-  },
-  "ttd": {
-    "error": "Chyba!"
-  },
-  "chat": {
-    "inputPlaceholder": "Sem opíšte váš diagram... ({{shortcut}} pre nový riadok)",
-    "inputPlaceholderWithMessages": "Pokračujte vylepšovaním vášho diagramu...",
-    "generating": "Generovanie...",
-    "rateLimitRemaining": "Pre dnešok zostáva {{count}} dopytov",
-    "role": {
-      "user": "Vy",
-      "assistant": "AI asistent",
-      "system": "Systém"
-    },
-    "aiBeta": "AI beta",
-    "label": "Chat",
-    "menu": "Ponuka",
-    "newChat": "Nový chat",
-    "deleteChat": "Vymazať konverzáciu",
-    "deleteMessage": "Vymazať správu",
-    "viewAsMermaid": "Zobraziť ako Mermaid",
-    "placeholder": {
-      "title": "Poďme navrhnúť váš diagram",
-      "description": "Opíšte diagram, ktorý chcete vytvoriť a my ho pre vás vygenerujeme.",
-      "hint": ""
-    },
-    "preview": "Ukážka",
-    "insert": "Vložiť",
-    "retry": "Skúsiť znova",
-    "errors": {
-      "promptTooShort": "Príkaz je príliš krátky (min {{min}} znakov)",
-      "promptTooLong": "Príkaz je príliš dlhý (max {{max}} znakov)",
-      "generationFailed": "Generovanie zlyhalo",
-      "invalidDiagram": "Bol vygenerovaný nevalidný diagram :( Môžete ho skúsiť upraviť manuálne, skúsiť to znovu s automatickou opravou alebo skúsiť iný príkaz.",
-      "fixInMermaid": "Upraviť Mermaid manuálne →",
-      "aiRepair": "Vygenerovať znovu (automatická oprava) →",
-      "requestAborted": "Dopyt prerušený",
-      "requestFailed": "Dopyt zlyhal",
-      "mermaidParseError": "Chyba syntax Mermaid"
-    },
-    "rateLimit": {
-      "messageLimit": "Dosiahli ste limit pre AI v pláne zadarmo. Vyskúšajte viac s Excalidraw+ alebo sa vráťte opäť zajtra.",
-      "generalRateLimit": "Spomaľte, ste príliš rýchly! Prosím počkajte chvíľu predtým ako to skúsite znovu.",
-      "messageLimitInputPlaceholder": "Dosiali ste denný limit správ"
-    },
-    "upsellBtnLabel": "Vylepšiť na Plus"
   },
   "quickSearch": {
     "placeholder": "Rýchle vyhľadávanie"

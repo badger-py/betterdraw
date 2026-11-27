@@ -17,8 +17,6 @@
     "copyAsPng": "PNG रूपे फळी वर कॉपी करा",
     "copyAsSvg": "SVG रूपे फळी वर कॉपी करा",
     "copyText": "लिखित रूपे फळी वर कॉपी करा",
-    "copySource": "स्त्रोत फळी वर कॉपी करा",
-    "convertToCode": "सांकेतिक लिपित रूपांतरित करा",
     "bringForward": "पुढे पुढे आणा",
     "sendToBack": "सर्वात मागे करा",
     "bringToFront": "सर्वात पुढे आणा",
@@ -173,7 +171,6 @@
     "selectAllElementsInFrame": "चौकटीतले सर्व तत्वांचे चयन करा",
     "removeAllElementsFromFrame": "चौकटीतून सर्व काढून टाका",
     "eyeDropper": "चित्रफलकातून रंग निवडा",
-    "textToDiagram": "लिपि पासून चित्र",
     "prompt": "प्रश्न",
     "followUs": "आमचं अनुकरण करा",
     "discordChat": "डिस्कोर्ड संवाद",
@@ -331,7 +328,6 @@
     "link": "निवडलेल्या आकारासाठी दुवा जोडा/बदल करा",
     "eraser": "खोड रबर",
     "frame": "चौकट यंत्र",
-    "magicframe": "वायरफ़्रेम पासून सांकेतिक लिपि",
     "embeddable": "वेब रुतवा",
     "laser": "लेसर टॉर्च",
     "autoshape": "",
@@ -356,7 +352,6 @@
     "image": "प्रतिमा",
     "group": "गट",
     "frame": "चौकट",
-    "magicframe": "वायरफ़्रेम पासून सांकेतिक लिपि",
     "embeddable": "वेब रुतवा",
     "selection": "निवड",
     "iframe": "आयफ़्रेम"
@@ -650,6 +645,7 @@
     }
   },
   "mermaid": {
+    "retry": "",
     "title": "मर्मेड पासून एक्सकाली मधे",
     "button": "शिरवा",
     "description": "",
@@ -658,52 +654,6 @@
     "label": "",
     "inputPlaceholder": "",
     "autoFixAvailable": ""
-  },
-  "ttd": {
-    "error": ""
-  },
-  "chat": {
-    "inputPlaceholder": "",
-    "inputPlaceholderWithMessages": "",
-    "generating": "",
-    "rateLimitRemaining": "",
-    "role": {
-      "user": "",
-      "assistant": "",
-      "system": "प्रणाली"
-    },
-    "aiBeta": "",
-    "label": "",
-    "menu": "",
-    "newChat": "",
-    "deleteChat": "",
-    "deleteMessage": "",
-    "viewAsMermaid": "",
-    "placeholder": {
-      "title": "",
-      "description": "",
-      "hint": ""
-    },
-    "preview": "",
-    "insert": "",
-    "retry": "",
-    "errors": {
-      "promptTooShort": "",
-      "promptTooLong": "",
-      "generationFailed": "",
-      "invalidDiagram": "",
-      "fixInMermaid": "",
-      "aiRepair": "",
-      "requestAborted": "",
-      "requestFailed": "",
-      "mermaidParseError": ""
-    },
-    "rateLimit": {
-      "messageLimit": "",
-      "generalRateLimit": "",
-      "messageLimitInputPlaceholder": ""
-    },
-    "upsellBtnLabel": ""
   },
   "quickSearch": {
     "placeholder": "जलद शोध"

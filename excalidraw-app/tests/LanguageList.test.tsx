@@ -1,18 +1,25 @@
 import { Excalidraw, MainMenu } from "@excalidraw/excalidraw";
-import { defaultLang, languages } from "@excalidraw/excalidraw/i18n";
+import {
+  defaultLang,
+  getLanguage,
+  languages,
+  setLanguage,
+  t,
+} from "@excalidraw/excalidraw/i18n";
 import { UI } from "@excalidraw/excalidraw/tests/helpers/ui";
 import {
   screen,
   fireEvent,
-  waitFor,
   render,
 } from "@excalidraw/excalidraw/tests/test-utils";
 
 import { LanguageList } from "../app-language/LanguageList";
+import {
+  getPreferredLanguage,
+  languageDetector,
+} from "../app-language/language-detector";
 import { useAppLangCode } from "../app-language/language-state";
 import { Provider } from "../app-jotai";
-
-const TEST_LANG_CODE = "fr-FR";
 
 const TestApp = () => {
   const [langCode] = useAppLangCode();
@@ -28,32 +35,52 @@ const TestApp = () => {
   );
 };
 
-describe("Test LanguageList", () => {
-  it("rerenders UI on language change", async () => {
-    expect(languages.some((lang) => lang.code === TEST_LANG_CODE)).toBe(true);
+describe("English-only language support", () => {
+  afterEach(async () => {
+    vi.restoreAllMocks();
+    await setLanguage(defaultLang);
+  });
 
+  it("keeps the UI in English and hides the language picker", async () => {
     await render(
       <Provider>
         <TestApp />
       </Provider>,
     );
 
-    // select rectangle tool to show properties menu
     UI.clickTool("rectangle");
-    // english lang should display `thin` label
     expect(screen.queryByTitle(/thin/i)).not.toBeNull();
     fireEvent.click(document.querySelector(".dropdown-menu-button")!);
+    expect(
+      screen.queryByRole("combobox", { name: t("buttons.selectLanguage") }),
+    ).toBeNull();
+  });
 
-    fireEvent.change(document.querySelector(".dropdown-select__language")!, {
-      target: { value: TEST_LANG_CODE },
-    });
-    // switching to French, `thin` label should no longer exist
-    await waitFor(() => expect(screen.queryByTitle(/thin/i)).toBeNull());
-    // reset language
-    fireEvent.change(document.querySelector(".dropdown-select__language")!, {
-      target: { value: defaultLang.code },
-    });
-    // switching back to English
-    await waitFor(() => expect(screen.queryByTitle(/thin/i)).not.toBeNull());
+  it.each(["fr-FR", "ar-SA", "__test__", "__test__.rtl"])(
+    "falls back to English for unsupported language %s",
+    async (code) => {
+      await setLanguage({ code, label: "Unsupported", rtl: true });
+
+      expect(getLanguage()).toEqual(defaultLang);
+      expect(document.documentElement.lang).toBe("en");
+      expect(document.documentElement.dir).toBe("ltr");
+      expect(t("buttons.selectLanguage")).toBe("Select language");
+    },
+  );
+
+  it("ignores unsupported saved or browser language preferences", () => {
+    vi.spyOn(languageDetector, "detect").mockReturnValue(["fr-FR", "ar-SA"]);
+
+    expect(getPreferredLanguage()).toBe(defaultLang.code);
+    expect(languages).toEqual([defaultLang]);
+  });
+
+  it("falls back to English when an embed requests another language", async () => {
+    await render(<Excalidraw langCode="ar-SA" />);
+
+    UI.clickTool("rectangle");
+    expect(screen.queryByTitle(/thin/i)).not.toBeNull();
+    expect(getLanguage()).toEqual(defaultLang);
+    expect(document.documentElement.dir).toBe("ltr");
   });
 });

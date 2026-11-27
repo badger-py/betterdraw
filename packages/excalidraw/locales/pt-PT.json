@@ -17,8 +17,6 @@
     "copyAsPng": "Copiar para a área de transferência como PNG",
     "copyAsSvg": "Copiar para a área de transferência como SVG",
     "copyText": "Copiar para área de transferência como texto",
-    "copySource": "Copiar origem para área de transferência",
-    "convertToCode": "Converter para código",
     "bringForward": "Subir para a frente de tudo",
     "sendToBack": "Baixar",
     "bringToFront": "Subir",
@@ -173,7 +171,6 @@
     "selectAllElementsInFrame": "Selecionar todos os elementos na moldura",
     "removeAllElementsFromFrame": "Remover todos os elementos na moldura",
     "eyeDropper": "Escolher cor da área de desenho",
-    "textToDiagram": "Texto para diagrama",
     "prompt": "Entrada de código",
     "followUs": "Siga-nos",
     "discordChat": "Conversação no Discord",
@@ -331,7 +328,6 @@
     "link": "Adicionar / atualizar hiperligação para uma forma selecionada",
     "eraser": "Borracha",
     "frame": "Ferramenta de moldura",
-    "magicframe": "Esquema para código",
     "embeddable": "Incorporar web",
     "laser": "Ponteiro laser",
     "autoshape": "",
@@ -356,7 +352,6 @@
     "image": "Imagem",
     "group": "Grupo",
     "frame": "Frame",
-    "magicframe": "Wireframe para código",
     "embeddable": "Web Embed",
     "selection": "Seleção",
     "iframe": "IFrame"
@@ -650,6 +645,7 @@
     }
   },
   "mermaid": {
+    "retry": "Tentar novamente",
     "title": "Mermaid para Excalidraw",
     "button": "Inserir",
     "description": "Atualmente apenas podem ser convertidos diagramas dos seguintes tipos: <flowchartLink>Fluxograma</flowchartLink>, <sequenceLink>Sequência, </sequenceLink>, <classLink>Classe</classLink> e <erdLink>Relação de Entidades</erdLink>. Os restantes tipos surgirão em forma de imagem.",
@@ -658,52 +654,6 @@
     "label": "Mermaid",
     "inputPlaceholder": "Introduza aqui o seu código Mermaid…",
     "autoFixAvailable": "Está disponível uma correção automática"
-  },
-  "ttd": {
-    "error": "Erro!"
-  },
-  "chat": {
-    "inputPlaceholder": "Escreva aqui a sua ideia para um diagrama... (prima {{shortcut}} para passar para a linha seguinte)",
-    "inputPlaceholderWithMessages": "Continue a refinar o seu diagrama...",
-    "generating": "A gerar…",
-    "rateLimitRemaining": "Hoje ainda tem {{count}} pedidos.",
-    "role": {
-      "user": "Você",
-      "assistant": "Assistente IA",
-      "system": "Sistema"
-    },
-    "aiBeta": "IA (Experimental)",
-    "label": "Conversa",
-    "menu": "Menu",
-    "newChat": "Nova Conversa",
-    "deleteChat": "Apagar conversa",
-    "deleteMessage": "Apagar mensagem",
-    "viewAsMermaid": "Visualizar em formato Mermaid",
-    "placeholder": {
-      "title": "Vamos desenhar o seu diagrama",
-      "description": "Descreva o diagrama que pretende criar e nós tentaremos gerá-lo.",
-      "hint": ""
-    },
-    "preview": "Pré-visualização",
-    "insert": "Inserir",
-    "retry": "Tentar novamente",
-    "errors": {
-      "promptTooShort": "O seu pedido é muito curtinho (tem de ter, no mínimo, {{min}} caracteres)",
-      "promptTooLong": "O seu pedido é muito comprido (pode ter, no máximo, {{max}} caracteres)",
-      "generationFailed": "Falha na geração",
-      "invalidDiagram": "Foi gerado um diagrama inválido :(. Pode editar manualmente, tentar de novo com correção automática ou fazer um pedido diferente.",
-      "fixInMermaid": "Editar código Mermaid manualmente →",
-      "aiRepair": "Gerar novamente (correção automática) →",
-      "requestAborted": "Pedido cancelado",
-      "requestFailed": "Pedido falhado",
-      "mermaidParseError": "Erro de sintaxe Mermaid"
-    },
-    "rateLimit": {
-      "messageLimit": "Atingiu o seu limite de IA no plano gratuito. Experimente o Excalidraw+ para mais ou volte amanhã.",
-      "generalRateLimit": "Acalme-se, está a ir muito rápido! Espere se faz favor um momento antes de tentar novamente.",
-      "messageLimitInputPlaceholder": "Atingiu o seu limite de mensagens"
-    },
-    "upsellBtnLabel": "Efetuar “upgrade” para o plano Plus"
   },
   "quickSearch": {
     "placeholder": "Pesquisa rápida"

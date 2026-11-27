@@ -17,8 +17,6 @@
     "copyAsPng": "Скопировать в буфер обмена как PNG",
     "copyAsSvg": "Скопировать в буфер обмена как SVG",
     "copyText": "Скопировать в буфер обмена как текст",
-    "copySource": "Скопировать источник в буфер обмена",
-    "convertToCode": "Преобразовать в код",
     "bringForward": "Переместить вперед",
     "sendToBack": "На задний план",
     "bringToFront": "На передний план",
@@ -173,7 +171,6 @@
     "selectAllElementsInFrame": "Выбрать все элементы фрейма",
     "removeAllElementsFromFrame": "Убрать все элементы из фрейма",
     "eyeDropper": "Взять образец цвета с холста",
-    "textToDiagram": "Текст в диаграмму",
     "prompt": "Промпт",
     "followUs": "Подписаться",
     "discordChat": "Чат в Discord",
@@ -331,7 +328,6 @@
     "link": "Добавить / Обновить ссылку для выбранной фигуры",
     "eraser": "Ластик",
     "frame": "Фреймовый инструмент",
-    "magicframe": "Каркас для кода",
     "embeddable": "Встроенная страница",
     "laser": "Лазерная указка",
     "autoshape": "",
@@ -356,7 +352,6 @@
     "image": "Изображение",
     "group": "Группа",
     "frame": "Фрейм",
-    "magicframe": "Каркас для кода",
     "embeddable": "Встроенная страница",
     "selection": "Выделение",
     "iframe": "IFrame"
@@ -650,6 +645,7 @@
     }
   },
   "mermaid": {
+    "retry": "Повторить",
     "title": "Из Mermaid в Excalidraw",
     "button": "Вставить",
     "description": "В настоящее время поддерживаются только <flowchartLink>блок-схемы</flowchartLink>, <sequenceLink>диаграммы последовательности</sequenceLink>, <classLink>диаграммы классов</classLink> и <erdLink>диаграммы взаимоотношений сущностей</erdLink>. Другие типы будут отображаться в виде изображения в Excalidraw.",
@@ -658,52 +654,6 @@
     "label": "Mermaid",
     "inputPlaceholder": "Напишите здесь определение диаграммы Mermaid...",
     "autoFixAvailable": "Автоисправление доступно"
-  },
-  "ttd": {
-    "error": "Ошибка!"
-  },
-  "chat": {
-    "inputPlaceholder": "Начните вводить сюда идею диаграммы... ({{shortcut}} для новой строки)",
-    "inputPlaceholderWithMessages": "Продолжайте доработку диаграммы...",
-    "generating": "Генерация...",
-    "rateLimitRemaining": "Осталось запросов сегодня: {{count}}",
-    "role": {
-      "user": "Вы",
-      "assistant": "ИИ-помощник",
-      "system": "Система"
-    },
-    "aiBeta": "ИИ-бета",
-    "label": "Чат",
-    "menu": "Меню",
-    "newChat": "Новый чат",
-    "deleteChat": "Удалить чат",
-    "deleteMessage": "Удалить сообщение",
-    "viewAsMermaid": "Просмотреть как Mermaid",
-    "placeholder": {
-      "title": "Давайте создадим вашу диаграмму",
-      "description": "Опишите диаграмму, которую вы хотите создать, и мы сгенерируем её для вас.",
-      "hint": ""
-    },
-    "preview": "Предпросмотр",
-    "insert": "Вставить",
-    "retry": "Повторить",
-    "errors": {
-      "promptTooShort": "Подсказка слишком короткая (мин. символов: {{min}})",
-      "promptTooLong": "Подсказка слишком длинная (макс. символов: {{max}})",
-      "generationFailed": "Генерация не удалась",
-      "invalidDiagram": "Сгенерирована неверная диаграмма :(. Вы можете редактировать вручную, повторите с автоисправлением или попробуйте другую подсказку.",
-      "fixInMermaid": "Изменить Mermaid вручную →",
-      "aiRepair": "Перегенерировать (автоисправление) →",
-      "requestAborted": "Запрос отменён",
-      "requestFailed": "Запрос не удался",
-      "mermaidParseError": "Синтаксическая ошибка Mermaid"
-    },
-    "rateLimit": {
-      "messageLimit": "Вы достигли лимита ИИ на бесплатном тарифном плане. Попробуйте Excalidraw+ или вернитесь завтра.",
-      "generalRateLimit": "Подождите, вы слишком быстры для нас! Пожалуйста, подождите немного, прежде чем повторить попытку.",
-      "messageLimitInputPlaceholder": "Вы достигли лимита сообщений"
-    },
-    "upsellBtnLabel": "Перейти на Plus"
   },
   "quickSearch": {
     "placeholder": "Быстрый поиск"

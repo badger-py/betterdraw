@@ -91,6 +91,16 @@
     font-size: 0.75rem;
   }
 
+  .board-switcher__warning {
+    margin: 0.5rem;
+    padding: 0.75rem;
+    border-radius: var(--border-radius-md);
+    background: var(--color-warning-background);
+    color: var(--color-warning-color);
+    font-size: 0.75rem;
+    line-height: 1.5;
+  }
+
   .board-switcher__list {
     list-style: none;
     padding: 0;

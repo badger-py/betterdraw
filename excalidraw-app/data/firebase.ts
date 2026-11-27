@@ -29,7 +29,6 @@ import type { SyncableExcalidrawElement } from ".";
 import type Portal from "../collab/Portal";
 import type { Socket } from "socket.io-client";
 import type { Bytes } from "firebase/firestore";
-import type { UploadMetadata } from "firebase/storage";
 
 // private
 // -----------------------------------------------------------------------------
@@ -73,15 +72,6 @@ const _loadStorage = lazy(async () => {
 });
 
 // -----------------------------------------------------------------------------
-
-export const uploadBytesToFirebase = async (
-  path: string,
-  data: Blob | Uint8Array,
-  metadata?: UploadMetadata,
-) => {
-  const { storage, ref, uploadBytes } = await _loadStorage();
-  return uploadBytes(ref(storage, path), data, metadata);
-};
 
 type FirebaseStoredScene = {
   sceneVersion: number;

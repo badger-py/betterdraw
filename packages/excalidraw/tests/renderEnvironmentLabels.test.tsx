@@ -17,7 +17,7 @@ import { mockMermaidToExcalidraw } from "./helpers/mocks";
 import { Keyboard, Pointer, UI } from "./helpers/ui";
 import { fireEvent, render, unmountComponent, waitFor } from "./test-utils";
 
-// Mock CodeMirror deps so the TTD dialog falls back to a <textarea>.
+// Mock CodeMirror deps so the Mermaid dialog falls back to a <textarea>.
 vi.mock("@codemirror/view", () => ({}));
 vi.mock("@codemirror/state", () => ({}));
 vi.mock("@codemirror/language", () => ({}));
@@ -200,11 +200,11 @@ describe("mermaid labels measured with the host's render environment", () => {
       <Excalidraw
         renderEnvironment={renderEnvironment}
         initialData={{
-          appState: { openDialog: { name: "ttd", tab: "mermaid" } },
+          appState: { openDialog: { name: "mermaid" } },
         }}
       />,
     );
-    const dialog = document.querySelector(".ttd-dialog")!;
+    const dialog = document.querySelector(".mermaid-dialog")!;
     await waitFor(() => expect(dialog.querySelector("canvas")).not.toBeNull());
 
     fireEvent.click(

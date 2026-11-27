@@ -17,8 +17,6 @@
     "copyAsPng": "Copiar al portapapeles como PNG",
     "copyAsSvg": "Copiar al portapapeles como SVG",
     "copyText": "Copiar al portapapeles como texto",
-    "copySource": "Copiar fuente al portapapeles",
-    "convertToCode": "Convertir a código",
     "bringForward": "Traer hacia delante",
     "sendToBack": "Enviar al fondo",
     "bringToFront": "Traer al frente",
@@ -173,7 +171,6 @@
     "selectAllElementsInFrame": "Seleccionar todos los elementos en el marco",
     "removeAllElementsFromFrame": "Eliminar todos los elementos del marco",
     "eyeDropper": "Seleccionar un color del lienzo",
-    "textToDiagram": "Texto a diagrama",
     "prompt": "Mensaje",
     "followUs": "Síguenos",
     "discordChat": "Chat de Discord",
@@ -331,7 +328,6 @@
     "link": "Añadir / Actualizar enlace para una forma seleccionada",
     "eraser": "Borrar",
     "frame": "Herramienta Estructura",
-    "magicframe": "Esquema a código",
     "embeddable": "Incrustar Web",
     "laser": "Puntero láser",
     "autoshape": "",
@@ -356,7 +352,6 @@
     "image": "Imagen",
     "group": "Grupo",
     "frame": "Marco",
-    "magicframe": "Esquema a código",
     "embeddable": "Incrustar Web",
     "selection": "Selección",
     "iframe": "IFrame"
@@ -650,6 +645,7 @@
     }
   },
   "mermaid": {
+    "retry": "Reintentar",
     "title": "Mermaid a Excalidraw",
     "button": "Insertar",
     "description": "Actualmente solo se admiten los diagramas de <flowchartLink>Flujo</flowchartLink>, <sequenceLink>Secuencia</sequenceLink>, <classLink>Clase</classLink> y <erdLink>Entidad-Relación</erdLink>. Los demás tipos se renderizarán como imagen en Excalidraw.",
@@ -658,52 +654,6 @@
     "label": "Mermaid",
     "inputPlaceholder": "Escribe aquí la definición del diagrama Mermaid...",
     "autoFixAvailable": "Autocorrección disponible"
-  },
-  "ttd": {
-    "error": "¡Error!"
-  },
-  "chat": {
-    "inputPlaceholder": "Empieza a escribir tu idea de diagrama aquí... ({{shortcut}} para una nueva línea)",
-    "inputPlaceholderWithMessages": "Continúa refinando tu diagrama...",
-    "generating": "Generando...",
-    "rateLimitRemaining": "{{count}} Solicitudes restantes hoy",
-    "role": {
-      "user": "Tú",
-      "assistant": "Asistente de IA",
-      "system": "Sistema"
-    },
-    "aiBeta": "Beta de IA",
-    "label": "Chat",
-    "menu": "Menú",
-    "newChat": "Nuevo chat",
-    "deleteChat": "Eliminar chat",
-    "deleteMessage": "Eliminar mensaje",
-    "viewAsMermaid": "Ver en Mermaid",
-    "placeholder": {
-      "title": "Vamos a diseñar tu diagrama",
-      "description": "Describa el diagrama que desea crear, y lo generaremos para usted.",
-      "hint": ""
-    },
-    "preview": "Vista Previa",
-    "insert": "Insertar",
-    "retry": "Reintentar",
-    "errors": {
-      "promptTooShort": "El mensaje es demasiado corto (mínimo {{min}} caracteres)",
-      "promptTooLong": "El mensaje es demasiado largo (máximo {{mix}} caracteres)",
-      "generationFailed": "Generación fallida",
-      "invalidDiagram": "Se generó un diagrama inválido :(. Puedes editarlo manualmente, intentar nuevamente con la corrección automática o probar con otro mensaje.",
-      "fixInMermaid": "Editar Mermaid manualmente →",
-      "aiRepair": "Regenerar (corrección automática) →",
-      "requestAborted": "Solicitud cancelada",
-      "requestFailed": "La solicitud falló",
-      "mermaidParseError": "Error de sintaxis de Mermaid"
-    },
-    "rateLimit": {
-      "messageLimit": "Has alcanzado el límite de IA en el plan gratuito. Prueba Excalidraw+ para obtener más o vuelve mañana.",
-      "generalRateLimit": "Espera un momento, ¡vas demasiado rápido para nosotros! Por favor, espera un instante antes de intentarlo de nuevo.",
-      "messageLimitInputPlaceholder": "Has alcanzado tu límite de mensajes\n"
-    },
-    "upsellBtnLabel": "Actualizar a Plus"
   },
   "quickSearch": {
     "placeholder": "Búsqueda rápida"

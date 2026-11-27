@@ -17,8 +17,6 @@
     "copyAsPng": "Sao chép vào bộ nhớ tạm dưới dạng PNG",
     "copyAsSvg": "Sao chép vào bộ nhớ tạm dưới dạng SVG",
     "copyText": "Sao chép vào bộ nhớ tạm dưới dạng chữ",
-    "copySource": "Sao chép vào bộ nhớ tạm",
-    "convertToCode": "Chuyển thành mã",
     "bringForward": "Đưa ra trước",
     "sendToBack": "Hạ xuống dưới",
     "bringToFront": "Đưa ra đầu tiên",
@@ -173,7 +171,6 @@
     "selectAllElementsInFrame": "Chọn tất cả phần tử trong khung",
     "removeAllElementsFromFrame": "Loại bỏ tất cả các phần tử trong khung",
     "eyeDropper": "Chọn màu từ vùng vẽ",
-    "textToDiagram": "Văn bản sang sơ đồ",
     "prompt": "Lời nhắc",
     "followUs": "Theo dõi chúng tôi",
     "discordChat": "Trò chuyện Discord",
@@ -331,7 +328,6 @@
     "link": "Thêm / Cập nhật liên kết cho hình đã chọn",
     "eraser": "Xóa",
     "frame": "Công cụ tạo khung",
-    "magicframe": "Wireframe thành code",
     "embeddable": "Nhúng Web",
     "laser": "Con trỏ laser",
     "autoshape": "",
@@ -356,7 +352,6 @@
     "image": "Hình ảnh",
     "group": "Nhóm",
     "frame": "Khung hình",
-    "magicframe": "Wireframe thành code",
     "embeddable": "Nhúng Web",
     "selection": "Lựa chọn",
     "iframe": "IFrame"
@@ -650,6 +645,7 @@
     }
   },
   "mermaid": {
+    "retry": "",
     "title": "",
     "button": "",
     "description": "",
@@ -658,52 +654,6 @@
     "label": "",
     "inputPlaceholder": "",
     "autoFixAvailable": ""
-  },
-  "ttd": {
-    "error": ""
-  },
-  "chat": {
-    "inputPlaceholder": "",
-    "inputPlaceholderWithMessages": "",
-    "generating": "",
-    "rateLimitRemaining": "",
-    "role": {
-      "user": "",
-      "assistant": "",
-      "system": ""
-    },
-    "aiBeta": "",
-    "label": "",
-    "menu": "",
-    "newChat": "",
-    "deleteChat": "",
-    "deleteMessage": "",
-    "viewAsMermaid": "",
-    "placeholder": {
-      "title": "",
-      "description": "",
-      "hint": ""
-    },
-    "preview": "",
-    "insert": "",
-    "retry": "",
-    "errors": {
-      "promptTooShort": "",
-      "promptTooLong": "",
-      "generationFailed": "",
-      "invalidDiagram": "",
-      "fixInMermaid": "",
-      "aiRepair": "",
-      "requestAborted": "",
-      "requestFailed": "",
-      "mermaidParseError": ""
-    },
-    "rateLimit": {
-      "messageLimit": "",
-      "generalRateLimit": "",
-      "messageLimitInputPlaceholder": ""
-    },
-    "upsellBtnLabel": ""
   },
   "quickSearch": {
     "placeholder": ""

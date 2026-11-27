@@ -17,8 +17,6 @@
     "copyAsPng": "Αντιγραφή στο πρόχειρο ως PNG",
     "copyAsSvg": "Αντιγραφή στο πρόχειρο ως SVG",
     "copyText": "Αντιγραφή στο πρόχειρο ως κείμενο",
-    "copySource": "Αντιγραφή προέλευσης στο πρόχειρο",
-    "convertToCode": "Μετατροπή σε κώδικα",
     "bringForward": "Μεταφορά μπροστά",
     "sendToBack": "Στείλ' το στο τέλος",
     "bringToFront": "Φερ' το μπροστά",
@@ -173,7 +171,6 @@
     "selectAllElementsInFrame": "Επιλογή όλων των στοιχείων στο πλαίσιο",
     "removeAllElementsFromFrame": "Αφαίρεση όλων των στοιχείων από το πλαίσιο",
     "eyeDropper": "Διαλέξτε χρώμα απ' τον καμβά",
-    "textToDiagram": "Κείμενο σε διάγραμμα",
     "prompt": "Εντολή",
     "followUs": "Ακολουθήστε μας",
     "discordChat": "Συνομιλία Discord",
@@ -331,7 +328,6 @@
     "link": "Προσθήκη / Ενημέρωση συνδέσμου για επιλεγμένο σχήμα",
     "eraser": "Γόμα",
     "frame": "Εργαλείο πλαισίου",
-    "magicframe": "Wireframe σε κώδικα",
     "embeddable": "Web Embed",
     "laser": "Δείκτης λέιζερ",
     "autoshape": "",
@@ -356,7 +352,6 @@
     "image": "Εικόνα",
     "group": "Ομάδα",
     "frame": "Πλαίσιο",
-    "magicframe": "Wireframe σε κώδικα",
     "embeddable": "Web Embed",
     "selection": "Επιλογή",
     "iframe": "IFrame"
@@ -650,6 +645,7 @@
     }
   },
   "mermaid": {
+    "retry": "",
     "title": "Mermaid σε Excalidraw",
     "button": "Εισαγωγή",
     "description": "",
@@ -658,52 +654,6 @@
     "label": "",
     "inputPlaceholder": "",
     "autoFixAvailable": ""
-  },
-  "ttd": {
-    "error": ""
-  },
-  "chat": {
-    "inputPlaceholder": "",
-    "inputPlaceholderWithMessages": "",
-    "generating": "",
-    "rateLimitRemaining": "",
-    "role": {
-      "user": "",
-      "assistant": "",
-      "system": ""
-    },
-    "aiBeta": "",
-    "label": "",
-    "menu": "",
-    "newChat": "",
-    "deleteChat": "",
-    "deleteMessage": "",
-    "viewAsMermaid": "",
-    "placeholder": {
-      "title": "",
-      "description": "",
-      "hint": ""
-    },
-    "preview": "",
-    "insert": "",
-    "retry": "",
-    "errors": {
-      "promptTooShort": "",
-      "promptTooLong": "",
-      "generationFailed": "",
-      "invalidDiagram": "",
-      "fixInMermaid": "",
-      "aiRepair": "",
-      "requestAborted": "",
-      "requestFailed": "",
-      "mermaidParseError": ""
-    },
-    "rateLimit": {
-      "messageLimit": "",
-      "generalRateLimit": "",
-      "messageLimitInputPlaceholder": ""
-    },
-    "upsellBtnLabel": ""
   },
   "quickSearch": {
     "placeholder": "Γρήγορη αναζήτηση"

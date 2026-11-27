@@ -198,5 +198,4 @@ export type ElementShapes = {
   stickynote: null;
   image: null;
   frame: null;
-  magicframe: null;
 };

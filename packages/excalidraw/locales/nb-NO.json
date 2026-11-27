@@ -17,8 +17,6 @@
     "copyAsPng": "Kopier til PNG",
     "copyAsSvg": "Kopier til utklippstavlen som SVG",
     "copyText": "Kopier til utklippstavlen som tekst",
-    "copySource": "Kopier kilde til utklippstavle",
-    "convertToCode": "Konverter til kode",
     "bringForward": "Flytt framover",
     "sendToBack": "Send bakerst",
     "bringToFront": "Flytt forrest",
@@ -173,7 +171,6 @@
     "selectAllElementsInFrame": "Velg alle elementene i rammen",
     "removeAllElementsFromFrame": "Fjern alle elementer fra rammen",
     "eyeDropper": "Velg farge fra lerretet",
-    "textToDiagram": "Tekst til diagram",
     "prompt": "Tekst",
     "followUs": "Følg oss",
     "discordChat": "Discord-chat",
@@ -331,7 +328,6 @@
     "link": "Legg til / oppdater lenke for en valgt figur",
     "eraser": "Viskelær",
     "frame": "Rammeverktøy",
-    "magicframe": "Wireframe til kode",
     "embeddable": "Nettinnbygging",
     "laser": "Laserpeker",
     "autoshape": "",
@@ -356,7 +352,6 @@
     "image": "Bilde",
     "group": "Gruppe",
     "frame": "Ramme",
-    "magicframe": "Wireframe til kode",
     "embeddable": "Nettinnbygging",
     "selection": "Valg",
     "iframe": "IFrame"
@@ -650,6 +645,7 @@
     }
   },
   "mermaid": {
+    "retry": "",
     "title": "Mermaid til Excalidraw",
     "button": "Sett inn",
     "description": "",
@@ -658,52 +654,6 @@
     "label": "",
     "inputPlaceholder": "",
     "autoFixAvailable": ""
-  },
-  "ttd": {
-    "error": ""
-  },
-  "chat": {
-    "inputPlaceholder": "",
-    "inputPlaceholderWithMessages": "",
-    "generating": "",
-    "rateLimitRemaining": "",
-    "role": {
-      "user": "",
-      "assistant": "",
-      "system": ""
-    },
-    "aiBeta": "",
-    "label": "",
-    "menu": "",
-    "newChat": "",
-    "deleteChat": "",
-    "deleteMessage": "",
-    "viewAsMermaid": "",
-    "placeholder": {
-      "title": "",
-      "description": "",
-      "hint": ""
-    },
-    "preview": "",
-    "insert": "",
-    "retry": "",
-    "errors": {
-      "promptTooShort": "",
-      "promptTooLong": "",
-      "generationFailed": "",
-      "invalidDiagram": "",
-      "fixInMermaid": "",
-      "aiRepair": "",
-      "requestAborted": "",
-      "requestFailed": "",
-      "mermaidParseError": ""
-    },
-    "rateLimit": {
-      "messageLimit": "",
-      "generalRateLimit": "",
-      "messageLimitInputPlaceholder": ""
-    },
-    "upsellBtnLabel": ""
   },
   "quickSearch": {
     "placeholder": "Hurtigsøk"

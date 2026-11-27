@@ -1,0 +1,5 @@
+This is an app I really like. I'm looking to make it a bit better.
+
+Currently it saves the data into local storage or something like this. I want it to support a few boards, so I can switch between.
+
+Add a button right next to the menu on top left. It shows the list of boards I have. Each has a name, a delete and a rename button.

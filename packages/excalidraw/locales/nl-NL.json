@@ -17,8 +17,6 @@
     "copyAsPng": "Kopieer als PNG",
     "copyAsSvg": "Kopieer naar klembord als SVG",
     "copyText": "Kopieer naar klembord als tekst",
-    "copySource": "Bron kopiëren naar klembord",
-    "convertToCode": "Zet om naar code",
     "bringForward": "Breng naar voren",
     "sendToBack": "Stuur naar achtergrond",
     "bringToFront": "Breng naar voorgrond",
@@ -173,7 +171,6 @@
     "selectAllElementsInFrame": "Selecteer alle elementen in het frame",
     "removeAllElementsFromFrame": "Verwijder alle elementen in het frame",
     "eyeDropper": "Kies kleur van canvas",
-    "textToDiagram": "Tekst naar diagram",
     "prompt": "Prompt",
     "followUs": "Volg ons",
     "discordChat": "Discord chat",
@@ -331,7 +328,6 @@
     "link": "Link toevoegen / bijwerken voor een geselecteerde vorm",
     "eraser": "Gum",
     "frame": "Frame tool",
-    "magicframe": "Wireframe naar code",
     "embeddable": "Web Embed",
     "laser": "Laseraanwijzer",
     "autoshape": "",
@@ -356,7 +352,6 @@
     "image": "Afbeelding",
     "group": "Groep",
     "frame": "Kader",
-    "magicframe": "Wireframe naar code",
     "embeddable": "Web Embed",
     "selection": "Selectie",
     "iframe": "IFrame"
@@ -650,6 +645,7 @@
     }
   },
   "mermaid": {
+    "retry": "Opnieuw proberen",
     "title": "Mermaid naar Excalidraw",
     "button": "Invoegen",
     "description": "Momenteel worden alleen <flowchartLink>Stroomdiagram</flowchartLink>, <sequenceLink>Volgordediagram</sequenceLink>, <classLink>Klasse</classLink>, en <erdLink>Entiteitsrelatie</erdLink>diagrammen ondersteund. De andere typen worden weergegeven als afbeelding in Excalidraw.",
@@ -658,52 +654,6 @@
     "label": "Mermaid",
     "inputPlaceholder": "Noteer Mermaid diagram omschrijving hier...",
     "autoFixAvailable": "Auto-correctie is beschikbaar"
-  },
-  "ttd": {
-    "error": "Fout!"
-  },
-  "chat": {
-    "inputPlaceholder": "Begin je diagram idee hier in te typen... ({{shortcut}} voor een nieuwe lijn)",
-    "inputPlaceholderWithMessages": "Ga door met het verfijnen van je diagram...",
-    "generating": "Genereren...",
-    "rateLimitRemaining": "{{count}} verzoeken over vandaag",
-    "role": {
-      "user": "Jij",
-      "assistant": "AI Assistent",
-      "system": "Systeem"
-    },
-    "aiBeta": "AI Beta",
-    "label": "Chat",
-    "menu": "Menu",
-    "newChat": "Nieuwe Chat",
-    "deleteChat": "Chat verwijderen",
-    "deleteMessage": "Bericht verwijderen",
-    "viewAsMermaid": "Weergeven als Mermaid",
-    "placeholder": {
-      "title": "Laten we jouw diagram ontwerpen",
-      "description": "Beschrijf het diagram dat je wilt aanmaken, en we genereren het voor je.",
-      "hint": ""
-    },
-    "preview": "Voorbeeld",
-    "insert": "Invoegen",
-    "retry": "Opnieuw proberen",
-    "errors": {
-      "promptTooShort": "Vraag is te kort (min {{min}} karakters)",
-      "promptTooLong": "Vraag is te kort (max {{max}} karakters)",
-      "generationFailed": "Generatie mislukt",
-      "invalidDiagram": "Een ongeldige diagram gegenereerd :(. Je kunt handmatig bewerken, opnieuw proberen met automatisch repareren of een andere vraag proberen.",
-      "fixInMermaid": "Mermaid handmatig bewerken →",
-      "aiRepair": "Opnieuw genereren (automatisch repareren) →",
-      "requestAborted": "Verzoek gestopt",
-      "requestFailed": "Verzoek mislukt",
-      "mermaidParseError": "Mermaid syntax fout"
-    },
-    "rateLimit": {
-      "messageLimit": "Je hebt je AI limiet bereikt op het gratis abonnement. Probeer Excalidraw+ uit voor meer of kom morgen terug.",
-      "generalRateLimit": "Ho ho, rustig aan, je gaat te snel voor ons! Wacht even voor je het opnieuw probeert.",
-      "messageLimitInputPlaceholder": "Je hebt je berichtenlimiet bereikt"
-    },
-    "upsellBtnLabel": "Upgrade naar Plus"
   },
   "quickSearch": {
     "placeholder": "Snel Zoeken"

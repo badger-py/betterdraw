@@ -2,6 +2,7 @@ import {
   clearAppStateForLocalStorage,
   getDefaultAppState,
 } from "@excalidraw/excalidraw/appState";
+import { DEFAULT_SIDEBAR } from "@excalidraw/common";
 
 import type { ExcalidrawElement } from "@excalidraw/element/types";
 import type { AppState } from "@excalidraw/excalidraw/types";
@@ -68,6 +69,13 @@ export const importFromLocalStorage = () => {
           JSON.parse(savedState) as Partial<AppState>,
         ),
       };
+      if (
+        appState.openSidebar?.name === DEFAULT_SIDEBAR.name &&
+        (appState.openSidebar.tab === "comments" ||
+          appState.openSidebar.tab === "presentation")
+      ) {
+        appState.openSidebar = null;
+      }
     } catch (error: any) {
       console.error(error);
       // Do nothing because appState is already null

@@ -93,6 +93,7 @@ import type {
   ExcalidrawBindableElement,
   ExcalidrawElbowArrowElement,
   ExcalidrawElement,
+  ExcalidrawFrameElement,
   ExcalidrawLinearElement,
   ExcalidrawSelectionElement,
   ExcalidrawTextElement,
@@ -239,7 +240,6 @@ export const AllowedExcalidrawActiveTools: Record<
   hand: true,
   laser: false,
   autoshape: false,
-  magicframe: false,
   bucketfill: true,
 };
 
@@ -549,7 +549,11 @@ export const restoreElement = (
     deleteInvisibleElements?: boolean;
   },
 ): typeof element | null => {
-  element = { ...element };
+  // Older drawings used a separate frame type for Wireframe to Code.
+  element =
+    (element.type as string) === "magicframe"
+      ? { ...(element as ExcalidrawFrameElement), type: "frame" }
+      : { ...element };
 
   switch (element.type) {
     case "text":
@@ -752,7 +756,6 @@ export const restoreElement = (
             element.height,
         }),
       );
-    case "magicframe":
     case "frame":
       return restoreElementWithProperties(element, {
         name: element.name ?? null,

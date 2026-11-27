@@ -17,8 +17,6 @@
     "copyAsPng": "Kopiatu arbelera PNG gisa",
     "copyAsSvg": "Kopiatu arbelera SVG gisa",
     "copyText": "Kopiatu arbelera testu gisa",
-    "copySource": "Kopiatu jatorria arbelean",
-    "convertToCode": "Kodera bihurtu",
     "bringForward": "Ekarri aurrerago",
     "sendToBack": "Eraman atzera",
     "bringToFront": "Ekarri aurrera",
@@ -173,7 +171,6 @@
     "selectAllElementsInFrame": "Hautatu markoko elementu guztiak",
     "removeAllElementsFromFrame": "Kendu markoko elementu guztiak",
     "eyeDropper": "Aukeratu kolorea oihaletik",
-    "textToDiagram": "Testutik diagramara",
     "prompt": "Galdetu",
     "followUs": "Jarraitu gaitzazu",
     "discordChat": "Discord txata",
@@ -331,7 +328,6 @@
     "link": "Gehitu / Eguneratu esteka hautatutako forma baterako",
     "eraser": "Borragoma",
     "frame": "Marko tresna",
-    "magicframe": "Wireframetik kodera",
     "embeddable": "Web kapsulatzea",
     "laser": "Laser punteroa",
     "autoshape": "",
@@ -356,7 +352,6 @@
     "image": "Irudia",
     "group": "Taldea",
     "frame": "Markoa",
-    "magicframe": "Wireframetik kodera",
     "embeddable": "Web kapsulatzea",
     "selection": "Hautapena",
     "iframe": "IFramea"
@@ -650,6 +645,7 @@
     }
   },
   "mermaid": {
+    "retry": "Saiatu berriro",
     "title": "Mermaid-etik Excalidraw-ra",
     "button": "Txertatu",
     "description": "Momentu honetan <flowchartLink>Fluxu-diagrama</flowchartLink>, <sequenceLink>Sekuentzia</sequenceLink>, <classLink>Klasea</classLink> eta <erdLink>Entitate-erlazioa</erdLink> Diagramak onartzen dira. Beste motak irudi gisa errendatuko dira Excalidrawn.",
@@ -658,52 +654,6 @@
     "label": "Mermaid",
     "inputPlaceholder": "Idatzi Mermaid diagramaren definizioa hemen...",
     "autoFixAvailable": "Konponketa automatikoa eskuragarri dago"
-  },
-  "ttd": {
-    "error": "Errorea!"
-  },
-  "chat": {
-    "inputPlaceholder": "Hasi idazten hemen zure diagramaren ideia... ({{shortcut}} lerro berrira joateko)",
-    "inputPlaceholderWithMessages": "Jarraitu zure diagrama hobetzen...",
-    "generating": "Sortzen...",
-    "rateLimitRemaining": "{{count}} eskaera geratzen dira gaur",
-    "role": {
-      "user": "Zu",
-      "assistant": "AA laguntzailea",
-      "system": "Sistema"
-    },
-    "aiBeta": "AA Beta",
-    "label": "Txat",
-    "menu": "Menua",
-    "newChat": "Txat berria",
-    "deleteChat": "Ezabatu txata",
-    "deleteMessage": "Ezabatu mezua",
-    "viewAsMermaid": "Ikusi Mermaid gisa",
-    "placeholder": {
-      "title": "Diseina dezagun zure diagrama",
-      "description": "Deskribatu sortu nahi duzun diagrama eta guk sortuko dugu.",
-      "hint": ""
-    },
-    "preview": "Aurrebista",
-    "insert": "Txertatu",
-    "retry": "Saiatu berriro",
-    "errors": {
-      "promptTooShort": "Galdera laburregia da ({{min}} karaktere gutxienez)",
-      "promptTooLong": "Galdera luzeegia da ({{max}} karaktere gehienez)",
-      "generationFailed": "Ezin izan da sortu",
-      "invalidDiagram": "Baliogabeko diagrama sortu da :(. Eskuz editatu dezakezu, auto-zuzenketarekin saiatu edo probatu beste galdera batez.",
-      "fixInMermaid": "Editatu Mermaid eskuz →",
-      "aiRepair": "Birsortu (konponketa automatikoa) →",
-      "requestAborted": "Eskaera bertan behera utzi da",
-      "requestFailed": "Eskaerak huts egin du",
-      "mermaidParseError": "Mermaid sintaxi errorea"
-    },
-    "rateLimit": {
-      "messageLimit": "Doako planean zure AA mugara iritsi zara. Probatu Excalidraw+ gehiago lortzeko edo itzuli bihar.",
-      "generalRateLimit": "Eutsi zaldiak, azkarregi zoaz guretzat! Mesedez, itxaron une bat berriro saiatu aurretik.",
-      "messageLimitInputPlaceholder": "Mezuen mugara iritsi zara"
-    },
-    "upsellBtnLabel": "Plus-era pasa"
   },
   "quickSearch": {
     "placeholder": "Bilaketa azkarra"

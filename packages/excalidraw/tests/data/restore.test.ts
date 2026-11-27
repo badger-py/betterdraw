@@ -123,6 +123,23 @@ describe("restoreElements", () => {
     expect(restore.restoreElements(null, null)).toStrictEqual([]);
   });
 
+  it("restores old wireframe elements as ordinary frames with their contents", () => {
+    const frame = API.createElement({ type: "frame", id: "frame" });
+    const child = API.createElement({ type: "rectangle", frameId: frame.id });
+    const legacyFrame = {
+      ...frame,
+      type: "magicframe",
+    } as unknown as typeof frame;
+
+    const [restoredFrame, restoredChild] =
+      restore.restoreElements<ExcalidrawElement>([legacyFrame, child], null, {
+        repairBindings: true,
+      });
+
+    expect(restoredFrame).toMatchObject({ type: "frame", id: frame.id });
+    expect(restoredChild.frameId).toBe(frame.id);
+  });
+
   it("should not call isInvisiblySmallElement when element is a selection element", () => {
     const selectionEl = { type: "selection" } as ExcalidrawElement;
     const restoreElements = restore.restoreElements([selectionEl], null);

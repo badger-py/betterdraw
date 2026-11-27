@@ -17,8 +17,6 @@
     "copyAsPng": "คัดลองไปยังคลิปบอร์ดเป็น PNG",
     "copyAsSvg": "คัดลองไปยังคลิปบอร์ดเป็น SVG",
     "copyText": "คัดลองไปยังคลิปบอร์ดเป็นข้อความ",
-    "copySource": "คัดลอกไปยังคลิปบอร์ด",
-    "convertToCode": "แปลงไปยังโค้ด",
     "bringForward": "นำขึ้นข้างบน",
     "sendToBack": "ย้ายไปข้างล่าง",
     "bringToFront": "นำขึ้นข้างหน้า",
@@ -173,7 +171,6 @@
     "selectAllElementsInFrame": "เลือกองค์ประกอบทั้งหมดในกรอบ",
     "removeAllElementsFromFrame": "ลบองค์ประกอบทั้งหมดในกรอบ",
     "eyeDropper": "เลือกสีผืนผ้าใบ",
-    "textToDiagram": "ข้อความเป็นภาพ",
     "prompt": "พรอมต์",
     "followUs": "ติดตามเรา",
     "discordChat": "แชทดิสคอร์ด",
@@ -331,7 +328,6 @@
     "link": "เพิ่ม / อัปเดตลิงก์สำหรับรูปร่างที่เลือก",
     "eraser": "ยางลบ",
     "frame": "เครื่องมือกรอบ",
-    "magicframe": "ไวร์เฟรมเป็นโค้ด",
     "embeddable": "ฝังเว็บ",
     "laser": "ตัวชี้เลเซอร์",
     "autoshape": "",
@@ -356,7 +352,6 @@
     "image": "รูปภาพ",
     "group": "จัดกลุ่ม",
     "frame": "กรอบ",
-    "magicframe": "ไวร์เฟรมเป็นโค้ด",
     "embeddable": "ฝังเว็บ",
     "selection": "การเลือก",
     "iframe": "ไอเฟรม"
@@ -650,6 +645,7 @@
     }
   },
   "mermaid": {
+    "retry": "ลองซ้ำ",
     "title": "",
     "button": "แทรก",
     "description": "",
@@ -658,52 +654,6 @@
     "label": "",
     "inputPlaceholder": "",
     "autoFixAvailable": ""
-  },
-  "ttd": {
-    "error": ""
-  },
-  "chat": {
-    "inputPlaceholder": "",
-    "inputPlaceholderWithMessages": "",
-    "generating": "กำลังสร้าง...",
-    "rateLimitRemaining": "",
-    "role": {
-      "user": "คุณ",
-      "assistant": "ผู้ช่วย AI",
-      "system": "ระบบ"
-    },
-    "aiBeta": "",
-    "label": "แชท",
-    "menu": "เมนู",
-    "newChat": "แชทใหม่",
-    "deleteChat": "ลบแชท",
-    "deleteMessage": "ลบข้อความ",
-    "viewAsMermaid": "",
-    "placeholder": {
-      "title": "",
-      "description": "",
-      "hint": ""
-    },
-    "preview": "ดูตัวอย่าง",
-    "insert": "แทรก",
-    "retry": "ลองซ้ำ",
-    "errors": {
-      "promptTooShort": "",
-      "promptTooLong": "",
-      "generationFailed": "การสร้างล้มเหลว",
-      "invalidDiagram": "",
-      "fixInMermaid": "",
-      "aiRepair": "",
-      "requestAborted": "",
-      "requestFailed": "",
-      "mermaidParseError": ""
-    },
-    "rateLimit": {
-      "messageLimit": "",
-      "generalRateLimit": "",
-      "messageLimitInputPlaceholder": ""
-    },
-    "upsellBtnLabel": "อัปเกรดบัญชีเป็นแบบ Plus"
   },
   "quickSearch": {
     "placeholder": "ค้นหาด่วน"

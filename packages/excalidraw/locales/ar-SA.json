@@ -17,8 +17,6 @@
     "copyAsPng": "نسخ إلى الحافظة بصيغة PNG",
     "copyAsSvg": "نسخ إلى الحافظة بصيغة SVG",
     "copyText": "نسخ إلى الحافظة كنص",
-    "copySource": "نسخ المصدر إلى الحافظة",
-    "convertToCode": "تحويل إلى كود",
     "bringForward": "جلب للأمام",
     "sendToBack": "أرسل للخلف",
     "bringToFront": "أحضر للأمام",
@@ -173,7 +171,6 @@
     "selectAllElementsInFrame": "تحديد جميع العناصر في الإطار",
     "removeAllElementsFromFrame": "إزالة جميع العناصر من الإطار",
     "eyeDropper": "اختيار اللون من القماش",
-    "textToDiagram": "نص إلى رسم بياني",
     "prompt": "تعليمات",
     "followUs": "تابعنا",
     "discordChat": "دردشة ديسكورد",
@@ -331,7 +328,6 @@
     "link": "إضافة/تحديث الرابط للشكل المحدد",
     "eraser": "ممحاة",
     "frame": "أداة الإطار",
-    "magicframe": "Wireframe إلى كود",
     "embeddable": "تضمين ويب",
     "laser": "مؤشر ليزر",
     "autoshape": "",
@@ -356,7 +352,6 @@
     "image": "صورة",
     "group": "مجموعة",
     "frame": "إطار",
-    "magicframe": "Wireframe إلى كود",
     "embeddable": "تضمين ويب",
     "selection": "تحديد",
     "iframe": "IFrame"
@@ -650,6 +645,7 @@
     }
   },
   "mermaid": {
+    "retry": "",
     "title": "Mermaid إلى Excalidraw",
     "button": "إدراج",
     "description": "",
@@ -658,52 +654,6 @@
     "label": "Mermaid",
     "inputPlaceholder": "اكتب تعريف الرسم البياني لـ Mermaid هنا...",
     "autoFixAvailable": "الإصلاح التلقائي متوفر"
-  },
-  "ttd": {
-    "error": "خطأ!"
-  },
-  "chat": {
-    "inputPlaceholder": "ابدأ كتابة فكرة الرسم البياني هنا... ({{shortcut}} للسطر الجديد)",
-    "inputPlaceholderWithMessages": "استمر في تحسين رسمتك البيانية...",
-    "generating": "يُولّد...",
-    "rateLimitRemaining": "{{count}} طلبات متبقية اليوم",
-    "role": {
-      "user": "أنت",
-      "assistant": "مساعد الذكاء الاصطناعي",
-      "system": "النظام"
-    },
-    "aiBeta": "الذكاء الاصطناعي تجريبي",
-    "label": "محادثة",
-    "menu": "القائمة",
-    "newChat": "محادثة جديدة",
-    "deleteChat": "احذف المحادثة",
-    "deleteMessage": "احذف الرسالة",
-    "viewAsMermaid": "عرض كـ Mermaid",
-    "placeholder": {
-      "title": "",
-      "description": "",
-      "hint": ""
-    },
-    "preview": "",
-    "insert": "",
-    "retry": "",
-    "errors": {
-      "promptTooShort": "",
-      "promptTooLong": "",
-      "generationFailed": "",
-      "invalidDiagram": "",
-      "fixInMermaid": "",
-      "aiRepair": "",
-      "requestAborted": "",
-      "requestFailed": "",
-      "mermaidParseError": ""
-    },
-    "rateLimit": {
-      "messageLimit": "",
-      "generalRateLimit": "",
-      "messageLimitInputPlaceholder": ""
-    },
-    "upsellBtnLabel": ""
   },
   "quickSearch": {
     "placeholder": "بحث سريع"

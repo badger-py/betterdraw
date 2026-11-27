@@ -49,7 +49,6 @@ import {
   bucketFillIcon,
   ExportImageIcon,
   mermaidLogoIcon,
-  brainIconThin,
   LibraryIcon,
   historyCommandIcon,
 } from "../icons";
@@ -561,47 +560,17 @@ function CommandPaletteInner({
           },
         },
         {
-          label: `${t("labels.textToDiagram")}...`,
-          category: DEFAULT_CATEGORIES.tools,
-          icon: brainIconThin,
-          viewMode: false,
-          predicate: appProps.aiEnabled,
-          perform: () => {
-            setAppState((state) => ({
-              ...state,
-              openDialog: {
-                name: "ttd",
-                tab: "text-to-diagram",
-              },
-            }));
-          },
-        },
-        {
           label: `${t("toolBar.mermaidToExcalidraw")}...`,
           category: DEFAULT_CATEGORIES.tools,
           icon: mermaidLogoIcon,
           viewMode: false,
-          predicate: appProps.aiEnabled,
           perform: () => {
             setAppState((state) => ({
               ...state,
-              openDialog: {
-                name: "ttd",
-                tab: "mermaid",
-              },
+              openDialog: { name: "mermaid" },
             }));
           },
         },
-        // {
-        //   label: `${t("toolBar.magicframe")}...`,
-        //   category: DEFAULT_CATEGORIES.tools,
-        //   icon: MagicIconThin,
-        //   viewMode: false,
-        //   predicate: appProps.aiEnabled,
-        //   perform: () => {
-        //     app.onMagicframeToolSelect();
-        //   },
-        // },
       ];
 
       const allCommands = [

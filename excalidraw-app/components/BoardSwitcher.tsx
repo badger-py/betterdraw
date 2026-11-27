@@ -30,6 +30,8 @@ import "./BoardSwitcher.scss";
 
 import type { Board } from "../data/boards";
 
+const BOARD_COUNT_WARNING_THRESHOLD = 10;
+
 export const BoardSwitcher = ({
   excalidrawAPI: api,
   disabled,
@@ -269,6 +271,13 @@ export const BoardSwitcher = ({
         >
           <div className="board-switcher__heading">Boards</div>
           <p className="board-switcher__hint">Saved in this browser</p>
+          {boards.length >= BOARD_COUNT_WARNING_THRESHOLD && (
+            <p className="board-switcher__warning" role="status">
+              You have {boards.length} boards saved in this browser. Browser
+              storage is limited, and large drawings can fill it up. Export
+              important boards as backups and delete boards you no longer need.
+            </p>
+          )}
           <ul className="board-switcher__list">
             {boards.map((board) => (
               <li key={board.id}>

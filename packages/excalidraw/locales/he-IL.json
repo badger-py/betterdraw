@@ -17,8 +17,6 @@
     "copyAsPng": "העתקה ללוח כ־PNG",
     "copyAsSvg": "העתקה ללוח כ־SVG",
     "copyText": "העתק ללוח כטקסט",
-    "copySource": "העתקת המקור ללוח הגזירים",
-    "convertToCode": "המרה לקוד",
     "bringForward": "קירוב השכבה",
     "sendToBack": "הרחקה אחורה",
     "bringToFront": "קירוב לחזית",
@@ -173,7 +171,6 @@
     "selectAllElementsInFrame": "בחירת כל הרכיבים במסגרת",
     "removeAllElementsFromFrame": "הסרת כל הרכיבים מהמסגרת",
     "eyeDropper": "בחירת צבע מתוך הקנבס",
-    "textToDiagram": "טקסט לתרשים",
     "prompt": "בקשה",
     "followUs": "לעקוב אחרינו",
     "discordChat": "צ׳אט ב־Discord",
@@ -331,7 +328,6 @@
     "link": "הוספת / עדכון קישור לצורה מסוימת",
     "eraser": "מחק",
     "frame": "כלי מסגרת",
-    "magicframe": "תרשים קווי מתאר לקוד",
     "embeddable": "הטמעה באתר",
     "laser": "סמן לייזר",
     "autoshape": "ציור אל צורה",
@@ -356,7 +352,6 @@
     "image": "תמונה",
     "group": "קבוצה",
     "frame": "מסגרת",
-    "magicframe": "מתרשים קווי מתאר לקוד",
     "embeddable": "הטמעה באתר",
     "selection": "בחירה",
     "iframe": "IFrame"
@@ -650,6 +645,7 @@
     }
   },
   "mermaid": {
+    "retry": "ניסיון חוזר",
     "title": "Mermaid ל־Excalidraw",
     "button": "הוספה",
     "description": "נכון לעכשיו, רק דיאגרמות <flowchartLink>Flowchart</flowchartLink>, <sequenceLink>Sequence</sequenceLink>, <classLink>Class</classLink> ו-<erdLink>Entity Relationship</erdLink> נתמכות. שאר הסוגים יוצגו כתמונה ב-Excalidraw.",
@@ -658,52 +654,6 @@
     "label": "Mermaid",
     "inputPlaceholder": "נא לכתוב כאן הגדרת תרשים ל־Mermaid...",
     "autoFixAvailable": "התיקון האוטומטי זמין"
-  },
-  "ttd": {
-    "error": "שגיאה!"
-  },
-  "chat": {
-    "inputPlaceholder": "התחל להקליד את רעיון הדיאגרמה שלך כאן... ({{shortcut}} לשורה חדשה)",
-    "inputPlaceholderWithMessages": "נא להמשיך לתאר את התרשים...",
-    "generating": "בתהליך יצירה...",
-    "rateLimitRemaining": "נותרו {{count}} בקשות להיום",
-    "role": {
-      "user": "אני",
-      "assistant": "מסייע AI",
-      "system": "מערכת"
-    },
-    "aiBeta": "AI Beta",
-    "label": "שיחה",
-    "menu": "תפריט",
-    "newChat": "שיחה חדשה",
-    "deleteChat": "מחיקת שיחה",
-    "deleteMessage": "מחיקת הודעה",
-    "viewAsMermaid": "הצגה בתור Mermaid",
-    "placeholder": {
-      "title": "הגיע הזמן לעצב את התרשים הראשון שלך",
-      "description": "נא לתאר איזה תרשים ברצונך ליצור, ואנחנו נייצר אותו בשבילך.",
-      "hint": "כרגע אנו מכירים דיאגרמות של תרשימי זרימה, רצף, מחלקה, מצב וקשרי ישויות."
-    },
-    "preview": "תצוגה מקדימה",
-    "insert": "הוספה",
-    "retry": "ניסיון חוזר",
-    "errors": {
-      "promptTooShort": "ההנחיה קצרה מדי (נדרשים {{min}} תווים לכל הפחות)",
-      "promptTooLong": "ההנחיה ארוכה מדי (נדרשים {{max}} תווים לכל היותר)",
-      "generationFailed": "היצירה נכשלה",
-      "invalidDiagram": "נוצר תרשים לא תקני :(. אפשר לערוך אותו ידנית, לנסות שוב עם תיקון אוטומטי, או לנסות הנחיה אחרת.",
-      "fixInMermaid": "עריכה ידנית של Mermaid ←",
-      "aiRepair": "יצירה מחדש (תיקון אוטומטי) ←",
-      "requestAborted": "הבקשה בוטלה",
-      "requestFailed": "הבקשה נכשלה",
-      "mermaidParseError": "שגיאת תחביר Mermaid"
-    },
-    "rateLimit": {
-      "messageLimit": "הגעת למכסת השימוש ב־AI של התוכנית החינמית. נא לנסות את ‎Excalidraw+‏ בשביל לקבל מכסה רחבה יותר, או לחזור מחר.",
-      "generalRateLimit": "נא להאט את הקצב, אתה מהיר מדי עבורנו! אנא המתן רגע לפני שתנסה שוב.",
-      "messageLimitInputPlaceholder": "הגעת למכסת ההודעות היומית"
-    },
-    "upsellBtnLabel": "שדרוג לגרסת Plus"
   },
   "quickSearch": {
     "placeholder": "חיפוש מהיר"

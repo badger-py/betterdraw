@@ -9,7 +9,7 @@ import { useUIAppState } from "../../context/ui-appState";
 import type { ComponentType } from "react";
 import type { CodeMirrorEditorProps } from "./CodeMirrorEditor";
 
-interface TTDDialogInputProps {
+interface MermaidInputProps {
   input: string;
   placeholder: string;
   onChange: (value: string) => void;
@@ -24,13 +24,13 @@ type EditorState =
 
 const SPINNER_DELAY_MS = 300;
 
-export const TTDDialogInput = ({
+export const MermaidInput = ({
   input,
   placeholder,
   onChange,
   onKeyboardSubmit,
   errorLine,
-}: TTDDialogInputProps) => {
+}: MermaidInputProps) => {
   const ref = useRef<HTMLTextAreaElement>(null);
 
   const callbackRef = useRef(onKeyboardSubmit);
@@ -115,7 +115,7 @@ export const TTDDialogInput = ({
   if (editorState.type === "fallback") {
     return (
       <textarea
-        className="ttd-dialog-input"
+        className="mermaid-dialog-input"
         onChange={(e) => onChange(e.target.value)}
         value={input}
         placeholder={placeholder}
@@ -127,7 +127,7 @@ export const TTDDialogInput = ({
   // Loading state
   if (showSpinner) {
     return (
-      <div className="ttd-dialog-input ttd-dialog-input--loading">
+      <div className="mermaid-dialog-input mermaid-dialog-input--loading">
         <Spinner />
       </div>
     );

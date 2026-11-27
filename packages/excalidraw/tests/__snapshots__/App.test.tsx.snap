@@ -32,18 +32,10 @@ exports[`Test <App/> > should show error modal when using brave and measureText 
      on how to do so.
   </p>
   <p>
-    If disabling this setting doesn't fix the display of text elements, please open an 
     <a
       href="https://github.com/excalidraw/excalidraw/issues/new"
     >
-      issue
-    </a>
-     on our GitHub, or write us on 
-    <a
-      href="https://discord.gg/UexuTaE"
-    >
-      Discord
-      .
+      Found an issue? Submit
     </a>
   </p>
 </div>

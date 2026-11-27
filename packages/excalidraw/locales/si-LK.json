@@ -17,8 +17,6 @@
     "copyAsPng": "PNG ලෙස පිටපත් කරන්න",
     "copyAsSvg": "SVG ලෙස පිටපත් කරන්න",
     "copyText": "පෙළ පිටපත් කරන්න",
-    "copySource": "මූලාශ්‍රය පිටපත් කරන්න",
-    "convertToCode": "කේතයට පරිවර්තනය කරන්න",
     "bringForward": "ඉදිරියට ගෙන්න",
     "sendToBack": "පසුපසටම ගෙනියන්න",
     "bringToFront": "ඉදිරියටම ගෙන්න",
@@ -173,7 +171,6 @@
     "selectAllElementsInFrame": "අඳින ලද රාමුවේ සියලුම අංග තෝරන්න",
     "removeAllElementsFromFrame": "රාමුවෙන් සියලුම අංග ඉවත් කරන්න",
     "eyeDropper": "අක්ෂි බිංදුකරු",
-    "textToDiagram": "පෙළෙන් රූපසටහනකට",
     "prompt": "ප්‍රේරකය",
     "followUs": "",
     "discordChat": "",
@@ -331,7 +328,6 @@
     "link": "සබැඳිය",
     "eraser": "මකනය",
     "frame": "රාමුව",
-    "magicframe": "මැජික් රාමුව",
     "embeddable": "බිහිදැමිය හැකි",
     "laser": "ලේසර්",
     "autoshape": "",
@@ -356,7 +352,6 @@
     "image": "",
     "group": "",
     "frame": "",
-    "magicframe": "",
     "embeddable": "",
     "selection": "",
     "iframe": ""
@@ -650,6 +645,7 @@
     }
   },
   "mermaid": {
+    "retry": "",
     "title": "Mermaid මාතෘකාව",
     "button": "Mermaid බොත්තම",
     "description": "",
@@ -658,52 +654,6 @@
     "label": "",
     "inputPlaceholder": "",
     "autoFixAvailable": ""
-  },
-  "ttd": {
-    "error": ""
-  },
-  "chat": {
-    "inputPlaceholder": "",
-    "inputPlaceholderWithMessages": "",
-    "generating": "",
-    "rateLimitRemaining": "",
-    "role": {
-      "user": "",
-      "assistant": "",
-      "system": ""
-    },
-    "aiBeta": "",
-    "label": "",
-    "menu": "",
-    "newChat": "",
-    "deleteChat": "",
-    "deleteMessage": "",
-    "viewAsMermaid": "",
-    "placeholder": {
-      "title": "",
-      "description": "",
-      "hint": ""
-    },
-    "preview": "",
-    "insert": "",
-    "retry": "",
-    "errors": {
-      "promptTooShort": "",
-      "promptTooLong": "",
-      "generationFailed": "",
-      "invalidDiagram": "",
-      "fixInMermaid": "",
-      "aiRepair": "",
-      "requestAborted": "",
-      "requestFailed": "",
-      "mermaidParseError": ""
-    },
-    "rateLimit": {
-      "messageLimit": "",
-      "generalRateLimit": "",
-      "messageLimitInputPlaceholder": ""
-    },
-    "upsellBtnLabel": ""
   },
   "quickSearch": {
     "placeholder": ""

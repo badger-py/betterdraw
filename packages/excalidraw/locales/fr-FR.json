@@ -17,8 +17,6 @@
     "copyAsPng": "Copier dans le presse-papier en PNG",
     "copyAsSvg": "Copier dans le presse-papier en SVG",
     "copyText": "Copier dans le presse-papier en tant que texte",
-    "copySource": "Copier la source dans le presse-papiers",
-    "convertToCode": "Convertir en code",
     "bringForward": "Envoyer vers l'avant",
     "sendToBack": "Déplacer à l'arrière-plan",
     "bringToFront": "Mettre au premier plan",
@@ -173,7 +171,6 @@
     "selectAllElementsInFrame": "Sélectionner tous les éléments du cadre",
     "removeAllElementsFromFrame": "Supprimer tous les éléments du cadre",
     "eyeDropper": "Choisir la couleur depuis le canevas",
-    "textToDiagram": "Texte vers diagramme",
     "prompt": "Demander",
     "followUs": "Suivez-nous",
     "discordChat": "Salon Discord",
@@ -331,7 +328,6 @@
     "link": "Ajouter / Mettre à jour un lien pour une forme sélectionnée",
     "eraser": "Gomme",
     "frame": "Outil de cadre",
-    "magicframe": "Modèle en fil de fer vers code",
     "embeddable": "Intégration Web",
     "laser": "Pointeur laser",
     "autoshape": "Dessiner pour façonner",
@@ -356,7 +352,6 @@
     "image": "Image",
     "group": "Groupe",
     "frame": "Cadre",
-    "magicframe": "Wireframe à code",
     "embeddable": "Intégration Web",
     "selection": "Sélection",
     "iframe": "IFrame"
@@ -650,6 +645,7 @@
     }
   },
   "mermaid": {
+    "retry": "Recommencer",
     "title": "De Mermaid à Excalidraw",
     "button": "Insérer",
     "description": "Actuellement seulement <flowchartLink>Flowchart</flowchartLink>, <sequenceLink>Séquence</sequenceLink>, Les diagrammes <classLink>Classe</classLink>et <erdLink>Entity Relationship</erdLink> sont pris en charge. Les autres types seront rendus en tant qu'image dans Excalidraw.",
@@ -658,52 +654,6 @@
     "label": "Mermaid",
     "inputPlaceholder": "Écrivez la définition du diagramme de Mermaid ici...",
     "autoFixAvailable": "Correction automatique disponible"
-  },
-  "ttd": {
-    "error": "Erreur!"
-  },
-  "chat": {
-    "inputPlaceholder": "Commencez à taper votre idée de diagramme ici... ({{shortcut}} pour une nouvelle ligne)",
-    "inputPlaceholderWithMessages": "Continuer à affiner votre diagramme...",
-    "generating": "Génération...",
-    "rateLimitRemaining": "{{count}} demandes restantes aujourd'hui",
-    "role": {
-      "user": "Vous",
-      "assistant": "Assistant IA",
-      "system": "Système"
-    },
-    "aiBeta": "Bêta IA",
-    "label": "Chat",
-    "menu": "Menu",
-    "newChat": "Nouveau chat",
-    "deleteChat": "Supprimer le chat",
-    "deleteMessage": "Supprimer le message",
-    "viewAsMermaid": "Voir en tant que Mermaid",
-    "placeholder": {
-      "title": "Créons votre diagramme",
-      "description": "Décrivez le diagramme que vous voulez créer, et nous le générerons pour vous.",
-      "hint": "Pour le moment, nous connaissons les diagrammes Flowchart, Séquence, Classe, Etat et Entity Relationship."
-    },
-    "preview": "Prévisualisation",
-    "insert": "Insérer",
-    "retry": "Recommencer",
-    "errors": {
-      "promptTooShort": "La requête est trop courte (min {{min}} caractères)",
-      "promptTooLong": "La requête est trop longue (max {{max}} caractères)",
-      "generationFailed": "Échec de la génération",
-      "invalidDiagram": "A généré un diagramme non valide :(. Vous pouvez modifier manuellement, réessayer avec la correction automatique, ou essayer une invite différente.",
-      "fixInMermaid": "Modifier Mermaid manuellement →",
-      "aiRepair": "Régénérer (correction automatique) →",
-      "requestAborted": "Demande abandonnée",
-      "requestFailed": "La requête a échoué",
-      "mermaidParseError": "Erreur de syntaxe Mermaid"
-    },
-    "rateLimit": {
-      "messageLimit": "Vous avez atteint votre limite d'IA sur le plan gratuit. Essayez Excalidraw+ pour plus ou revenez demain.",
-      "generalRateLimit": "Tenez vos chevaux, vous êtes trop rapide pour nous! Veuillez attendre un instant avant de réessayer.",
-      "messageLimitInputPlaceholder": "Vous avez atteint votre limite de messages"
-    },
-    "upsellBtnLabel": "Devenez Premium"
   },
   "quickSearch": {
     "placeholder": "Recherche rapide"

@@ -139,7 +139,7 @@ export default defineConfig(({ mode }) => {
   // To load .env variables
   const envVars = loadEnv(mode, `../`);
   // mermaid (+ its many deps & per-diagram chunks) is lazy-loaded and large,
-  // so we don't precache it (the app caches it once the TTD dialog is opened,
+  // so we don't precache it (the app caches it once the Mermaid dialog is opened,
   // see `cacheMermaidChunks`). Populated at build time by `lazyChunksPlugin`.
   const mermaidChunkFileNames = new Set<string>();
   // https://vitejs.dev/config/

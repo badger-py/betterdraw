@@ -3,11 +3,7 @@
 import { isDevEnv } from "@excalidraw/common";
 
 // small subset of categories at a given time.
-const ALLOWED_CATEGORIES_TO_TRACK = new Set([
-  "command_palette",
-  "export",
-  "ai",
-]);
+const ALLOWED_CATEGORIES_TO_TRACK = new Set(["command_palette", "export"]);
 
 export const trackEvent = (
   category: string,

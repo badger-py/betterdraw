@@ -745,7 +745,7 @@ const getMatchInFrame = (
   zoomValue: number,
   renderEnvironment?: RenderEnvironment,
 ): SearchMatch["matchedLines"] => {
-  const text = frame.name ?? getDefaultFrameName(frame);
+  const text = frame.name ?? getDefaultFrameName();
   const matchedText = text.slice(index, index + searchQuery.length);
 
   const prefixText = text.slice(0, index);
@@ -845,7 +845,7 @@ const handleSearch = debounce(
 
     for (const frame of frames) {
       let match = null;
-      const name = frame.name ?? getDefaultFrameName(frame);
+      const name = frame.name ?? getDefaultFrameName();
 
       while ((match = regex.exec(name)) !== null) {
         const preview = getMatchPreview(name, match.index, searchQuery);

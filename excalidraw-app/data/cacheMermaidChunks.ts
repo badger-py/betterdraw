@@ -13,25 +13,31 @@ let caching: Promise<unknown> | null = null;
 
 /**
  * The mermaid chunks (mermaid-to-excalidraw, and Pele's chunk per diagram
- * type) aren't precached, as most users never use Mermaid. Once the TTD dialog
+ * type) aren't precached, as most users never use Mermaid. Once the Mermaid dialog
  * is opened, they're all fetched for the service worker to cache (`lazy-chunks`
  * runtime caching), so that offline, every diagram type converts, not just the
  * ones used while online.
  */
-export const cacheMermaidChunks = () => {
-  const listFileName = document.querySelector<HTMLMetaElement>(
+export const cacheMermaidChunks = (ownerWindow: Window) => {
+  const listFileName = ownerWindow.document.querySelector<HTMLMetaElement>(
     `meta[name="${MERMAID_CHUNKS_LIST_NAME}"]`,
   )?.content;
-  if (caching || !listFileName || !navigator.serviceWorker?.controller) {
+  if (
+    caching ||
+    !listFileName ||
+    !ownerWindow.navigator.serviceWorker?.controller
+  ) {
     return;
   }
   caching = new Promise((resolve) => setTimeout(resolve, CACHE_DELAY_MS))
-    .then(() => fetch(`${import.meta.env.BASE_URL}${listFileName}`))
+    .then(() => ownerWindow.fetch(`${import.meta.env.BASE_URL}${listFileName}`))
     .then((response) => response.json())
     .then((fileNames: string[]) =>
       Promise.all(
         fileNames.map((fileName) =>
-          fetch(`${import.meta.env.BASE_URL}${fileName}`, { priority: "low" }),
+          ownerWindow.fetch(`${import.meta.env.BASE_URL}${fileName}`, {
+            priority: "low",
+          }),
         ),
       ),
     )

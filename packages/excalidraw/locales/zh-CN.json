@@ -17,8 +17,6 @@
     "copyAsPng": "复制为 PNG 到剪贴板",
     "copyAsSvg": "复制为 SVG 到剪贴板",
     "copyText": "复制文本到剪贴板",
-    "copySource": "复制源码到剪贴板",
-    "convertToCode": "转换成代码",
     "bringForward": "上移一层",
     "sendToBack": "置于底层",
     "bringToFront": "置于顶层",
@@ -173,7 +171,6 @@
     "selectAllElementsInFrame": "选择画框中的所有元素",
     "removeAllElementsFromFrame": "分离出画框中的所有元素",
     "eyeDropper": "从画布上取色",
-    "textToDiagram": "文字至图表",
     "prompt": "Prompt",
     "followUs": "关注我们",
     "discordChat": "Discord 群组",
@@ -331,7 +328,6 @@
     "link": "为选定的形状添加或更改链接",
     "eraser": "橡皮",
     "frame": "画框工具",
-    "magicframe": "线框图至代码",
     "embeddable": "嵌入网页",
     "laser": "激光笔",
     "autoshape": "",
@@ -356,7 +352,6 @@
     "image": "图片",
     "group": "组",
     "frame": "画框",
-    "magicframe": "线框图至代码",
     "embeddable": "嵌入网页",
     "selection": "选择",
     "iframe": "IFrame"
@@ -650,6 +645,7 @@
     }
   },
   "mermaid": {
+    "retry": "重试",
     "title": "Mermaid 至 Excalidraw",
     "button": "插入",
     "description": "目前仅支持<flowchartLink>流程图</flowchartLink>、<sequenceLink>序列图</sequenceLink>、<classLink>类图</classLink>和<erdLink>实体关系（ER）图</erdLink>。其他类型在 Excalidraw 中将以图像呈现。",
@@ -658,52 +654,6 @@
     "label": "Mermaid",
     "inputPlaceholder": "在此处输入 Mermaid 图定义……",
     "autoFixAvailable": "自动修复可用"
-  },
-  "ttd": {
-    "error": "错误！"
-  },
-  "chat": {
-    "inputPlaceholder": "在此处描述你想要的图表……（按{{shortcut}}换行）",
-    "inputPlaceholderWithMessages": "继续完善您的图表…",
-    "generating": "正在生成…",
-    "rateLimitRemaining": "今日剩余{{count}}次请求",
-    "role": {
-      "user": "您",
-      "assistant": "AI 助理",
-      "system": "系统"
-    },
-    "aiBeta": "AI 测试版",
-    "label": "聊天",
-    "menu": "菜单",
-    "newChat": "新的聊天",
-    "deleteChat": "删除聊天",
-    "deleteMessage": "删除消息",
-    "viewAsMermaid": "作为 Mermaid 图查看",
-    "placeholder": {
-      "title": "让我们设计您的图表",
-      "description": "描述您想要创建的图表，我们将为您生成它。",
-      "hint": ""
-    },
-    "preview": "预览",
-    "insert": "插入",
-    "retry": "重试",
-    "errors": {
-      "promptTooShort": "提示词太短（最少{{min}}字）",
-      "promptTooLong": "提示词太长（最多{{max}}字）",
-      "generationFailed": "生成失败",
-      "invalidDiagram": "生成了一个无效的图表 :(。您可以手动编辑，用自动修复重试，或尝试不同的提示词。",
-      "fixInMermaid": "手动编辑 Mermaid 图 →",
-      "aiRepair": "重新生成（自动修复）→",
-      "requestAborted": "请求中止",
-      "requestFailed": "请求失败",
-      "mermaidParseError": "Mermaid 语法错误"
-    },
-    "rateLimit": {
-      "messageLimit": "您已达到免费版的 AI 使用上限。请尝试 Excalidraw+ 获取更多额度，或明天再试。",
-      "generalRateLimit": "慢点慢点，您的手速太快了！请稍候再试。",
-      "messageLimitInputPlaceholder": "您已达到消息上限"
-    },
-    "upsellBtnLabel": "升级到 Plus"
   },
   "quickSearch": {
     "placeholder": "快速搜索"

@@ -17,8 +17,6 @@
     "copyAsPng": "PNGとしてクリップボードへコピー",
     "copyAsSvg": "SVGとしてクリップボードへコピー",
     "copyText": "テキストとしてクリップボードにコピー",
-    "copySource": "ソースをクリップボードにコピー",
-    "convertToCode": "コードに変換",
     "bringForward": "前面に移動",
     "sendToBack": "最背面に移動",
     "bringToFront": "最前面に移動",
@@ -173,7 +171,6 @@
     "selectAllElementsInFrame": "フレーム内のすべての要素を選択",
     "removeAllElementsFromFrame": "フレーム内のすべての要素を削除",
     "eyeDropper": "キャンバスから色を選択",
-    "textToDiagram": "テキストからダイアグラムを生成",
     "prompt": "プロンプト",
     "followUs": "フォローする",
     "discordChat": "Discord チャット",
@@ -331,7 +328,6 @@
     "link": "選択した図形にリンクを追加・更新",
     "eraser": "消しゴム",
     "frame": "フレーム",
-    "magicframe": "ワイヤーフレームからコードを生成",
     "embeddable": "Web埋め込み",
     "laser": "レーザーポインター",
     "autoshape": "",
@@ -356,7 +352,6 @@
     "image": "画像",
     "group": "グループ",
     "frame": "フレーム",
-    "magicframe": "ワイヤーフレームからコードを生成",
     "embeddable": "Web埋め込み",
     "selection": "選択",
     "iframe": "IFrame"
@@ -650,6 +645,7 @@
     }
   },
   "mermaid": {
+    "retry": "再試行",
     "title": "Mermaid を Excalidraw に変換",
     "button": "挿入",
     "description": "",
@@ -658,52 +654,6 @@
     "label": "Mermaid",
     "inputPlaceholder": "Mermaid のダイアグラム定義をここに入力...",
     "autoFixAvailable": ""
-  },
-  "ttd": {
-    "error": "エラー！"
-  },
-  "chat": {
-    "inputPlaceholder": "ダイアグラムのアイデアを入力... ({{shortcut}} で改行)",
-    "inputPlaceholderWithMessages": "ダイアグラムを修正...",
-    "generating": "生成中...",
-    "rateLimitRemaining": "本日の残りリクエスト回数: {{count}}",
-    "role": {
-      "user": "あなた",
-      "assistant": "AIアシスタント",
-      "system": "システム"
-    },
-    "aiBeta": "AI ベータ版",
-    "label": "チャット",
-    "menu": "メニュー",
-    "newChat": "新しいチャット",
-    "deleteChat": "チャットを削除",
-    "deleteMessage": "メッセージを削除",
-    "viewAsMermaid": "Mermaidで表示",
-    "placeholder": {
-      "title": "ダイアグラムをデザインしよう",
-      "description": "作りたいダイアグラムを説明してください。AIが生成します。",
-      "hint": ""
-    },
-    "preview": "プレビュー",
-    "insert": "挿入",
-    "retry": "再試行",
-    "errors": {
-      "promptTooShort": "プロンプトが短すぎます ({{min}} 文字以上)",
-      "promptTooLong": "プロンプトが長すぎます ({{max}} 文字以下)",
-      "generationFailed": "生成に失敗しました",
-      "invalidDiagram": "無効なダイアグラムが生成されました。手動で編集、自動修正で再試行、または別のプロンプトをお試しください。",
-      "fixInMermaid": "Mermaidで手動編集 →",
-      "aiRepair": "再生成 (自動修正) →",
-      "requestAborted": "リクエストが中断されました",
-      "requestFailed": "リクエストに失敗しました",
-      "mermaidParseError": "Mermaid構文エラー"
-    },
-    "rateLimit": {
-      "messageLimit": "無料プランのAI利用上限に達しました。Excalidraw+をお試しいただくか、また明日ご利用ください。",
-      "generalRateLimit": "操作が速すぎたようです。もう少し待ってから再度お試しください。",
-      "messageLimitInputPlaceholder": "メッセージの送信上限に達しました"
-    },
-    "upsellBtnLabel": "Plusにアップグレード"
   },
   "quickSearch": {
     "placeholder": "クイック検索"

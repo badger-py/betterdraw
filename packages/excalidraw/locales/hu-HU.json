@@ -17,8 +17,6 @@
     "copyAsPng": "Vágólapra másolás mint PNG",
     "copyAsSvg": "Vágólapra másolás mint SVG",
     "copyText": "Vágólapra másolás szövegként",
-    "copySource": "Forrás másolása a vágólapra",
-    "convertToCode": "Kód generálás",
     "bringForward": "Előrébb hozás",
     "sendToBack": "Hátraküldés",
     "bringToFront": "Előrehozás",
@@ -173,7 +171,6 @@
     "selectAllElementsInFrame": "",
     "removeAllElementsFromFrame": "",
     "eyeDropper": "",
-    "textToDiagram": "Szövegből diagram",
     "prompt": "Egyéb",
     "followUs": "Kövess minket",
     "discordChat": "Discord chat",
@@ -331,7 +328,6 @@
     "link": "Hivatkozás hozzáadása/frissítése a kiválasztott alakzathoz",
     "eraser": "Radír",
     "frame": "",
-    "magicframe": "",
     "embeddable": "",
     "laser": "Lézermutató",
     "autoshape": "",
@@ -356,7 +352,6 @@
     "image": "Kép",
     "group": "Csoport",
     "frame": "Keret",
-    "magicframe": "",
     "embeddable": "Weblap beágyazása",
     "selection": "Kijelölés",
     "iframe": ""
@@ -650,6 +645,7 @@
     }
   },
   "mermaid": {
+    "retry": "Újra",
     "title": "",
     "button": "",
     "description": "",
@@ -658,52 +654,6 @@
     "label": "",
     "inputPlaceholder": "",
     "autoFixAvailable": ""
-  },
-  "ttd": {
-    "error": ""
-  },
-  "chat": {
-    "inputPlaceholder": "",
-    "inputPlaceholderWithMessages": "",
-    "generating": "",
-    "rateLimitRemaining": "",
-    "role": {
-      "user": "Te",
-      "assistant": "AI asszisztens",
-      "system": "Rendszer"
-    },
-    "aiBeta": "",
-    "label": "Csevegés",
-    "menu": "Menü",
-    "newChat": "Új csevegés",
-    "deleteChat": "Csevegés törlése",
-    "deleteMessage": "Üzenet törlése",
-    "viewAsMermaid": "",
-    "placeholder": {
-      "title": "",
-      "description": "",
-      "hint": ""
-    },
-    "preview": "Előnézet",
-    "insert": "Beszúrás",
-    "retry": "Újra",
-    "errors": {
-      "promptTooShort": "",
-      "promptTooLong": "",
-      "generationFailed": "",
-      "invalidDiagram": "",
-      "fixInMermaid": "",
-      "aiRepair": "",
-      "requestAborted": "",
-      "requestFailed": "",
-      "mermaidParseError": ""
-    },
-    "rateLimit": {
-      "messageLimit": "",
-      "generalRateLimit": "",
-      "messageLimitInputPlaceholder": ""
-    },
-    "upsellBtnLabel": "Frissítés Plus csomagra"
   },
   "quickSearch": {
     "placeholder": "Gyorskeresés"

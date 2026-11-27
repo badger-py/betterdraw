@@ -17,8 +17,6 @@
     "copyAsPng": "Panoya PNG olarak kopyala",
     "copyAsSvg": "Panoya SVG olarak kopyala",
     "copyText": "Panoya metin olarak kopyala",
-    "copySource": "Kaynağı panoya kopyala",
-    "convertToCode": "Koda dönüştür",
     "bringForward": "Bir öne getir",
     "sendToBack": "Arkaya gönder",
     "bringToFront": "En öne getir",
@@ -173,7 +171,6 @@
     "selectAllElementsInFrame": "Çerçevedeki tüm bileşenleri seç",
     "removeAllElementsFromFrame": "Çerçevedeki tüm bileşenleri sil",
     "eyeDropper": "Tuvalden renk seç",
-    "textToDiagram": "Yazıdan diyagrama",
     "prompt": "İstem",
     "followUs": "Bizi takip edin",
     "discordChat": "Discord sohbeti",
@@ -331,7 +328,6 @@
     "link": "Seçilen şekil için bağlantı Ekle/Güncelle",
     "eraser": "Silgi",
     "frame": "Çerçeve aracı",
-    "magicframe": "Wireframe'den koda",
     "embeddable": "Web Yerleştirme",
     "laser": "Lazer işaretçisi",
     "autoshape": "",
@@ -356,7 +352,6 @@
     "image": "Görüntü",
     "group": "Grup",
     "frame": "Çerçeve",
-    "magicframe": "Wireframe'den koda",
     "embeddable": "Web Yerleştirme",
     "selection": "Seçim",
     "iframe": "IFrame"
@@ -650,6 +645,7 @@
     }
   },
   "mermaid": {
+    "retry": "Yeniden dene",
     "title": "Mermaid'den Excalidraw'a",
     "button": "Ekle",
     "description": "Şu anda yalnızca <flowchartLink>Akış şeması</flowchartLink>, <sequenceLink> Dizi, </sequenceLink>, <classLink>Sınıf </classLink> ve <erdLink> Varlık ilişkileri</erdLink> Diyagramları desteklenmektedir. Diğer türler, Excalidraw'da görsel olarak çizilecektir.",
@@ -658,52 +654,6 @@
     "label": "Mermaid",
     "inputPlaceholder": "\"Mermaid diyagram tanımını buraya yazın...",
     "autoFixAvailable": "Otomatik düzeltme mevcut"
-  },
-  "ttd": {
-    "error": "Hata!"
-  },
-  "chat": {
-    "inputPlaceholder": "Diyagram fikrinizi buraya yazmaya başlayın... (Yeni satır için {{shortcut}})",
-    "inputPlaceholderWithMessages": "Diyagramınızı geliştirmeye devam edin...",
-    "generating": "Oluşturuluyor...",
-    "rateLimitRemaining": "Bugün için {{count}} hak kaldı",
-    "role": {
-      "user": "Siz",
-      "assistant": "YZ Asistanı",
-      "system": "Sistem"
-    },
-    "aiBeta": "YZ Beta",
-    "label": "Sohbet",
-    "menu": "Menü",
-    "newChat": "Yeni Sohbet",
-    "deleteChat": "Sohbeti sil",
-    "deleteMessage": "Mesajı sil",
-    "viewAsMermaid": "Mermaid olarak görüntüle",
-    "placeholder": {
-      "title": "Hadi, diyagramınızı tasarlayalım",
-      "description": "Oluşturmak istediğiniz diyagramı tarif edin, sizin için biz hazırlayalım.",
-      "hint": ""
-    },
-    "preview": "Önizleme",
-    "insert": "Ekle",
-    "retry": "Yeniden dene",
-    "errors": {
-      "promptTooShort": "Prompt çok kısa (en az {{min}} karakter)",
-      "promptTooLong": "Prompt çok uzun (en fazla {{max}} karakter)",
-      "generationFailed": "Oluşturma başarısız",
-      "invalidDiagram": "",
-      "fixInMermaid": "Mermaid'i manuel düzenle →",
-      "aiRepair": "Yeniden oluştur (otomatik düzeltme) →",
-      "requestAborted": "İstek iptal edildi",
-      "requestFailed": "İstek başarısız oldu",
-      "mermaidParseError": "Mermaid sözdizim hatası"
-    },
-    "rateLimit": {
-      "messageLimit": "Ücretsiz plan AI kullanım limitine ulaştın. Excalidraw+ planını deneyin ya da yarın tekrar gelin.",
-      "generalRateLimit": "Yavaş ol, bizim için çok hızlısın! Tekrar denemeden önce lütfen biraz bekle.",
-      "messageLimitInputPlaceholder": "Mesaj limitine ulaştın"
-    },
-    "upsellBtnLabel": "Plus'a Yükselt"
   },
   "quickSearch": {
     "placeholder": "Hızlı arama"

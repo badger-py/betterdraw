@@ -17,8 +17,6 @@
     "copyAsPng": "Kopiera till urklipp som PNG",
     "copyAsSvg": "Kopiera till urklipp som SVG",
     "copyText": "Kopiera till urklipp som text",
-    "copySource": "Kopiera källa till urklipp",
-    "convertToCode": "Konvertera till kod",
     "bringForward": "Flytta framåt",
     "sendToBack": "Flytta underst",
     "bringToFront": "Flytta främst",
@@ -173,7 +171,6 @@
     "selectAllElementsInFrame": "Markera alla element i rutan",
     "removeAllElementsFromFrame": "Ta bort alla element från rutan",
     "eyeDropper": "Välj färg från canvas",
-    "textToDiagram": "Text till diagram",
     "prompt": "Inmatning",
     "followUs": "Följ oss",
     "discordChat": "Discord chat",
@@ -331,7 +328,6 @@
     "link": "Lägg till / Uppdatera länk för en vald form",
     "eraser": "Radergummi",
     "frame": "Rutverktyg",
-    "magicframe": "Trådram till kod",
     "embeddable": "Bädda in (web)",
     "laser": "Laserpekare",
     "autoshape": "Rita utefter form",
@@ -356,7 +352,6 @@
     "image": "Bild",
     "group": "Grupp",
     "frame": "Ram",
-    "magicframe": "Trådram till kod",
     "embeddable": "Bädda in (web)",
     "selection": "Markering",
     "iframe": "IFrame"
@@ -650,6 +645,7 @@
     }
   },
   "mermaid": {
+    "retry": "Försök igen",
     "title": "Mermaid till Excalidraw",
     "button": "Infoga",
     "description": "För närvarande stöds endast <flowchartLink>Flödesdiagram</flowchartLink>, <sequenceLink> Sekvensdiagram</sequenceLink>, <classLink>Klassdiagram</classLink> och <erdLink>Entitetsrelationsdiagram</erdLink>. De andra typerna kommer att återges som bild i Excalidraw.",
@@ -658,52 +654,6 @@
     "label": "Mermaid",
     "inputPlaceholder": "Skriv Mermaid-diagramdefinitionen här...",
     "autoFixAvailable": "Auto-fix är tillgängligt"
-  },
-  "ttd": {
-    "error": "Fel!"
-  },
-  "chat": {
-    "inputPlaceholder": "Börja skriva din diagramidé här... ({{shortcut}} för ny rad)",
-    "inputPlaceholderWithMessages": "Fortsätt förfina ditt diagram...",
-    "generating": "Genererar...",
-    "rateLimitRemaining": "{{count}} förfrågningar kvar idag",
-    "role": {
-      "user": "Du",
-      "assistant": "AI-assistent",
-      "system": "System"
-    },
-    "aiBeta": "AI-beta",
-    "label": "Chatt",
-    "menu": "Meny",
-    "newChat": "Ny chatt",
-    "deleteChat": "Radera chatt",
-    "deleteMessage": "Radera meddelande",
-    "viewAsMermaid": "Visa som Mermaid",
-    "placeholder": {
-      "title": "Låt oss designa ditt diagram",
-      "description": "Beskriv det diagram du vill skapa, och vi kommer att generera det åt dig.",
-      "hint": "Just nu känner vi till Flowchart, sekvens-, klass-, läges- och Entitetsrelationsdiagram."
-    },
-    "preview": "Förhandsgranska",
-    "insert": "Infoga",
-    "retry": "Försök igen",
-    "errors": {
-      "promptTooShort": "Fråga är för kort (minst {{min}} tecken)",
-      "promptTooLong": "Fråga är för lång (max {{max}} tecken)",
-      "generationFailed": "Generering misslyckades",
-      "invalidDiagram": "Genererade ett ogiltigt diagram :(. Du kan redigera manuellt, försöka igen med auto-fix eller prova en annan prompt.",
-      "fixInMermaid": "Redigera Mermaid manuellt →",
-      "aiRepair": "Regenerera (auto-fix) →",
-      "requestAborted": "Begäran avbröts",
-      "requestFailed": "Begäran misslyckades",
-      "mermaidParseError": "Mermaid syntax fel"
-    },
-    "rateLimit": {
-      "messageLimit": "Du har nått din gräns på den fria AI-planen. Prova Excalidraw+ för mer eller kom tillbaka imorgon.",
-      "generalRateLimit": "Håll dina hästar, du är för snabb för oss! Vänligen vänta en stund innan du försöker igen.",
-      "messageLimitInputPlaceholder": "Du har nått din meddelandegräns"
-    },
-    "upsellBtnLabel": "Uppgradera till Plus"
   },
   "quickSearch": {
     "placeholder": "Snabbsök"

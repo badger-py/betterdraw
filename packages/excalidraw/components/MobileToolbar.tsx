@@ -5,8 +5,6 @@ import { KEYS, capitalizeString } from "@excalidraw/common";
 
 import { t } from "../i18n";
 
-import { useTunnels } from "../context/tunnels";
-
 import DropdownMenu from "./dropdownMenu/DropdownMenu";
 import { ToolPopover } from "./ToolPopover";
 import {
@@ -32,7 +30,6 @@ import {
   drawShapeToolIcon,
   bucketFillIcon,
   mermaidLogoIcon,
-  MagicIcon,
   stickyNoteToolIcon,
 } from "./icons";
 
@@ -81,8 +78,6 @@ export const MobileToolbar = ({ app, setAppState }: MobileToolbarProps) => {
   const bucketFillToolSelected = activeTool.type === "bucketfill";
   const stickyNoteToolSelected = activeTool.type === "stickynote";
 
-  const { TTDDialogTriggerTunnel } = useTunnels();
-
   const SHAPE_TOOLS = (["rectangle", "diamond", "ellipse"] as const).map(
     (type) => ({
       type,
@@ -121,7 +116,6 @@ export const MobileToolbar = ({ app, setAppState }: MobileToolbarProps) => {
       "embeddable",
       "laser",
       "bucketfill",
-      "magicframe",
     ] as const
   ).filter((tool) => {
     if (showTextToolOutside && tool === "text") {
@@ -148,8 +142,6 @@ export const MobileToolbar = ({ app, setAppState }: MobileToolbarProps) => {
       ? laserPointerToolIcon
       : activeTool.type === "bucketfill"
       ? bucketFillIcon
-      : activeTool.type === "magicframe"
-      ? MagicIcon
       : DotsIcon
     : DotsIcon;
 
@@ -345,30 +337,13 @@ export const MobileToolbar = ({ app, setAppState }: MobileToolbarProps) => {
           >
             {t("toolBar.bucketfill")}
           </DropdownMenu.Item>
-          <div style={{ margin: "6px 0", fontSize: 14, fontWeight: 600 }}>
-            Generate
-          </div>
-          {app.props.aiEnabled !== false && <TTDDialogTriggerTunnel.Out />}
           <DropdownMenu.Item
-            onSelect={() => app.setOpenDialog({ name: "ttd", tab: "mermaid" })}
+            onSelect={() => app.setOpenDialog({ name: "mermaid" })}
             icon={mermaidLogoIcon}
-            data-testid="toolbar-embeddable"
+            data-testid="toolbar-mermaid"
           >
             {t("toolBar.mermaidToExcalidraw")}
           </DropdownMenu.Item>
-          {app.props.aiEnabled !== false && app.plugins.diagramToCode && (
-            <>
-              <DropdownMenu.Item
-                onSelect={() => app.onMagicframeToolSelect()}
-                icon={MagicIcon}
-                data-testid="toolbar-magicframe"
-                badge={<DropdownMenu.Item.Badge>AI</DropdownMenu.Item.Badge>}
-                disabled={isToolButtonDisabled(app, "magicframe")}
-              >
-                {t("toolBar.magicframe")}
-              </DropdownMenu.Item>
-            </>
-          )}
         </DropdownMenu.Content>
       </DropdownMenu>
     </div>

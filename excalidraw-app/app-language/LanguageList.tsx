@@ -9,6 +9,10 @@ export const LanguageList = ({ style }: { style?: React.CSSProperties }) => {
   const { t, langCode } = useI18n();
   const setLangCode = useSetAtom(appLangCodeAtom);
 
+  if (languages.length < 2) {
+    return null;
+  }
+
   return (
     <select
       className="dropdown-select dropdown-select__language"

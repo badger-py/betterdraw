@@ -17,8 +17,6 @@
     "copyAsPng": "کپی در حافطه موقت به صورت PNG",
     "copyAsSvg": "کپی در حافطه موقت به صورت SVG",
     "copyText": "کپی در حافطه موقت به صورت متن",
-    "copySource": "کپی منبع در حافظه موقت",
-    "convertToCode": "تبدیل به کد",
     "bringForward": "جلو آوردن",
     "sendToBack": "ارسال به عقب",
     "bringToFront": "جلو آوردن",
@@ -173,7 +171,6 @@
     "selectAllElementsInFrame": "همه آیتم های در فریم را انتخاب کنید",
     "removeAllElementsFromFrame": "حذف همه آیتم های داخل فریم",
     "eyeDropper": "انتخاب رنگ از بوم",
-    "textToDiagram": "متن به دیاگرام",
     "prompt": "فوری",
     "followUs": "ما را دنبال کنید",
     "discordChat": "چت دیسکورد",
@@ -331,7 +328,6 @@
     "link": "افزودن/به‌روزرسانی لینک برای شکل انتخابی",
     "eraser": "پاک کن",
     "frame": "ابزار فریم",
-    "magicframe": "وایرفریم به کد",
     "embeddable": "افزونه وب",
     "laser": "اشاره گر لیزری",
     "autoshape": "",
@@ -356,7 +352,6 @@
     "image": "تصویر",
     "group": "گروه",
     "frame": "قاب",
-    "magicframe": "وایرفریم به کد",
     "embeddable": "افزونه وب",
     "selection": "انتخاب",
     "iframe": "آی فریم"
@@ -650,6 +645,7 @@
     }
   },
   "mermaid": {
+    "retry": "",
     "title": "مرمید به excalidraw",
     "button": "درج",
     "description": "",
@@ -658,52 +654,6 @@
     "label": "",
     "inputPlaceholder": "",
     "autoFixAvailable": ""
-  },
-  "ttd": {
-    "error": "خطا!"
-  },
-  "chat": {
-    "inputPlaceholder": "",
-    "inputPlaceholderWithMessages": "",
-    "generating": "",
-    "rateLimitRemaining": "",
-    "role": {
-      "user": "شما",
-      "assistant": "دستیار هوش مصنوعی",
-      "system": ""
-    },
-    "aiBeta": "",
-    "label": "",
-    "menu": "",
-    "newChat": "",
-    "deleteChat": "",
-    "deleteMessage": "",
-    "viewAsMermaid": "",
-    "placeholder": {
-      "title": "",
-      "description": "",
-      "hint": ""
-    },
-    "preview": "",
-    "insert": "",
-    "retry": "",
-    "errors": {
-      "promptTooShort": "",
-      "promptTooLong": "",
-      "generationFailed": "",
-      "invalidDiagram": "",
-      "fixInMermaid": "",
-      "aiRepair": "",
-      "requestAborted": "",
-      "requestFailed": "",
-      "mermaidParseError": ""
-    },
-    "rateLimit": {
-      "messageLimit": "",
-      "generalRateLimit": "",
-      "messageLimitInputPlaceholder": ""
-    },
-    "upsellBtnLabel": ""
   },
   "quickSearch": {
     "placeholder": "جستجو فوری"

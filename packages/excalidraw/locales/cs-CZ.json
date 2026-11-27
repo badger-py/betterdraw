@@ -17,8 +17,6 @@
     "copyAsPng": "Zkopírovat do schránky jako PNG",
     "copyAsSvg": "Zkopírovat do schránky jako SVG",
     "copyText": "Zkopírovat do schránky jako text",
-    "copySource": "Kopírovat zdroj do schránky",
-    "convertToCode": "Převést na kód",
     "bringForward": "Přenést blíž",
     "sendToBack": "Přenést do pozadí",
     "bringToFront": "Přenést do popředí",
@@ -173,7 +171,6 @@
     "selectAllElementsInFrame": "Vybrat všechny prvky v orámování",
     "removeAllElementsFromFrame": "Odstranit všechny prvky z orámování",
     "eyeDropper": "Vyberte barvu z plátna",
-    "textToDiagram": "Z textu na diagram",
     "prompt": "Výzva",
     "followUs": "Sledujte nás",
     "discordChat": "Discord chat",
@@ -331,7 +328,6 @@
     "link": "",
     "eraser": "Guma",
     "frame": "Orámování",
-    "magicframe": "Z wireframu na kód",
     "embeddable": "Web Embed",
     "laser": "Laserové ukazovátko",
     "autoshape": "",
@@ -356,7 +352,6 @@
     "image": "Obrázek",
     "group": "Skupina",
     "frame": "Rám",
-    "magicframe": "Z wireframu na kód",
     "embeddable": "",
     "selection": "Výběr",
     "iframe": "IFrame"
@@ -650,6 +645,7 @@
     }
   },
   "mermaid": {
+    "retry": "",
     "title": "",
     "button": "Vložit",
     "description": "",
@@ -658,52 +654,6 @@
     "label": "",
     "inputPlaceholder": "",
     "autoFixAvailable": ""
-  },
-  "ttd": {
-    "error": ""
-  },
-  "chat": {
-    "inputPlaceholder": "",
-    "inputPlaceholderWithMessages": "",
-    "generating": "",
-    "rateLimitRemaining": "",
-    "role": {
-      "user": "",
-      "assistant": "",
-      "system": ""
-    },
-    "aiBeta": "",
-    "label": "",
-    "menu": "",
-    "newChat": "",
-    "deleteChat": "",
-    "deleteMessage": "",
-    "viewAsMermaid": "",
-    "placeholder": {
-      "title": "",
-      "description": "",
-      "hint": ""
-    },
-    "preview": "",
-    "insert": "",
-    "retry": "",
-    "errors": {
-      "promptTooShort": "",
-      "promptTooLong": "",
-      "generationFailed": "",
-      "invalidDiagram": "",
-      "fixInMermaid": "",
-      "aiRepair": "",
-      "requestAborted": "",
-      "requestFailed": "",
-      "mermaidParseError": ""
-    },
-    "rateLimit": {
-      "messageLimit": "",
-      "generalRateLimit": "",
-      "messageLimitInputPlaceholder": ""
-    },
-    "upsellBtnLabel": ""
   },
   "quickSearch": {
     "placeholder": "Rychlé vyhledávání"

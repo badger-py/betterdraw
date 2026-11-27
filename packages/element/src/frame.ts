@@ -35,7 +35,6 @@ import { syncMovedIndices } from "./fractionalIndex";
 import { LinearElementEditor } from "./linearElementEditor";
 import {
   isArrowElement,
-  isFrameElement,
   isFrameLikeElement,
   isTextElement,
 } from "./typeChecks";
@@ -1092,15 +1091,10 @@ export const shouldApplyFrameClip = (
 };
 
 const DEFAULT_FRAME_NAME = "Frame";
-const DEFAULT_AI_FRAME_NAME = "AI Frame";
-
-export const getDefaultFrameName = (element: ExcalidrawFrameLikeElement) => {
-  // TODO name frames "AI" only if specific to AI frames
-  return isFrameElement(element) ? DEFAULT_FRAME_NAME : DEFAULT_AI_FRAME_NAME;
-};
+export const getDefaultFrameName = () => DEFAULT_FRAME_NAME;
 
 export const getFrameLikeTitle = (element: ExcalidrawFrameLikeElement) => {
-  return element.name === null ? getDefaultFrameName(element) : element.name;
+  return element.name ?? getDefaultFrameName();
 };
 
 export const getElementsOverlappingFrame = <T extends ExcalidrawElement>(
