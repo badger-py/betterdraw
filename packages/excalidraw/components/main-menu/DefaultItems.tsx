@@ -1,6 +1,6 @@
 import clsx from "clsx";
 
-import { THEME } from "@excalidraw/common";
+import { DEFAULT_SIDEBAR, THEME } from "@excalidraw/common";
 
 import type { Theme } from "@excalidraw/element/types";
 
@@ -43,6 +43,7 @@ import DropdownMenuItemContentRadio from "../dropdownMenu/DropdownMenuItemConten
 import DropdownMenuItemLink from "../dropdownMenu/DropdownMenuItemLink";
 import DropdownMenuSub from "../dropdownMenu/DropdownMenuSub";
 import {
+  LibraryIcon,
   GithubIcon,
   DiscordIcon,
   XBrandIcon,
@@ -191,6 +192,36 @@ export const SearchMenu = (opts?: { className?: string }) => {
 };
 SearchMenu.displayName = "SearchMenu";
 
+export const Library = () => {
+  const { t } = useI18n();
+  const appState = useUIAppState();
+  const setAppState = useExcalidrawSetAppState();
+
+  if (appState.showLibraryButtonOnRight) {
+    return null;
+  }
+
+  return (
+    <DropdownMenuItem
+      icon={LibraryIcon}
+      data-testid="library-menu-button"
+      onSelect={() => {
+        setAppState({
+          openSidebar: {
+            name: DEFAULT_SIDEBAR.name,
+            tab: DEFAULT_SIDEBAR.defaultTab,
+          },
+          openPopup: null,
+        });
+      }}
+      aria-label={t("toolBar.library")}
+    >
+      {t("toolBar.library")}
+    </DropdownMenuItem>
+  );
+};
+Library.displayName = "Library";
+
 export const Help = () => {
   const { t } = useI18n();
 
@@ -209,6 +240,24 @@ export const Help = () => {
   );
 };
 Help.displayName = "Help";
+
+export const Shortcuts = () => {
+  const { t } = useI18n();
+  const actionManager = useExcalidrawActionManager();
+
+  return (
+    <DropdownMenuItem
+      data-testid="shortcuts-menu-item"
+      icon={HelpIcon}
+      onSelect={() => actionManager.executeAction(actionShortcuts)}
+      shortcut="?"
+      aria-label={t("helpDialog.shortcuts")}
+    >
+      {t("helpDialog.shortcuts")}
+    </DropdownMenuItem>
+  );
+};
+Shortcuts.displayName = "Shortcuts";
 
 export const ClearCanvas = () => {
   const { t } = useI18n();
@@ -581,6 +630,26 @@ const PreferencesToggleShowHintsItem = () => {
   );
 };
 
+const PreferencesToggleLibraryButtonOnRightItem = () => {
+  const { t } = useI18n();
+  const appState = useUIAppState();
+  const setAppState = useExcalidrawSetAppState();
+
+  return (
+    <DropdownMenuItemCheckbox
+      checked={appState.showLibraryButtonOnRight}
+      onSelect={(event) => {
+        setAppState({
+          showLibraryButtonOnRight: !appState.showLibraryButtonOnRight,
+        });
+        event.preventDefault();
+      }}
+    >
+      {t("labels.showLibraryButtonOnRight")}
+    </DropdownMenuItemCheckbox>
+  );
+};
+
 export const PreferencesToggleGridModeItem = () => {
   const { t } = useI18n();
   const actionManager = useExcalidrawActionManager();
@@ -684,6 +753,8 @@ export const Preferences = ({
             <PreferencesToggleArrowBindingItem />
             <PreferencesToggleMidpointSnappingItem />
             <PreferencesToggleShowHintsItem />
+            <PreferencesToggleLibraryButtonOnRightItem />
+            <Shortcuts />
           </>
         )}
         {additionalItems}
@@ -699,6 +770,8 @@ Preferences.ToggleSnapMode = PreferencesToggleSnapModeItem;
 Preferences.ToggleArrowBinding = PreferencesToggleArrowBindingItem;
 Preferences.ToggleMidpointSnapping = PreferencesToggleMidpointSnappingItem;
 Preferences.ToggleShowHints = PreferencesToggleShowHintsItem;
+Preferences.ToggleLibraryButtonOnRight =
+  PreferencesToggleLibraryButtonOnRightItem;
 Preferences.ToggleGridMode = PreferencesToggleGridModeItem;
 Preferences.ToggleZenMode = PreferencesToggleZenModeItem;
 Preferences.ToggleViewMode = PreferencesToggleViewModeItem;

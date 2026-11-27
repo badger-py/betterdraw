@@ -1,10 +1,12 @@
 import React from "react";
 
-import { DEFAULT_SIDEBAR } from "@excalidraw/common";
+import { CANVAS_SEARCH_TAB, DEFAULT_SIDEBAR } from "@excalidraw/common";
 
-import { DefaultSidebar } from "../index";
+import { DefaultSidebar, Excalidraw, MainMenu } from "../index";
 import {
   fireEvent,
+  render,
+  toggleMenu,
   waitFor,
   withExcalidrawDimensions,
 } from "../tests/test-utils";
@@ -17,6 +19,55 @@ import {
 const { h } = window;
 
 describe("DefaultSidebar", () => {
+  it("opens both search and library from the left menu by default", async () => {
+    const { container, getByTestId, queryByRole } = await render(
+      <Excalidraw />,
+    );
+    expect(queryByRole("button", { name: "Library" })).toBeNull();
+    toggleMenu(container);
+    fireEvent.click(getByTestId("search-menu-button"));
+    expect(h.state.openSidebar).toEqual({
+      name: DEFAULT_SIDEBAR.name,
+      tab: CANVAS_SEARCH_TAB,
+    });
+    toggleMenu(container);
+    fireEvent.click(getByTestId("library-menu-button"));
+    expect(h.state.openSidebar).toEqual({
+      name: DEFAULT_SIDEBAR.name,
+      tab: DEFAULT_SIDEBAR.defaultTab,
+    });
+    expect(queryByRole("button", { name: "Library" })).toBeNull();
+  });
+
+  it("moves Library to the right and back through the preference", async () => {
+    const { container, getByRole, queryByRole, getByTestId, queryByTestId } =
+      await render(
+        <Excalidraw>
+          <MainMenu>
+            <MainMenu.DefaultItems.Library />
+            <MainMenu.DefaultItems.Preferences.ToggleLibraryButtonOnRight />
+          </MainMenu>
+        </Excalidraw>,
+      );
+    toggleMenu(container);
+    expect(getByTestId("library-menu-button")).toBeInTheDocument();
+    fireEvent.click(
+      getByRole("menuitem", { name: "Show Library button on right" }),
+    );
+    expect(h.state.showLibraryButtonOnRight).toBe(true);
+    expect(queryByTestId("library-menu-button")).toBeNull();
+    toggleMenu(container);
+    fireEvent.click(getByRole("button", { name: "Library" }));
+    expect(h.state.openSidebar?.tab).toBe(DEFAULT_SIDEBAR.defaultTab);
+    toggleMenu(container);
+    fireEvent.click(
+      getByRole("menuitem", { name: "Show Library button on right" }),
+    );
+    expect(h.state.showLibraryButtonOnRight).toBe(false);
+    expect(queryByRole("button", { name: "Library" })).toBeNull();
+    expect(getByTestId("library-menu-button")).toBeInTheDocument();
+  });
+
   it("when `docked={undefined}` & `onDock={undefined}`, should allow docking", async () => {
     await assertExcalidrawWithSidebar(
       <DefaultSidebar />,

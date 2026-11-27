@@ -46,7 +46,7 @@ import MainMenu from "./main-menu/MainMenu";
 import { ActiveConfirmDialog } from "./ActiveConfirmDialog";
 import { useAppProps, useEditorInterface, useStylesPanelMode } from "./App";
 import { OverwriteConfirmDialog } from "./OverwriteConfirm/OverwriteConfirm";
-import { sidebarRightIcon } from "./icons";
+import { LibraryIcon } from "./icons";
 import { DefaultSidebar } from "./DefaultSidebar";
 import { MermaidDialog } from "./MermaidDialog/MermaidDialog";
 import { Stats } from "./Stats";
@@ -122,9 +122,10 @@ const DefaultMainMenu: React.FC<{
         <MainMenu.DefaultItems.SaveAsImage />
       )}
       <MainMenu.DefaultItems.SearchMenu />
-      <MainMenu.DefaultItems.Help />
+      <MainMenu.DefaultItems.Library />
       <MainMenu.DefaultItems.ClearCanvas />
       <MainMenu.Separator />
+      <MainMenu.DefaultItems.Preferences />
       <MainMenu.DefaultItems.ToggleTheme allowSystemTheme={false} />
       <MainMenu.DefaultItems.ChangeCanvasBackground />
     </MainMenu>
@@ -415,8 +416,9 @@ const LayerUI = ({
             )}
             {!appState.viewModeEnabled &&
               appState.openDialog?.name !== "elementLinkSelector" &&
-              // hide button when sidebar docked
-              (!isSidebarDocked ||
+              // Keep the Library button available when search is open.
+              (appState.showLibraryButtonOnRight ||
+                !isSidebarDocked ||
                 appState.openSidebar?.name !== DEFAULT_SIDEBAR.name) && (
                 <tunnels.DefaultSidebarTriggerTunnel.Out />
               )}
@@ -474,25 +476,29 @@ const LayerUI = ({
       {defaultUIEnabled && (
         <>
           <DefaultMainMenu UIOptions={UIOptions} />
-          <DefaultSidebar.Trigger
-            __fallback
-            icon={sidebarRightIcon}
-            title={capitalizeString(t("toolBar.library"))}
-            onToggle={(open) => {
-              if (open) {
-                trackEvent(
-                  "sidebar",
-                  `${DEFAULT_SIDEBAR.name} (open)`,
-                  `button (${
-                    editorInterface.formFactor === "phone"
-                      ? "mobile"
-                      : "desktop"
-                  })`,
-                );
-              }
-            }}
-            tab={DEFAULT_SIDEBAR.defaultTab}
-          />
+          {appState.showLibraryButtonOnRight && (
+            <DefaultSidebar.Trigger
+              __fallback
+              icon={LibraryIcon}
+              title={capitalizeString(t("toolBar.library"))}
+              onToggle={(open) => {
+                if (open) {
+                  trackEvent(
+                    "sidebar",
+                    `${DEFAULT_SIDEBAR.name} (open)`,
+                    `button (${
+                      editorInterface.formFactor === "phone"
+                        ? "mobile"
+                        : "desktop"
+                    })`,
+                  );
+                }
+              }}
+              tab={DEFAULT_SIDEBAR.defaultTab}
+            >
+              {capitalizeString(t("toolBar.library"))}
+            </DefaultSidebar.Trigger>
+          )}
         </>
       )}
       {/* Keep supporting surfaces available to host-supplied UI, including
@@ -654,7 +660,6 @@ const LayerUI = ({
               appState={appState}
               actionManager={actionManager}
               showExitZenModeBtn={showExitZenModeBtn}
-              renderWelcomeScreen={renderWelcomeScreen}
               defaultUIEnabled={defaultUIEnabled}
               zoomUIEnabled={zoomUIEnabled}
             />

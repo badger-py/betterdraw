@@ -20,7 +20,9 @@ export const SidebarTrigger = ({
   const setAppState = useExcalidrawSetAppState();
   const appState = useUIAppState();
 
-  const isOpen = appState.openSidebar?.name === name;
+  const isOpen =
+    appState.openSidebar?.name === name &&
+    (!tab || appState.openSidebar.tab === tab);
 
   return (
     <button
@@ -30,8 +32,8 @@ export const SidebarTrigger = ({
       aria-label={title}
       aria-keyshortcuts="0"
       aria-pressed={isOpen}
-      onClick={() => {
-        document
+      onClick={(event) => {
+        event.currentTarget.ownerDocument
           .querySelector(".layer-ui__wrapper")
           ?.classList.remove("animate");
         const nextOpen = !isOpen;
