@@ -8,6 +8,7 @@ import type { PointerType } from "@excalidraw/element/types";
 import { trackEvent } from "../analytics";
 import { t } from "../i18n";
 import { getShortcutKey } from "../shortcut";
+import { getToolbarTools } from "../toolOrder";
 
 import { IconButton } from "./IconButton";
 import { ToolPopover } from "./ToolPopover";
@@ -45,7 +46,6 @@ export type ToolConfig = {
   letterKey?: string | readonly string[];
   /** whether `letterKey` requires Shift to be held (e.g. Shift+X) */
   shiftKey?: boolean;
-  numericKey?: string;
   /** whether the tool's shapes can be filled — fills the icon when active */
   fillable?: boolean;
   /**
@@ -62,9 +62,8 @@ const defineTools = <T extends Record<string, ToolConfig>>(tools: T) =>
 
 /**
  * Tool data — the single source of truth for tool buttons, keyboard
- * shortcuts (`findShapeByKey`), and the command palette. Toolbar placement
- * is not defined here: toolbars compose the `*ToolButton` components below
- * manually, so entries without a toolbar slot (e.g. laser) are data-only.
+ * letter shortcuts (`findShapeByKey`), and the command palette. Number
+ * shortcuts follow the user's toolbar layout from `toolOrder`.
  */
 export const TOOLS = defineTools({
   hand: {
@@ -75,48 +74,40 @@ export const TOOLS = defineTools({
   selection: {
     icon: SelectionIcon,
     letterKey: KEYS.V,
-    numericKey: KEYS["1"],
     fillable: true,
   },
   rectangle: {
     icon: RectangleIcon,
     letterKey: KEYS.R,
-    numericKey: KEYS["2"],
     fillable: true,
   },
   diamond: {
     icon: DiamondIcon,
     letterKey: KEYS.D,
-    numericKey: KEYS["3"],
     fillable: true,
   },
   ellipse: {
     icon: EllipseIcon,
     letterKey: KEYS.O,
-    numericKey: KEYS["4"],
     fillable: true,
   },
   arrow: {
     icon: ArrowIcon,
     letterKey: KEYS.A,
-    numericKey: KEYS["5"],
     fillable: true,
   },
   line: {
     icon: LineIcon,
     letterKey: KEYS.L,
-    numericKey: KEYS["6"],
     fillable: true,
   },
   freedraw: {
     icon: FreedrawIcon,
     letterKey: [KEYS.P, KEYS.X],
-    numericKey: KEYS["7"],
   },
   text: {
     icon: TextIcon,
     letterKey: KEYS.T,
-    numericKey: KEYS["8"],
   },
   stickynote: {
     icon: stickyNoteToolIcon,
@@ -124,12 +115,10 @@ export const TOOLS = defineTools({
   },
   image: {
     icon: ImageIcon,
-    numericKey: KEYS["9"],
   },
   eraser: {
     icon: EraserIcon,
     letterKey: KEYS.E,
-    numericKey: KEYS["0"],
     toggle: true,
   },
   frame: {
@@ -180,13 +169,30 @@ export const getToolLetter = (type: ToolbarToolType) => {
   return shiftKey ? getShortcutKey(`Shift+${letter}`) : letter;
 };
 
-/** human-readable shortcut hint, e.g. "R or 2", used in tooltips & aria */
-export const getToolShortcut = (type: ToolbarToolType) => {
+/** Number keys follow toolbar positions: 1–9, then 0 for the tenth tool. */
+export const getToolNumericKey = (
+  type: ToolbarToolType,
+  app: AppClassProperties,
+) => {
+  const tools = getToolbarTools(
+    app.state.toolOrder,
+    app.state.toolbarHiddenTools,
+    app.props.UIOptions.tools?.image !== false,
+  );
+  const index = tools.indexOf(type);
+  return index >= 0 && index < 10 ? "1234567890"[index] : undefined;
+};
+
+/** Human-readable shortcut hint used in tooltips and accessibility labels. */
+export const getToolShortcut = (
+  type: ToolbarToolType,
+  app: AppClassProperties,
+) => {
   const letter = getToolLetter(type);
-  const { numericKey } = TOOLS[type];
+  const numericKey = getToolNumericKey(type, app);
   return letter && numericKey != null
     ? `${letter} ${t("helpDialog.or")} ${numericKey}`
-    : `${letter || numericKey}`;
+    : letter || numericKey || "";
 };
 
 export const findShapeByKey = (
@@ -194,23 +200,33 @@ export const findShapeByKey = (
   app: AppClassProperties,
   shiftKey: boolean = false,
 ) => {
+  if (!shiftKey && /^[0-9]$/.test(key)) {
+    const type = getToolbarTools(
+      app.state.toolOrder,
+      app.state.toolbarHiddenTools,
+      app.props.UIOptions.tools?.image !== false,
+    )["1234567890".indexOf(key)];
+    return type === "selection" &&
+      app.state.toolbarHiddenTools.includes("lasso")
+      ? app.state.preferredSelectionTool.type
+      : type ?? null;
+  }
   // CapsLock-insensitive: the caller excludes every modifier but shift, and
   // shift is matched explicitly below, so a capital letter on its own means
   // CapsLock
   const lowerKey = key.toLowerCase();
 
   for (const type of Object.keys(TOOLS) as ToolbarToolType[]) {
-    const { letterKey, numericKey, shiftKey: requiresShift } = TOOLS[type];
+    const { letterKey, shiftKey: requiresShift } = TOOLS[type];
     // shift-bound tools require shift; plain-bound ones require its absence
     if (shiftKey !== Boolean(requiresShift)) {
       continue;
     }
     if (
-      (numericKey != null && key === numericKey) ||
-      (letterKey &&
-        (typeof letterKey === "string"
-          ? letterKey === lowerKey
-          : letterKey.includes(lowerKey)))
+      letterKey &&
+      (typeof letterKey === "string"
+        ? letterKey === lowerKey
+        : letterKey.includes(lowerKey))
     ) {
       // the selection shortcut activates whichever selection tool the user
       // prefers (selection or lasso)
@@ -269,7 +285,6 @@ const createToolButton = (
   behavior?: ToolButtonBehavior,
 ) => {
   const config = TOOLS[type];
-  const shortcutType = behavior?.shortcutType ?? type;
 
   const ToolButtonComponent = ({
     app,
@@ -277,8 +292,12 @@ const createToolButton = (
     hideKeyBinding,
     hideShortcut,
   }: ToolButtonComponentProps) => {
+    const shortcutType =
+      type === "lasso" && !app.state.toolbarHiddenTools.includes("lasso")
+        ? type
+        : behavior?.shortcutType ?? type;
     const label = capitalizeString(t(`toolBar.${type}`));
-    const shortcut = hideShortcut ? null : getToolShortcut(shortcutType);
+    const shortcut = hideShortcut ? null : getToolShortcut(shortcutType, app);
 
     return (
       <IconButton
@@ -291,7 +310,8 @@ const createToolButton = (
         keyBindingLabel={
           hideKeyBinding || hideShortcut
             ? undefined
-            : getToolLetter(shortcutType) || TOOLS[shortcutType].numericKey
+            : getToolNumericKey(shortcutType, app) ||
+              getToolLetter(shortcutType)
         }
         aria-label={label}
         aria-keyshortcuts={shortcut ?? undefined}
@@ -337,6 +357,10 @@ export const StickyNoteToolButton = createToolButton("stickynote");
 export const ImageToolButton = createToolButton("image");
 export const EraserToolButton = createToolButton("eraser");
 export const FrameToolButton = createToolButton("frame");
+export const EmbeddableToolButton = createToolButton("embeddable");
+export const AutoshapeToolButton = createToolButton("autoshape");
+export const LaserToolButton = createToolButton("laser");
+export const BucketFillToolButton = createToolButton("bucketfill");
 
 /**
  * The selection tool button — pointer-clicking it while the selection tool
@@ -374,10 +398,12 @@ export const SelectionToolPopover = ({
   app,
   activeTool,
   setAppState,
+  hideShortcut,
 }: {
   app: AppClassProperties;
   activeTool: UIAppState["activeTool"];
   setAppState: React.Component<any, AppState>["setState"];
+  hideShortcut?: boolean;
 }) => {
   const SELECTION_TOOLS = [
     {
@@ -405,6 +431,8 @@ export const SelectionToolPopover = ({
       options={SELECTION_TOOLS}
       activeTool={activeTool}
       defaultOption={app.state.preferredSelectionTool.type}
+      shortcutType="selection"
+      hideShortcut={hideShortcut}
       data-testid="toolbar-selection"
       onToolChange={(type: string) => {
         if (type === "selection" || type === "lasso") {
@@ -426,9 +454,11 @@ export const SelectionToolPopover = ({
 export const FreedrawToolPopover = ({
   app,
   activeTool,
+  hideShortcut,
 }: {
   app: AppClassProperties;
   activeTool: UIAppState["activeTool"];
+  hideShortcut?: boolean;
 }) => {
   const DRAWING_TOOLS = [
     {
@@ -465,6 +495,8 @@ export const FreedrawToolPopover = ({
       options={DRAWING_TOOLS}
       activeTool={activeTool}
       defaultOption={lastDrawingTool}
+      shortcutType="freedraw"
+      hideShortcut={hideShortcut}
       data-testid="toolbar-freedraw"
       onToolChange={(type: string) => {
         if (type === "freedraw" || type === "autoshape") {

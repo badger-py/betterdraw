@@ -8,13 +8,19 @@ import { Popover } from "radix-ui";
 import { trackEvent } from "../analytics";
 
 import { IconButton } from "./IconButton";
-import { isToolButtonDisabled } from "./Tools";
+import {
+  isToolButtonDisabled,
+  getToolShortcut,
+  getToolNumericKey,
+  getToolLetter,
+} from "./Tools";
 
 import "./ToolPopover.scss";
 
 import { useExcalidrawContainer } from "./App";
 
 import type { AppClassProperties } from "../types";
+import type { ToolbarToolType } from "./Tools";
 
 type ToolOption = {
   type: string;
@@ -31,6 +37,8 @@ type ToolPopoverProps = {
   "data-testid": string;
   onToolChange: (type: string) => void;
   displayedOption: ToolOption;
+  shortcutType?: ToolbarToolType;
+  hideShortcut?: boolean;
 };
 
 export const ToolPopover = ({
@@ -41,10 +49,17 @@ export const ToolPopover = ({
   "data-testid": dataTestId,
   onToolChange,
   displayedOption,
+  shortcutType,
+  hideShortcut,
 }: ToolPopoverProps) => {
   const [isPopupOpen, setIsPopupOpen] = useState(false);
   const currentType = activeTool.type;
   const isActive = displayedOption.type === currentType;
+  const shortcut =
+    shortcutType && !hideShortcut
+      ? getToolShortcut(shortcutType, app)
+      : undefined;
+  const label = capitalizeString(displayedOption.title);
   const SIDE_OFFSET = 16;
   const { container } = useExcalidrawContainer();
 
@@ -73,8 +88,15 @@ export const ToolPopover = ({
           disabled={options.every((option) =>
             isToolButtonDisabled(app, option.type),
           )}
-          title={capitalizeString(displayedOption.title)}
-          aria-label={capitalizeString(displayedOption.title)}
+          title={shortcut ? `${label} — ${shortcut}` : label}
+          aria-label={label}
+          aria-keyshortcuts={shortcut || undefined}
+          keyBindingLabel={
+            shortcutType && !hideShortcut
+              ? getToolNumericKey(shortcutType, app) ||
+                getToolLetter(shortcutType)
+              : undefined
+          }
           data-testid={dataTestId}
           onSelect={() => {
             setIsPopupOpen((v) => !v);

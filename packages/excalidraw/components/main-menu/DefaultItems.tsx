@@ -20,6 +20,15 @@ import {
   actionToggleZenMode,
 } from "../../actions";
 import { actionToggleViewMode } from "../../actions/actionToggleViewMode";
+import {
+  ALL_TOOLBAR_TOOLS,
+  DEFAULT_HIDDEN_TOOLS,
+  getToolbarTools,
+  getExtraTools,
+} from "../../toolOrder";
+
+import { TOOLS } from "../Tools";
+
 import { resolveInputDevice } from "../../appState";
 
 import { getShortcutFromShortcutName } from "../../actions/shortcuts";
@@ -66,6 +75,8 @@ import {
 } from "../icons";
 
 import "./DefaultItems.scss";
+
+import type { ToolbarTool } from "../../toolOrder";
 
 import type { InputDevice } from "../../types";
 
@@ -561,6 +572,132 @@ const PreferencesInputDeviceItem = () => {
   );
 };
 
+const PreferencesToolOrderItem = () => {
+  const { t } = useI18n();
+  const appState = useUIAppState();
+  const appProps = useAppProps();
+  const setAppState = useExcalidrawSetAppState();
+  const imageEnabled = appProps.UIOptions.tools?.image !== false;
+  const toolbarTools = getToolbarTools(
+    appState.toolOrder,
+    appState.toolbarHiddenTools,
+    imageEnabled,
+  );
+  const extraTools = getExtraTools(
+    appState.toolOrder,
+    appState.toolbarHiddenTools,
+    imageEnabled,
+  );
+
+  const moveTool = (type: ToolbarTool, direction: number) => {
+    setAppState((state) => {
+      const visible = getToolbarTools(
+        state.toolOrder,
+        state.toolbarHiddenTools,
+        imageEnabled,
+      );
+      const index = visible.indexOf(type);
+      const neighbor = visible[index + direction];
+      if (!neighbor) {
+        return null;
+      }
+      const toolOrder = [...state.toolOrder];
+      const from = toolOrder.indexOf(type);
+      const to = toolOrder.indexOf(neighbor);
+      [toolOrder[from], toolOrder[to]] = [toolOrder[to], toolOrder[from]];
+      return { toolOrder };
+    });
+  };
+
+  const setToolVisible = (type: ToolbarTool, visible: boolean) => {
+    setAppState((state) => ({
+      toolbarHiddenTools: visible
+        ? state.toolbarHiddenTools.filter((tool) => tool !== type)
+        : [...state.toolbarHiddenTools, type],
+      // Newly added tools go at the end of the toolbar.
+      toolOrder: visible
+        ? [...state.toolOrder.filter((tool) => tool !== type), type]
+        : state.toolOrder,
+    }));
+  };
+
+  const renderTool = (type: ToolbarTool, index: number, visible: boolean) => {
+    const label = t(`toolBar.${type}`);
+    return (
+      <div className="tool-order-menu__row" key={type}>
+        <span className="tool-order-menu__icon">{TOOLS[type].icon}</span>
+        <span className="tool-order-menu__label">{label}</span>
+        {visible &&
+          ([-1, 1] as const).map((direction) => (
+            <DropdownMenuItem
+              key={direction}
+              aria-label={t(
+                direction === -1 ? "labels.moveToolUp" : "labels.moveToolDown",
+                { tool: label },
+              )}
+              disabled={
+                direction === -1
+                  ? index === 0
+                  : index === toolbarTools.length - 1
+              }
+              onSelect={(event) => {
+                event.preventDefault();
+                moveTool(type, direction);
+              }}
+            >
+              {direction === -1 ? "↑" : "↓"}
+            </DropdownMenuItem>
+          ))}
+        <DropdownMenuItem
+          aria-label={t(
+            visible ? "labels.moveToolToMenu" : "labels.addToolToToolbar",
+            { tool: label },
+          )}
+          onSelect={(event) => {
+            event.preventDefault();
+            setToolVisible(type, !visible);
+          }}
+        >
+          {visible ? "−" : "+"}
+        </DropdownMenuItem>
+      </div>
+    );
+  };
+
+  return (
+    <DropdownMenuSub>
+      <DropdownMenuSub.Trigger icon={emptyIcon}>
+        {t("labels.toolOrder")}
+      </DropdownMenuSub.Trigger>
+      <DropdownMenuSub.Content className="tool-order-menu">
+        <div role="group" aria-label={t("labels.toolbarTools")}>
+          <div className="tool-order-menu__heading">
+            {t("labels.toolbarTools")}
+          </div>
+          {toolbarTools.map((type, index) => renderTool(type, index, true))}
+        </div>
+        <div role="group" aria-label={t("toolBar.extraTools")}>
+          <div className="tool-order-menu__heading">
+            {t("toolBar.extraTools")}
+          </div>
+          {extraTools.map((type, index) => renderTool(type, index, false))}
+        </div>
+        <DropdownMenuItem
+          onSelect={(event) => {
+            event.preventDefault();
+            setAppState({
+              toolOrder: [...ALL_TOOLBAR_TOOLS],
+              toolbarHiddenTools: [...DEFAULT_HIDDEN_TOOLS],
+            });
+          }}
+        >
+          {t("labels.resetToolOrder")}
+        </DropdownMenuItem>
+      </DropdownMenuSub.Content>
+    </DropdownMenuSub>
+  );
+};
+
 const PreferencesToggleSnapModeItem = () => {
   const { t } = useI18n();
   const actionManager = useExcalidrawActionManager();
@@ -744,6 +881,7 @@ export const Preferences = ({
           <>
             <PreferencesBoxSelectionModeItem />
             <PreferencesInputDeviceItem />
+            <PreferencesToolOrderItem />
             <PreferencesToggleToolLockItem />
             <PreferencesToggleSnapModeItem />
             <PreferencesToggleGridModeItem />
@@ -766,6 +904,7 @@ export const Preferences = ({
 Preferences.ToggleToolLock = PreferencesToggleToolLockItem;
 Preferences.BoxSelectionMode = PreferencesBoxSelectionModeItem;
 Preferences.InputDevice = PreferencesInputDeviceItem;
+Preferences.ToolOrder = PreferencesToolOrderItem;
 Preferences.ToggleSnapMode = PreferencesToggleSnapModeItem;
 Preferences.ToggleArrowBinding = PreferencesToggleArrowBindingItem;
 Preferences.ToggleMidpointSnapping = PreferencesToggleMidpointSnappingItem;

@@ -15,6 +15,8 @@ import {
   DEFAULT_STICKY_NOTE_BG,
 } from "@excalidraw/common";
 
+import { ALL_TOOLBAR_TOOLS, DEFAULT_HIDDEN_TOOLS } from "./toolOrder";
+
 import type { AppState, InputDevice, NormalizedZoomValue } from "./types";
 
 /**
@@ -85,6 +87,8 @@ export const getDefaultAppState = (): Omit<
     isMidpointSnappingEnabled: true,
     showHints: true,
     inputDevice: "auto",
+    toolOrder: [...ALL_TOOLBAR_TOOLS],
+    toolbarHiddenTools: [...DEFAULT_HIDDEN_TOOLS],
     defaultSidebarDockedPreference: false,
     showLibraryButtonOnRight: false,
     isLoading: false,
@@ -236,6 +240,8 @@ const APP_STATE_STORAGE_CONF = (<
   showHints: { browser: true, export: false, server: false },
   showLibraryButtonOnRight: { browser: true, export: false, server: false },
   inputDevice: { browser: true, export: false, server: false },
+  toolOrder: { browser: true, export: false, server: false },
+  toolbarHiddenTools: { browser: true, export: false, server: false },
   defaultSidebarDockedPreference: {
     browser: true,
     export: false,

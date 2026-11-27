@@ -8,6 +8,7 @@ import {
 } from "@excalidraw/common";
 
 import { Excalidraw } from "../index";
+import { getDefaultAppState } from "../appState";
 
 import { findShapeByKey } from "../components/Tools";
 
@@ -79,7 +80,9 @@ describe("findShapeByKey()", () => {
     preferredSelectionTool: "selection" | "lasso",
   ) =>
     ({
+      props: { UIOptions: {} },
       state: {
+        ...getDefaultAppState(),
         preferredSelectionTool: {
           type: preferredSelectionTool,
         },
@@ -90,14 +93,14 @@ describe("findShapeByKey()", () => {
     const app = appWithPreferredTool("selection");
 
     expect(findShapeByKey("v", app)).toBe("selection");
-    expect(findShapeByKey("1", app)).toBe("selection");
+    expect(findShapeByKey("2", app)).toBe("selection");
   });
 
   it("selection shortcuts activate lasso when it's preferred", () => {
     const app = appWithPreferredTool("lasso");
 
     expect(findShapeByKey("v", app)).toBe("lasso");
-    expect(findShapeByKey("1", app)).toBe("lasso");
+    expect(findShapeByKey("2", app)).toBe("lasso");
   });
 
   it("letter shortcuts are CapsLock-insensitive", () => {
@@ -260,10 +263,6 @@ describe("props.activeTool (forced tool)", () => {
       />,
     );
 
-    expect(queryToolButton("rectangle")!.disabled).toBe(false);
-    expect(queryToolButton("rectangle")!.getAttribute("aria-pressed")).toBe(
-      "true",
-    );
     expect(queryToolButton("freedraw")!.disabled).toBe(true);
     expect(queryToolButton("eraser")!.disabled).toBe(true);
     expect(queryToolButton("lock")).toBe(null);
@@ -274,6 +273,12 @@ describe("props.activeTool (forced tool)", () => {
         ".App-toolbar__extra-tools-trigger",
       )!,
     );
+    expect(queryToolButton("rectangle")!.disabled).toBe(false);
+    expect(
+      queryToolButton("rectangle")!.classList.contains(
+        "dropdown-menu-item--selected",
+      ),
+    ).toBe(true);
     const frameItem = document.querySelector<HTMLButtonElement>(
       '[data-testid="toolbar-frame"]',
     );
@@ -375,14 +380,14 @@ describe("toolbar", () => {
     expect(queryTool("frame")).not.toBe(null);
   });
 
-  it("badges tools with their letter shortcut", async () => {
+  it("badges tools with their toolbar number", async () => {
     await render(<Excalidraw />);
     const badge = (type: string) =>
       queryTool(type)?.querySelector(".ToolIcon__keybinding")?.textContent;
-    expect(badge("selection")).toBe("V");
-    expect(badge("rectangle")).toBe("R");
-    expect(badge("text")).toBe("T");
-    expect(badge("stickynote")).toBe("N");
-    expect(badge("eraser")).toBe("E");
+    expect(badge("selection")).toBe("2");
+    expect(badge("freedraw")).toBe("3");
+    expect(badge("text")).toBe("4");
+    expect(badge("stickynote")).toBe("8");
+    expect(badge("eraser")).toBe("9");
   });
 });

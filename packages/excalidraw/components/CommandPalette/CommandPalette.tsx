@@ -53,7 +53,7 @@ import {
   historyCommandIcon,
 } from "../icons";
 
-import { TOOLS, getToolLetter } from "../Tools";
+import { TOOLS, getToolLetter, getToolNumericKey } from "../Tools";
 import { canChangeBackgroundColor, canChangeStrokeColor } from "../Actions";
 import { useStableCallback } from "../../hooks/useStableCallback";
 import { activeConfirmDialogAtom } from "../ActiveConfirmDialog";
@@ -529,7 +529,8 @@ function CommandPaletteInner({
               return acc;
             }
 
-            const shortcut = getToolLetter(value) || config.numericKey;
+            const shortcut =
+              getToolLetter(value) || getToolNumericKey(value, app);
 
             const command: CommandPaletteItem = {
               label: t(`toolBar.${value}`),

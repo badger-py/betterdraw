@@ -20,6 +20,7 @@ import * as InteractiveScene from "../renderer/interactiveScene";
 import * as StaticScene from "../renderer/staticScene";
 
 import { API } from "./helpers/api";
+import { UI } from "./helpers/ui";
 
 import {
   render,
@@ -55,10 +56,9 @@ const { h } = window;
 describe("Test dragCreate", () => {
   describe("add element to the scene when pointer dragging long enough", () => {
     it("rectangle", async () => {
-      const { getByToolName, container } = await render(<Excalidraw />);
+      const { container } = await render(<Excalidraw />);
       // select tool
-      const tool = getByToolName("rectangle");
-      fireEvent.click(tool);
+      UI.clickTool("rectangle");
 
       const canvas = container.querySelector("canvas.interactive")!;
 
@@ -124,10 +124,9 @@ describe("Test dragCreate", () => {
     });
 
     it("diamond", async () => {
-      const { getByToolName, container } = await render(<Excalidraw />);
+      const { container } = await render(<Excalidraw />);
       // select tool
-      const tool = getByToolName("diamond");
-      fireEvent.click(tool);
+      UI.clickTool("diamond");
 
       const canvas = container.querySelector("canvas.interactive")!;
 
@@ -464,10 +463,9 @@ describe("Test dragCreate", () => {
     });
 
     it("rectangle", async () => {
-      const { getByToolName, container } = await render(<Excalidraw />);
+      const { container } = await render(<Excalidraw />);
       // select tool
-      const tool = getByToolName("rectangle");
-      fireEvent.click(tool);
+      UI.clickTool("rectangle");
 
       const canvas = container.querySelector("canvas.interactive")!;
 
@@ -508,10 +506,9 @@ describe("Test dragCreate", () => {
     });
 
     it("diamond", async () => {
-      const { getByToolName, container } = await render(<Excalidraw />);
+      const { container } = await render(<Excalidraw />);
       // select tool
-      const tool = getByToolName("diamond");
-      fireEvent.click(tool);
+      UI.clickTool("diamond");
 
       const canvas = container.querySelector("canvas.interactive")!;
 

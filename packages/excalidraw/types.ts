@@ -56,6 +56,8 @@ import type {
 } from "@excalidraw/element";
 import type { GlobalPoint } from "@excalidraw/math";
 
+import type { ToolbarTool } from "./toolOrder";
+
 import type { Action } from "./actions/types";
 import type { Spreadsheet } from "./charts";
 import type { ClipboardData } from "./clipboard";
@@ -379,6 +381,10 @@ export interface AppState {
    * device detection exists — see `resolveInputDevice`
    */
   inputDevice: InputDevice;
+  /** User-defined order of the primary toolbar tools. */
+  toolOrder: readonly ToolbarTool[];
+  /** Tools placed in More tools instead of the primary toolbar. */
+  toolbarHiddenTools: readonly ToolbarTool[];
   /**
    * The bindable element the UI highlights for the user when an arrow is
    * dragged or otherwise its endpoint being close to said element.

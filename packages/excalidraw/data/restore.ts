@@ -108,6 +108,8 @@ import type {
 
 import type { MarkOptional, Mutable } from "@excalidraw/common/utility-types";
 
+import { restoreToolOrder, restoreHiddenTools } from "../toolOrder";
+
 import { getDefaultAppState } from "../appState";
 
 import {
@@ -1307,6 +1309,11 @@ export const restoreAppState = (
         ? localValue
         : defaultValue;
   }
+
+  nextAppState.toolOrder = restoreToolOrder(nextAppState.toolOrder);
+  nextAppState.toolbarHiddenTools = restoreHiddenTools(
+    nextAppState.toolbarHiddenTools,
+  );
 
   const boxSelectionMode =
     appState.boxSelectionMode ?? localAppState?.boxSelectionMode;

@@ -1,37 +1,13 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import clsx from "clsx";
 
-import { KEYS, capitalizeString } from "@excalidraw/common";
-
 import { t } from "../i18n";
+import { getToolbarTools, getExtraTools } from "../toolOrder";
 
 import DropdownMenu from "./dropdownMenu/DropdownMenu";
-import { ToolPopover } from "./ToolPopover";
-import {
-  EraserToolButton,
-  FrameToolButton,
-  FreedrawToolPopover,
-  getToolShortcut,
-  HandToolButton,
-  ImageToolButton,
-  isToolButtonDisabled,
-  SelectionToolPopover,
-  TextToolButton,
-  TOOLS,
-} from "./Tools";
-
-import {
-  TextIcon,
-  ImageIcon,
-  DotsIcon,
-  frameToolIcon,
-  EmbedIcon,
-  laserPointerToolIcon,
-  drawShapeToolIcon,
-  bucketFillIcon,
-  mermaidLogoIcon,
-  stickyNoteToolIcon,
-} from "./icons";
+import { OrderedTool } from "./OrderedTool";
+import { getToolShortcut, isToolButtonDisabled, TOOLS } from "./Tools";
+import { DotsIcon, mermaidLogoIcon } from "./icons";
 
 import "./ToolIcon.scss";
 import "./MobileToolbar.scss";
@@ -46,106 +22,29 @@ type MobileToolbarProps = {
 export const MobileToolbar = ({ app, setAppState }: MobileToolbarProps) => {
   const activeTool = app.state.activeTool;
   const [isOtherShapesMenuOpen, setIsOtherShapesMenuOpen] = useState(false);
-  const [lastActiveGenericShape, setLastActiveGenericShape] = useState<
-    "rectangle" | "diamond" | "ellipse"
-  >("rectangle");
-  const [lastActiveLinearElement, setLastActiveLinearElement] = useState<
-    "arrow" | "line"
-  >("arrow");
-
-  // keep lastActiveGenericShape in sync with active tool if user switches via other UI
-  useEffect(() => {
-    if (
-      activeTool.type === "rectangle" ||
-      activeTool.type === "diamond" ||
-      activeTool.type === "ellipse"
-    ) {
-      setLastActiveGenericShape(activeTool.type);
-    }
-  }, [activeTool.type]);
-
-  // keep lastActiveLinearElement in sync with active tool if user switches via other UI
-  useEffect(() => {
-    if (activeTool.type === "arrow" || activeTool.type === "line") {
-      setLastActiveLinearElement(activeTool.type);
-    }
-  }, [activeTool.type]);
-
-  const frameToolSelected = activeTool.type === "frame";
-  const drawShapeToolSelected = activeTool.type === "autoshape";
-  const laserToolSelected = activeTool.type === "laser";
-  const embeddableToolSelected = activeTool.type === "embeddable";
-  const bucketFillToolSelected = activeTool.type === "bucketfill";
-  const stickyNoteToolSelected = activeTool.type === "stickynote";
-
-  const SHAPE_TOOLS = (["rectangle", "diamond", "ellipse"] as const).map(
-    (type) => ({
-      type,
-      icon: TOOLS[type].icon,
-      title: capitalizeString(t(`toolBar.${type}`)),
-      fillable: TOOLS[type].fillable,
-    }),
-  );
-
-  const LINEAR_ELEMENT_TOOLS = (["arrow", "line"] as const).map((type) => ({
-    type,
-    icon: TOOLS[type].icon,
-    title: capitalizeString(t(`toolBar.${type}`)),
-    fillable: TOOLS[type].fillable,
-  }));
-
   const [toolbarWidth, setToolbarWidth] = useState(0);
-
-  const WIDTH = 36;
-  const GAP = 4;
-
-  // hand, selection, freedraw, eraser, rectangle, arrow, others
-  const MIN_TOOLS = 7;
-  const MIN_WIDTH = MIN_TOOLS * WIDTH + (MIN_TOOLS - 1) * GAP;
-  const ADDITIONAL_WIDTH = WIDTH + GAP;
-
-  const showTextToolOutside = toolbarWidth >= MIN_WIDTH + 1 * ADDITIONAL_WIDTH;
-  const showImageToolOutside = toolbarWidth >= MIN_WIDTH + 2 * ADDITIONAL_WIDTH;
-  const showFrameToolOutside = toolbarWidth >= MIN_WIDTH + 3 * ADDITIONAL_WIDTH;
-
-  const extraTools: readonly typeof activeTool.type[] = (
-    [
-      "text",
-      "stickynote",
-      "frame",
-      "embeddable",
-      "laser",
-      "bucketfill",
-    ] as const
-  ).filter((tool) => {
-    if (showTextToolOutside && tool === "text") {
-      return false;
-    }
-    if (showFrameToolOutside && tool === "frame") {
-      return false;
-    }
-    return true;
-  });
-  const extraToolSelected = extraTools.includes(activeTool.type);
-  const extraIcon = extraToolSelected
-    ? activeTool.type === "text"
-      ? TextIcon
-      : activeTool.type === "image"
-      ? ImageIcon
-      : activeTool.type === "frame"
-      ? frameToolIcon
-      : activeTool.type === "stickynote"
-      ? stickyNoteToolIcon
-      : activeTool.type === "embeddable"
-      ? EmbedIcon
-      : activeTool.type === "laser"
-      ? laserPointerToolIcon
-      : activeTool.type === "bucketfill"
-      ? bucketFillIcon
-      : DotsIcon
-    : DotsIcon;
-
-  const toolProps = { app, activeTool };
+  // Reserve a slot for More tools; put the remaining tools in its menu.
+  const visibleCount = Math.max(1, Math.floor((toolbarWidth + 4) / 40) - 1);
+  const imageEnabled = app.props.UIOptions.tools?.image !== false;
+  const toolbarTools = getToolbarTools(
+    app.state.toolOrder,
+    app.state.toolbarHiddenTools,
+    imageEnabled,
+  );
+  const visibleTools = toolbarTools.slice(0, visibleCount);
+  const extraTools = [
+    ...toolbarTools.slice(visibleCount),
+    ...getExtraTools(
+      app.state.toolOrder,
+      app.state.toolbarHiddenTools,
+      imageEnabled,
+    ),
+  ];
+  const extraToolSelected = extraTools.some((type) => type === activeTool.type);
+  const extraIcon =
+    extraToolSelected && activeTool.type in TOOLS
+      ? TOOLS[activeTool.type as keyof typeof TOOLS].icon
+      : DotsIcon;
 
   return (
     <div
@@ -156,71 +55,17 @@ export const MobileToolbar = ({ app, setAppState }: MobileToolbarProps) => {
         }
       }}
     >
-      {/* Hand Tool */}
-      <HandToolButton {...toolProps} hideKeyBinding />
-
-      {/* Selection Tool */}
-      <SelectionToolPopover {...toolProps} setAppState={setAppState} />
-
-      {/* Free Draw */}
-      <FreedrawToolPopover {...toolProps} />
-
-      {/* Eraser */}
-      <EraserToolButton {...toolProps} hideShortcut />
-
-      {/* Rectangle/Diamond/Ellipse */}
-      <ToolPopover
-        app={app}
-        options={SHAPE_TOOLS}
-        activeTool={activeTool}
-        defaultOption={lastActiveGenericShape}
-        data-testid="toolbar-rectangle"
-        onToolChange={(type: string) => {
-          if (
-            type === "rectangle" ||
-            type === "diamond" ||
-            type === "ellipse"
-          ) {
-            setLastActiveGenericShape(type);
-            app.setActiveTool({ type });
-          }
-        }}
-        displayedOption={
-          SHAPE_TOOLS.find((tool) => tool.type === lastActiveGenericShape) ||
-          SHAPE_TOOLS[0]
-        }
-      />
-
-      {/* Arrow/Line */}
-      <ToolPopover
-        app={app}
-        options={LINEAR_ELEMENT_TOOLS}
-        activeTool={activeTool}
-        defaultOption={lastActiveLinearElement}
-        data-testid="toolbar-arrow"
-        onToolChange={(type: string) => {
-          if (type === "arrow" || type === "line") {
-            setLastActiveLinearElement(type);
-            app.setActiveTool({ type });
-          }
-        }}
-        displayedOption={
-          LINEAR_ELEMENT_TOOLS.find(
-            (tool) => tool.type === lastActiveLinearElement,
-          ) || LINEAR_ELEMENT_TOOLS[0]
-        }
-      />
-
-      {/* Text Tool */}
-      {showTextToolOutside && <TextToolButton {...toolProps} hideShortcut />}
-
-      {/* Image */}
-      {showImageToolOutside && <ImageToolButton {...toolProps} hideShortcut />}
-
-      {/* Frame Tool */}
-      {showFrameToolOutside && <FrameToolButton {...toolProps} hideShortcut />}
-
-      {/* Other Shapes */}
+      {visibleTools.map((type) => (
+        <OrderedTool
+          key={type}
+          type={type}
+          app={app}
+          activeTool={activeTool}
+          setAppState={setAppState}
+          compact
+          hideShortcut
+        />
+      ))}
       <DropdownMenu open={isOtherShapesMenuOpen}>
         <DropdownMenu.Trigger
           className={clsx(
@@ -236,8 +81,8 @@ export const MobileToolbar = ({ app, setAppState }: MobileToolbarProps) => {
           }}
           title={t("toolBar.extraTools")}
           style={{
-            width: WIDTH,
-            height: WIDTH,
+            width: 36,
+            height: 36,
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
@@ -251,92 +96,19 @@ export const MobileToolbar = ({ app, setAppState }: MobileToolbarProps) => {
           className="App-toolbar__extra-tools-dropdown"
           align="start"
         >
-          {!showTextToolOutside && (
+          {extraTools.map((type) => (
             <DropdownMenu.Item
-              onSelect={() => app.setActiveTool({ type: "text" })}
-              icon={TextIcon}
-              shortcut={KEYS.T.toLocaleUpperCase()}
-              data-testid="toolbar-text"
-              selected={activeTool.type === "text"}
-              disabled={isToolButtonDisabled(app, "text")}
+              key={type}
+              onSelect={() => app.setActiveTool({ type })}
+              icon={<>{TOOLS[type].icon}</>}
+              shortcut={getToolShortcut(type, app)}
+              data-testid={`toolbar-${type}`}
+              selected={activeTool.type === type}
+              disabled={isToolButtonDisabled(app, type)}
             >
-              {t("toolBar.text")}
+              {t(`toolBar.${type}`)}
             </DropdownMenu.Item>
-          )}
-
-          {!showImageToolOutside && (
-            <DropdownMenu.Item
-              onSelect={() => app.setActiveTool({ type: "image" })}
-              icon={ImageIcon}
-              data-testid="toolbar-image"
-              selected={activeTool.type === "image"}
-              disabled={isToolButtonDisabled(app, "image")}
-            >
-              {t("toolBar.image")}
-            </DropdownMenu.Item>
-          )}
-          <DropdownMenu.Item
-            onSelect={() => app.setActiveTool({ type: "stickynote" })}
-            icon={stickyNoteToolIcon}
-            shortcut={KEYS.N.toLocaleUpperCase()}
-            data-testid="toolbar-stickynote"
-            selected={stickyNoteToolSelected}
-            disabled={isToolButtonDisabled(app, "stickynote")}
-          >
-            {t("toolBar.stickynote")}
-          </DropdownMenu.Item>
-
-          {!showFrameToolOutside && (
-            <DropdownMenu.Item
-              onSelect={() => app.setActiveTool({ type: "frame" })}
-              icon={frameToolIcon}
-              shortcut={KEYS.F.toLocaleUpperCase()}
-              data-testid="toolbar-frame"
-              selected={frameToolSelected}
-              disabled={isToolButtonDisabled(app, "frame")}
-            >
-              {t("toolBar.frame")}
-            </DropdownMenu.Item>
-          )}
-          <DropdownMenu.Item
-            onSelect={() => app.setActiveTool({ type: "embeddable" })}
-            icon={EmbedIcon}
-            data-testid="toolbar-embeddable"
-            selected={embeddableToolSelected}
-            disabled={isToolButtonDisabled(app, "embeddable")}
-          >
-            {t("toolBar.embeddable")}
-          </DropdownMenu.Item>
-          <DropdownMenu.Item
-            onSelect={() => app.setActiveTool({ type: "autoshape" })}
-            icon={drawShapeToolIcon}
-            shortcut={getToolShortcut("autoshape")}
-            data-testid="toolbar-autoshape"
-            selected={drawShapeToolSelected}
-            disabled={isToolButtonDisabled(app, "autoshape")}
-          >
-            {t("toolBar.autoshape")}
-          </DropdownMenu.Item>
-          <DropdownMenu.Item
-            onSelect={() => app.setActiveTool({ type: "laser" })}
-            icon={laserPointerToolIcon}
-            data-testid="toolbar-laser"
-            selected={laserToolSelected}
-            shortcut={KEYS.K.toLocaleUpperCase()}
-            disabled={isToolButtonDisabled(app, "laser")}
-          >
-            {t("toolBar.laser")}
-          </DropdownMenu.Item>
-          <DropdownMenu.Item
-            onSelect={() => app.setActiveTool({ type: "bucketfill" })}
-            icon={bucketFillIcon}
-            data-testid="toolbar-bucketfill"
-            selected={bucketFillToolSelected}
-            shortcut={KEYS.B.toLocaleUpperCase()}
-            disabled={isToolButtonDisabled(app, "bucketfill")}
-          >
-            {t("toolBar.bucketfill")}
-          </DropdownMenu.Item>
+          ))}
           <DropdownMenu.Item
             onSelect={() => app.setOpenDialog({ name: "mermaid" })}
             icon={mermaidLogoIcon}

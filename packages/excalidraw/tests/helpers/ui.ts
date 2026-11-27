@@ -448,6 +448,13 @@ type Element<T extends DrawingToolName> = T extends "line" | "freedraw"
 
 export class UI {
   static clickTool = (toolName: ToolType | "lock") => {
+    // Secondary tools now live in the More tools menu.
+    const { container } = GlobalTestState.renderResult;
+    if (!container.querySelector(`[data-testid="toolbar-${toolName}"]`)) {
+      fireEvent.click(
+        container.querySelector(".App-toolbar__extra-tools-trigger")!,
+      );
+    }
     fireEvent.click(GlobalTestState.renderResult.getByToolName(toolName));
   };
 
