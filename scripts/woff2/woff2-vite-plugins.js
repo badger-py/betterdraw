@@ -9,12 +9,18 @@ const OSS_FONTS_FALLBACK = "/";
  */
 module.exports.woff2BrowserPlugin = () => {
   let isDev;
+  let fontPaths;
 
   return {
     name: "woff2BrowserPlugin",
     enforce: "pre",
-    config(_, { command }) {
-      isDev = command === "serve";
+    configResolved(config) {
+      isDev = config.command === "serve";
+      // Project builds already include the base path in emitted font URLs.
+      fontPaths =
+        config.base === "/"
+          ? [OSS_FONTS_CDN, OSS_FONTS_FALLBACK]
+          : [OSS_FONTS_FALLBACK];
     },
     transform(code, id) {
       // using copy / replace as fonts defined in the `.css` don't have to be manually copied over (vite/rollup does this automatically),
@@ -67,11 +73,7 @@ module.exports.woff2BrowserPlugin = () => {
         return code.replace(
           "<!-- PLACEHOLDER:EXCALIDRAW_APP_FONTS -->",
           `<script>
-        // point into our CDN in prod, fallback to root (excalidraw.com) domain in case of issues
-        window.EXCALIDRAW_ASSET_PATH = [
-          "${OSS_FONTS_CDN}",
-          "${OSS_FONTS_FALLBACK}",
-        ];
+        window.EXCALIDRAW_ASSET_PATH = ${JSON.stringify(fontPaths)};
       </script>
 
       <!-- Preload all default fonts to avoid swap on init -->
