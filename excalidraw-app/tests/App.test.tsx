@@ -8,8 +8,11 @@ import {
   mockBoundingClientRect,
   restoreOriginalGetBoundingClientRect,
 } from "@excalidraw/excalidraw/tests/test-utils";
+import { vi } from "vitest";
 
 import ExcalidrawApp from "../App";
+import { appJotaiStore } from "../app-jotai";
+import { collabAPIAtom } from "../collab/Collab";
 
 describe("editor UI", () => {
   beforeAll(() => {
@@ -17,11 +20,69 @@ describe("editor UI", () => {
   });
 
   afterAll(restoreOriginalGetBoundingClientRect);
+  beforeEach(() => appJotaiStore.set(collabAPIAtom, null));
+  afterEach(() => vi.unstubAllEnvs());
+
+  it("disables board sharing and keeps local export available by default", async () => {
+    vi.stubEnv("VITE_APP_DISABLE_BOARD_SHARING", undefined);
+    const { container } = await render(<ExcalidrawApp />);
+
+    expect(appJotaiStore.get(collabAPIAtom)).toBeNull();
+    expect(container.querySelector(".collab-button")).toBeNull();
+    expect(screen.queryByText("Live collaboration...")).toBeNull();
+
+    toggleMenu(container);
+    expect(screen.queryByTestId("collab-button")).toBeNull();
+    toggleMenu(container);
+
+    API.updateScene({ appState: { openDialog: { name: "commandPalette" } } });
+    const search = screen.getByPlaceholderText(/search menus, commands/i);
+    fireEvent.change(search, { target: { value: "share" } });
+    expect(screen.queryByText(/^share$/i)).toBeNull();
+    expect(screen.queryByText("Live collaboration...")).toBeNull();
+
+    API.updateScene({ appState: { openDialog: { name: "jsonExport" } } });
+    expect(screen.getByRole("button", { name: "Save to file" })).toBeVisible();
+    expect(screen.queryByRole("button", { name: "Export to Link" })).toBeNull();
+  });
+
+  it("keeps the current board when following a sharing link with sharing disabled", async () => {
+    vi.stubEnv("VITE_APP_DISABLE_BOARD_SHARING", "true");
+    const { container } = await render(<ExcalidrawApp />);
+    const ownerWindow = container.ownerDocument.defaultView!;
+    const { history, location, HashChangeEvent, h } = ownerWindow;
+    const originalURL = location.href;
+    const rectangle = API.createElement({ type: "rectangle" });
+    API.updateScene({ elements: [rectangle] });
+
+    try {
+      for (const hash of [
+        "#room=room,abcdefghijklmnopqrstuv",
+        "#json=board,key",
+      ]) {
+        const oldURL = location.href;
+        history.replaceState(null, "", hash);
+        fireEvent(
+          ownerWindow,
+          new HashChangeEvent("hashchange", { oldURL, newURL: location.href }),
+        );
+
+        expect(h.state.isLoading).toBe(false);
+        expect(h.elements).toEqual([
+          expect.objectContaining({ id: rectangle.id }),
+        ]);
+      }
+    } finally {
+      history.replaceState(null, "", originalURL);
+    }
+  });
 
   it("shows drawing actions and exports without promotional links", async () => {
+    vi.stubEnv("VITE_APP_DISABLE_BOARD_SHARING", "false");
     const { container } = await render(<ExcalidrawApp />);
     const promotionalText = /excalidraw\+|sign up|sign in/i;
 
+    expect(container.querySelector(".collab-button")).toBeVisible();
     expect(container.querySelector(".welcome-screen-center")).toBeVisible();
     expect(screen.queryByText(promotionalText)).toBeNull();
 

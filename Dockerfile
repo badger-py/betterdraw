@@ -10,6 +10,7 @@ RUN --mount=type=cache,target=/root/.cache/yarn \
     npm_config_target_arch=${TARGETARCH} yarn --frozen-lockfile --network-timeout 600000
 
 ARG NODE_ENV=production
+ARG VITE_APP_DISABLE_BOARD_SHARING=true
 
 RUN npm_config_target_arch=${TARGETARCH} yarn build:app:docker
 

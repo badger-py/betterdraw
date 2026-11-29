@@ -94,6 +94,12 @@ yarn add react react-dom @excalidraw/excalidraw
 
 Check out our [documentation](https://docs.excalidraw.com/docs/@excalidraw/excalidraw/installation) for more details!
 
+## Board sharing on self-hosted builds
+
+Board sharing is disabled by default. The app hides the Share button and disables live collaboration and shareable board links.
+
+To enable sharing, set `VITE_APP_DISABLE_BOARD_SHARING=false` when building the app with `yarn build:app`. For Docker, pass `--build-arg VITE_APP_DISABLE_BOARD_SHARING=false` to `docker build`. For Docker Compose, run `VITE_APP_DISABLE_BOARD_SHARING=false docker compose up --build -d`.
+
 ## Contributing
 
 - Missing something or found a bug? [Report here](https://github.com/excalidraw/excalidraw/issues).

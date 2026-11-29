@@ -4,6 +4,7 @@ services:
       context: .
       args:
         - NODE_ENV=development
+        - VITE_APP_DISABLE_BOARD_SHARING=${VITE_APP_DISABLE_BOARD_SHARING:-true}
     container_name: excalidraw
     ports:
       - "3000:80"

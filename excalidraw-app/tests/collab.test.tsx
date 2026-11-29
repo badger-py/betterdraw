@@ -69,6 +69,9 @@ vi.mock("socket.io-client", () => {
  * i.e. multiplayer history tests could be a good first candidate, as we could test both history stacks simultaneously.
  */
 describe("collaboration", () => {
+  beforeEach(() => vi.stubEnv("VITE_APP_DISABLE_BOARD_SHARING", "false"));
+  afterEach(() => vi.unstubAllEnvs());
+
   it("should emit two ephemeral increments even though updates get batched", async () => {
     const durableIncrements: DurableIncrement[] = [];
     const ephemeralIncrements: EphemeralIncrement[] = [];
