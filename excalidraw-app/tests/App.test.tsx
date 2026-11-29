@@ -83,7 +83,7 @@ describe("editor UI", () => {
     const promotionalText = /excalidraw\+|sign up|sign in/i;
 
     expect(container.querySelector(".collab-button")).toBeVisible();
-    expect(container.querySelector(".welcome-screen-center")).toBeVisible();
+    expect(container.querySelector(".welcome-screen-center")).toBeNull();
     expect(screen.queryByText(promotionalText)).toBeNull();
 
     const moreTools = screen.getByTitle("More tools");
