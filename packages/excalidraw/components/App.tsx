@@ -41,7 +41,6 @@ import {
   ARROW_TYPE,
   DEFAULT_REDUCED_GLOBAL_ALPHA,
   DEFAULT_STICKY_NOTE_SIZE,
-  ZEN_MODE_TRANSITION_DURATION,
   isLocalLink,
   normalizeLink,
   toValidURL,
@@ -262,7 +261,6 @@ import {
   actionSendToBack,
   actionToggleGridMode,
   actionToggleStats,
-  actionToggleZenMode,
   actionUnbindText,
   actionBindText,
   actionUngroup,
@@ -399,7 +397,6 @@ import LayerUI from "./LayerUI";
 import { SVGLayer } from "./SVGLayer";
 import { searchItemInFocusAtom } from "./SearchMenu";
 import { isSidebarDockedAtom } from "./Sidebar/Sidebar";
-import { hideTooltip } from "./Tooltip";
 import { StaticCanvas, InteractiveCanvas } from "./canvases";
 import NewElementCanvas from "./canvases/NewElementCanvas";
 import { isPointHittingLink } from "./hyperlink/helpers";
@@ -581,7 +578,6 @@ class App extends React.Component<AppProps, AppState> {
   );
 
   private excalidrawContainerRef = React.createRef<HTMLDivElement>();
-  private zenModeTransitionTimer = 0;
 
   public get ownerDocument(): Document {
     return (
@@ -826,7 +822,6 @@ class App extends React.Component<AppProps, AppState> {
     const defaultAppState = getDefaultAppState();
     const {
       viewModeEnabled = false,
-      zenModeEnabled = false,
       gridModeEnabled = false,
       objectsSnapModeEnabled = false,
       theme = defaultAppState.theme,
@@ -860,7 +855,6 @@ class App extends React.Component<AppProps, AppState> {
         ? viewModeEnabled
         : true,
       activeTool: forcedActiveTool ?? defaultAppState.activeTool,
-      zenModeEnabled,
       objectsSnapModeEnabled,
       gridModeEnabled: gridModeEnabled ?? defaultAppState.gridModeEnabled,
       name,
@@ -2286,7 +2280,6 @@ class App extends React.Component<AppProps, AppState> {
               !!this.props.viewportStatusFrame?.border,
             "excalidraw--viewport-status-label":
               !!this.props.viewportStatusFrame?.label,
-            "excalidraw--zen-mode": this.state.zenModeEnabled,
           },
         )}
         style={{
@@ -2294,7 +2287,6 @@ class App extends React.Component<AppProps, AppState> {
             ? POINTER_EVENTS.disabled
             : POINTER_EVENTS.enabled,
           ["--right-sidebar-width" as any]: `${RIGHT_SIDEBAR_WIDTH}px`,
-          ["--zen-mode-transition-duration" as any]: `${ZEN_MODE_TRANSITION_DURATION}ms`,
         }}
         ref={this.excalidrawContainerRef}
         onDrop={this.isFileDropEnabled() ? this.handleAppOnDrop : undefined}
@@ -2350,10 +2342,6 @@ class App extends React.Component<AppProps, AppState> {
                             renderTopLeftUI={renderTopLeftUI}
                             renderTopRightUI={renderTopRightUI}
                             renderCustomStats={renderCustomStats}
-                            showExitZenModeBtn={
-                              typeof this.props?.zenModeEnabled ===
-                                "undefined" && this.state.zenModeEnabled
-                            }
                             UIOptions={this.props.UIOptions}
                             onExportImage={this.onExportImage}
                             renderWelcomeScreen={
@@ -2361,7 +2349,6 @@ class App extends React.Component<AppProps, AppState> {
                               this.state.showWelcomeScreen &&
                               this.state.activeTool.type ===
                                 this.state.preferredSelectionTool.type &&
-                              !this.state.zenModeEnabled &&
                               !this.scene.getElementsIncludingDeleted().length
                             }
                             app={this}
@@ -2712,7 +2699,6 @@ class App extends React.Component<AppProps, AppState> {
 
     if (actionResult.appState || editingTextElement || this.state.contextMenu) {
       let viewModeEnabled = actionResult?.appState?.viewModeEnabled || false;
-      let zenModeEnabled = actionResult?.appState?.zenModeEnabled || false;
       const theme =
         actionResult?.appState?.theme || this.props.theme || THEME.LIGHT;
       const name = actionResult?.appState?.name ?? this.state.name;
@@ -2726,10 +2712,6 @@ class App extends React.Component<AppProps, AppState> {
       // result and the host-supplied `viewModeEnabled` prop)
       if (!this.isInteractionEnabled()) {
         viewModeEnabled = true;
-      }
-
-      if (typeof this.props.zenModeEnabled !== "undefined") {
-        zenModeEnabled = this.props.zenModeEnabled;
       }
 
       editingTextElement = actionResult.appState?.editingTextElement || null;
@@ -2760,7 +2742,6 @@ class App extends React.Component<AppProps, AppState> {
           contextMenu: null,
           editingTextElement,
           viewModeEnabled,
-          zenModeEnabled,
           theme,
           name,
           errorMessage,
@@ -3485,8 +3466,6 @@ class App extends React.Component<AppProps, AppState> {
       }
     }
 
-    this.ownerWindow.clearTimeout(this.zenModeTransitionTimer);
-    this.unmarkZenModeTransition();
     this.editorLifecycleEvents.emit("editor:unmount");
     this.props.onUnmount?.();
     this.props.onExcalidrawAPI?.(null);
@@ -3817,43 +3796,6 @@ class App extends React.Component<AppProps, AppState> {
     }
   }
 
-  getSnapshotBeforeUpdate(prevProps: AppProps, prevState: AppState) {
-    // before the DOM update, so the transition styles are in place by the time
-    // the zen-mode class changes (layout reads during commit would otherwise
-    // resolve the new styles without them)
-    if (prevState.zenModeEnabled !== this.state.zenModeEnabled) {
-      this.markZenModeTransition();
-    }
-    return null;
-  }
-
-  /**
-   * Flags the container while toggling zen mode so that UI chrome
-   * (backgrounds etc.) animates only then, and hover transitions stay
-   * instant. A data attribute so that React doesn't reset it on re-render.
-   */
-  private markZenModeTransition() {
-    const container = this.excalidrawContainerRef.current;
-    if (!container) {
-      return;
-    }
-    // controls fade out or slide over without the pointer moving, so nothing
-    // would retract a tooltip anchored to one of them
-    hideTooltip();
-    container.setAttribute("data-zen-mode-transition", "");
-    this.ownerWindow.clearTimeout(this.zenModeTransitionTimer);
-    this.zenModeTransitionTimer = this.ownerWindow.setTimeout(() => {
-      this.unmarkZenModeTransition();
-      // slightly past the CSS transition so it isn't cut short
-    }, ZEN_MODE_TRANSITION_DURATION + 100);
-  }
-
-  private unmarkZenModeTransition() {
-    this.excalidrawContainerRef.current?.removeAttribute(
-      "data-zen-mode-transition",
-    );
-  }
-
   componentDidUpdate(prevProps: AppProps, prevState: AppState) {
     const renderOverridesUpdatePending = this.renderOverridesUpdatePending;
     this.renderOverridesUpdatePending = false;
@@ -3974,10 +3916,6 @@ class App extends React.Component<AppProps, AppState> {
       this.setState({
         hoveredElementIds: {},
       });
-    }
-
-    if (prevProps.zenModeEnabled !== this.props.zenModeEnabled) {
-      this.setState({ zenModeEnabled: !!this.props.zenModeEnabled });
     }
 
     if (prevProps.theme !== this.props.theme && this.props.theme) {
@@ -10740,7 +10678,6 @@ class App extends React.Component<AppProps, AppState> {
         return [
           ...options,
           actionToggleGridMode,
-          actionToggleZenMode,
           actionToggleViewMode,
           actionToggleStats,
         ];
@@ -10760,7 +10697,6 @@ class App extends React.Component<AppProps, AppState> {
         actionToggleObjectsSnapMode,
         actionToggleArrowBinding,
         actionToggleMidpointSnapping,
-        actionToggleZenMode,
         actionToggleViewMode,
         actionToggleStats,
       ];

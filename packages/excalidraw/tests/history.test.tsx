@@ -506,14 +506,14 @@ describe("history", () => {
           initialData={{
             elements: [API.createElement({ type: "rectangle", id: "A" })],
             appState: {
-              zenModeEnabled: true,
+              viewBackgroundColor: "#a5d8ff",
             },
           }}
         />,
       );
 
       await waitFor(() => {
-        expect(h.state.zenModeEnabled).toBe(true);
+        expect(h.state.viewBackgroundColor).toBe("#a5d8ff");
         expect(h.elements).toEqual([expect.objectContaining({ id: "A" })]);
         expect(h.history.isUndoStackEmpty).toBeTruthy();
       });

@@ -255,10 +255,6 @@ export const HelpDialog = ({ onClose }: { onClose?: () => void }) => {
               shortcuts={["Shift+PgUp/PgDn"]}
             />
             <Shortcut
-              label={t("buttons.zenMode")}
-              shortcuts={[getShortcutKey("Alt+Z")]}
-            />
-            <Shortcut
               label={t("buttons.objectsSnapMode")}
               shortcuts={[getShortcutKey("Alt+S")]}
             />

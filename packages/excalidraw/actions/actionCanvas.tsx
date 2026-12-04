@@ -157,7 +157,6 @@ export const actionZoomIn = register({
     return (
       <Tooltip
         label={`${t("buttons.zoomIn")} — ${getShortcutKey("CtrlOrCmd++")}`}
-        className="zoom-in-button-wrapper"
         delay
       >
         <IconButton
@@ -211,7 +210,6 @@ export const actionZoomOut = register({
     return (
       <Tooltip
         label={`${t("buttons.zoomOut")} — ${getShortcutKey("CtrlOrCmd+-")}`}
-        className="zoom-out-button-wrapper"
         delay
       >
         <IconButton
@@ -268,12 +266,7 @@ export const actionResetZoom = register({
   PanelComponent: ({ updateData }) => {
     const zoomValue = useAppStateValue((appState) => appState.zoom.value);
     return (
-      <Tooltip
-        label={t("buttons.resetZoom")}
-        style={{ height: "100%" }}
-        className="reset-zoom-button-wrapper"
-        delay
-      >
+      <Tooltip label={t("buttons.resetZoom")} style={{ height: "100%" }} delay>
         <IconButton
           type="button"
           className="reset-zoom-button zoom-button"

@@ -116,7 +116,6 @@ export const Toolbar = ({
     <Island
       padding={1}
       className={clsx("App-toolbar", {
-        "zen-mode": appState.zenModeEnabled,
         "App-toolbar--compact": isCompactStylesPanel,
       })}
       data-viewport-ui="top"

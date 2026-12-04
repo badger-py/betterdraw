@@ -245,7 +245,6 @@ export type InteractiveCanvasAppState = Readonly<
     collaborators: AppState["collaborators"];
     // SnapLines
     snapLines: AppState["snapLines"];
-    zenModeEnabled: AppState["zenModeEnabled"];
     editingTextElement: AppState["editingTextElement"];
     // Cropping
     isCropping: AppState["isCropping"];
@@ -521,7 +520,6 @@ export interface AppState {
     closable?: boolean;
     duration?: number;
   } | null;
-  zenModeEnabled: boolean;
   theme: Theme;
   /** grid cell px size */
   gridSize: number;
@@ -1025,7 +1023,6 @@ export interface ExcalidrawProps {
   activeTool?:
     | { type: Exclude<ToolType, "image"> }
     | { type: "custom"; customType: string };
-  zenModeEnabled?: boolean;
   gridModeEnabled?: boolean;
   objectsSnapModeEnabled?: boolean;
   libraryReturnUrl?: string;

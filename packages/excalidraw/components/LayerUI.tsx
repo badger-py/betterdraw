@@ -90,7 +90,6 @@ interface LayerUIProps {
   elements: readonly NonDeletedExcalidrawElement[];
   onLockToggle: () => void;
   onPenModeToggle: AppClassProperties["togglePenMode"];
-  showExitZenModeBtn: boolean;
   langCode: Language["code"];
   renderTopLeftUI?: ExcalidrawProps["renderTopLeftUI"];
   renderTopRightUI?: ExcalidrawProps["renderTopRightUI"];
@@ -150,7 +149,6 @@ const LayerUI = ({
   canvas,
   onLockToggle,
   onPenModeToggle,
-  showExitZenModeBtn,
   renderTopLeftUI,
   renderTopRightUI,
   renderCustomStats,
@@ -247,9 +245,7 @@ const LayerUI = ({
     return (
       <Section
         heading="selectedShapeActions"
-        className={clsx("selected-shape-actions zen-mode-transition", {
-          "transition-left": appState.zenModeEnabled,
-        })}
+        className="selected-shape-actions"
       >
         {isCompactStylesPanel ? (
           <Island
@@ -302,7 +298,6 @@ const LayerUI = ({
     const shouldShowStats =
       defaultUIEnabled &&
       appState.stats.open &&
-      !appState.zenModeEnabled &&
       !appState.viewModeEnabled &&
       appState.openDialog?.name !== "elementLinkSelector";
 
@@ -355,9 +350,7 @@ const LayerUI = ({
                     <Stack.Col gap={spacing.toolbarColGap} align="start">
                       <Stack.Row
                         gap={spacing.toolbarRowGap}
-                        className={clsx("App-toolbar-container", {
-                          "zen-mode": appState.zenModeEnabled,
-                        })}
+                        className="App-toolbar-container"
                       >
                         <Toolbar
                           app={app}
@@ -395,13 +388,9 @@ const LayerUI = ({
               </Section>
             )}
           <div
-            className={clsx(
-              "layer-ui__wrapper__top-right zen-mode-transition",
-              {
-                "transition-right": appState.zenModeEnabled,
-                "layer-ui__wrapper__top-right--compact": isCompactStylesPanel,
-              },
-            )}
+            className={clsx("layer-ui__wrapper__top-right", {
+              "layer-ui__wrapper__top-right--compact": isCompactStylesPanel,
+            })}
           >
             {defaultUIEnabled && appState.collaborators.size > 0 && (
               <UserList
@@ -659,7 +648,6 @@ const LayerUI = ({
             <Footer
               appState={appState}
               actionManager={actionManager}
-              showExitZenModeBtn={showExitZenModeBtn}
               defaultUIEnabled={defaultUIEnabled}
               zoomUIEnabled={zoomUIEnabled}
             />

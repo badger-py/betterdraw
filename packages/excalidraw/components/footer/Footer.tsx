@@ -1,7 +1,5 @@
-import clsx from "clsx";
-
 import { useTunnels } from "../../context/tunnels";
-import { ExitZenModeButton, UndoRedoActions, ZoomActions } from "../Actions";
+import { UndoRedoActions, ZoomActions } from "../Actions";
 import { useApp } from "../App";
 import { Section } from "../Section";
 import Stack from "../Stack";
@@ -12,13 +10,11 @@ import type { UIAppState } from "../../types";
 const Footer = ({
   appState,
   actionManager,
-  showExitZenModeBtn,
   defaultUIEnabled,
   zoomUIEnabled,
 }: {
   appState: UIAppState;
   actionManager: ActionManager;
-  showExitZenModeBtn: boolean;
   defaultUIEnabled: boolean;
   zoomUIEnabled: boolean;
 }) => {
@@ -30,10 +26,8 @@ const Footer = ({
       role="contentinfo"
       className="layer-ui__wrapper__footer App-menu App-menu_bottom"
     >
-      {/* footer-left is not faded out in zen mode: it holds the zoom controls,
-          which stay visible (chrome-less). Its children opt in individually. */}
       {(defaultUIEnabled || (zoomUIEnabled && app.isNavigationEnabled())) && (
-        <div className="layer-ui__wrapper__footer-left zen-mode-transition">
+        <div className="layer-ui__wrapper__footer-left">
           <Stack.Col gap={2}>
             <Section heading="canvasActions">
               {zoomUIEnabled && app.isNavigationEnabled() && (
@@ -41,25 +35,13 @@ const Footer = ({
               )}
 
               {defaultUIEnabled && !appState.viewModeEnabled && (
-                <UndoRedoActions
-                  renderAction={actionManager.renderAction}
-                  className={clsx("zen-mode-transition", {
-                    "layer-ui__wrapper__footer-left--transition-bottom":
-                      appState.zenModeEnabled,
-                  })}
-                />
+                <UndoRedoActions renderAction={actionManager.renderAction} />
               )}
             </Section>
           </Stack.Col>
         </div>
       )}
       <FooterCenterTunnel.Out />
-      {defaultUIEnabled && (
-        <ExitZenModeButton
-          actionManager={actionManager}
-          showExitZenModeBtn={showExitZenModeBtn}
-        />
-      )}
     </footer>
   );
 };

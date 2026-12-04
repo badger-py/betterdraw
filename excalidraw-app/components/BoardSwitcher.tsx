@@ -243,7 +243,7 @@ export const BoardSwitcher = ({
         <Popover.Trigger asChild>
           <button
             type="button"
-            className="board-switcher__trigger zen-mode-transition"
+            className="board-switcher__trigger"
             aria-label="Boards"
             title={
               isLoading

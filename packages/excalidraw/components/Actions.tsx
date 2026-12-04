@@ -12,8 +12,6 @@ import type {
   NonDeletedSceneElementsMap,
 } from "@excalidraw/element/types";
 
-import { actionToggleZenMode } from "../actions";
-
 import { t } from "../i18n";
 import { getTargetElements } from "../scene";
 
@@ -890,12 +888,10 @@ export const ZoomActions = ({
 
 export const UndoRedoActions = ({
   renderAction,
-  className,
 }: {
   renderAction: ActionManager["renderAction"];
-  className?: string;
 }) => (
-  <div className={`undo-redo-buttons ${className}`}>
+  <div className="undo-redo-buttons">
     <div className="undo-button-container">
       <Tooltip label={t("buttons.undo")} delay>
         {renderAction("undo")}
@@ -907,24 +903,6 @@ export const UndoRedoActions = ({
       </Tooltip>
     </div>
   </div>
-);
-
-export const ExitZenModeButton = ({
-  actionManager,
-  showExitZenModeBtn,
-}: {
-  actionManager: ActionManager;
-  showExitZenModeBtn: boolean;
-}) => (
-  <button
-    type="button"
-    className={clsx("disable-zen-mode", {
-      "disable-zen-mode--visible": showExitZenModeBtn,
-    })}
-    onClick={() => actionManager.executeAction(actionToggleZenMode)}
-  >
-    {t("buttons.exitZenMode")}
-  </button>
 );
 
 export const ExitViewModeButton = ({

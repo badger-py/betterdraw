@@ -95,7 +95,6 @@ exports[`exportToSvg > with default arguments 1`] = `
   "userToFollow": null,
   "viewBackgroundColor": "#ffffff",
   "viewModeEnabled": false,
-  "zenModeEnabled": false,
   "zoom": {
     "value": 1,
   },

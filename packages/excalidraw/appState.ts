@@ -126,7 +126,6 @@ export const getDefaultAppState = (): Omit<
     elementsToHighlight: null,
     toast: null,
     viewBackgroundColor: COLOR_PALETTE.white,
-    zenModeEnabled: false,
     zoom: {
       value: 1 as NormalizedZoomValue,
     },
@@ -286,7 +285,6 @@ const APP_STATE_STORAGE_CONF = (<
   toast: { browser: false, export: false, server: false },
   viewBackgroundColor: { browser: true, export: true, server: true },
   width: { browser: false, export: false, server: false },
-  zenModeEnabled: { browser: true, export: false, server: false },
   zoom: { browser: true, export: false, server: false },
   viewModeEnabled: { browser: false, export: false, server: false },
   showHyperlinkPopup: { browser: false, export: false, server: false },
