@@ -170,11 +170,30 @@
     color: var(--color-danger);
   }
 
-  .board-switcher__form {
+  .board-switcher__panel .board-switcher__form {
     display: flex;
     flex-wrap: wrap;
     gap: 0.25rem;
     padding: 0.25rem;
+
+    button[type="button"] {
+      background: var(--button-destructive-bg-color);
+      color: var(--button-destructive-color);
+
+      &:hover {
+        background: var(--color-danger-dark);
+        color: var(--color-danger-text);
+      }
+    }
+
+    button[type="submit"] {
+      background: var(--color-success);
+      color: #000;
+
+      &:enabled:hover {
+        background: var(--color-success-darker);
+      }
+    }
 
     input {
       box-sizing: border-box;

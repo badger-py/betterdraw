@@ -218,11 +218,11 @@ export const BoardSwitcher = ({
           }
         }}
       />
-      <button type="submit" disabled={!name.trim()}>
-        {editing === "new" ? "Create" : "Save"}
-      </button>
       <button type="button" onClick={() => setEditing(null)}>
         Cancel
+      </button>
+      <button type="submit" disabled={!name.trim()}>
+        {editing === "new" ? "Create" : "Save"}
       </button>
     </form>
   );
